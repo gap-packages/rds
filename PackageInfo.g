@@ -2,8 +2,8 @@ SetPackageInfo( rec(
 
 PackageName := "RDS",
 Subtitle := "A package for searching relative difference sets",
-Version := "1.10",
-Date := "02/08/2026", # dd/mm/yyyy format
+Version := "1.11",
+Date := "08/12/2026", # dd/mm/yyyy format
 License := "GPL-2.0-or-later",
 
 Persons := [

@@ -1,6 +1,6 @@
 This file describes changes in the RDS package.
 
-## Unreleased
+## 1.11 (2026-12-08)
 
   - Convert the manual from plain TeX to GAPDoc; its examples are now
     extracted to `tst/` and run by the test suite
