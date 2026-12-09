@@ -1,0 +1,579 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+         "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<script type="text/javascript"
+  src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+<title>GAP (RDS) - Chapter 5: Invariants for Difference Sets</title>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="generator" content="GAPDoc2HTML" />
+<link rel="stylesheet" type="text/css" href="manual.css" />
+<script src="manual.js" type="text/javascript"></script>
+<script type="text/javascript">overwriteStyle();</script>
+</head>
+<body class="chap5"  onload="jscontent()">
+
+
+<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0_mj.html">Top</a>  <a href="chap1_mj.html">1</a>  <a href="chap2_mj.html">2</a>  <a href="chap3_mj.html">3</a>  <a href="chap4_mj.html">4</a>  <a href="chap5_mj.html">5</a>  <a href="chap6_mj.html">6</a>  <a href="chap7_mj.html">7</a>  <a href="chap8_mj.html">8</a>  <a href="chap9_mj.html">9</a>  <a href="chapBib_mj.html">Bib</a>  <a href="chapInd_mj.html">Ind</a>  </div>
+
+<div class="chlinkprevnexttop">&nbsp;<a href="chap0_mj.html">[Top of Book]</a>&nbsp;  <a href="chap0_mj.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap4_mj.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap6_mj.html">[Next Chapter]</a>&nbsp;  </div>
+
+<p id="mathjaxlink" class="pcenter"><a href="chap5.html">[MathJax off]</a></p>
+<p><a id="X841AFF967F9E26B9" name="X841AFF967F9E26B9"></a></p>
+<div class="ChapSects"><a href="chap5_mj.html#X841AFF967F9E26B9">5 <span class="Heading">Invariants for Difference Sets</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap5_mj.html#X846EA99D84B44C31">5.1 <span class="Heading">The Coset Signature</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5_mj.html#X7E8564667BAAA8C5">5.1-1 CosetSignatureOfSet</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5_mj.html#X7B83002C785EB172">5.1-2 CosetSignatures</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5_mj.html#X7D8D045E85CD0289">5.1-3 TestSignatureLargeIndex</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5_mj.html#X7BB5C2EF7CB3F68E">5.1-4 TestSignatureCyclicFactorGroup</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5_mj.html#X85997E008215BA4D">5.1-5 TestedSignatures</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5_mj.html#X7AC79D9287634B7B">5.1-6 TestedSignaturesRelative</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5_mj.html#X8439BA9C7F42094D">5.1-7 SigInvariant</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5_mj.html#X7DA8A6FE80AF4877">5.1-8 SignatureDataForNormalSubgroups</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5_mj.html#X791D80CD82A75C86">5.1-9 RDSFactorGroupData</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5_mj.html#X87D4D94385362348">5.1-10 MatchingFGDataNonGrp</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5_mj.html#X8575C5B48075B4C7">5.1-11 MatchingFGData</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5_mj.html#X7E82511B86FA2F0F">5.1-12 ReducedStartsets</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5_mj.html#X8387C9217ED3C3F9">5.1-13 RDS_MaxAutsizeForOrbitCalculation</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap5_mj.html#X81753DBD80CD7B2C">5.2 <span class="Heading">An invariant for large lambda</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5_mj.html#X81EDE115784DE76B">5.2-1 MultiplicityInvariantLargeLambda</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap5_mj.html#X863CA58179B1CB60">5.3 <span class="Heading">Blackbox functions</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5_mj.html#X7CA804567AC447CB">5.3-1 SignatureData</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5_mj.html#X7A1590D98366313A">5.3-2 NormalSgsHavingAtMostNSigs</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5_mj.html#X868C0AAD7F5957E5">5.3-3 SuitableAutomorphismsForReduction</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5_mj.html#X7A743EFE860EA1AF">5.3-4 StartsetsInCoset</a></span>
+</div></div>
+</div>
+
+<h3>5 <span class="Heading">Invariants for Difference Sets</span></h3>
+
+<p>This chapter contains an important tool for the generation of difference sets. It is called the <q>coset signature</q> and is an invariant for equivalence of partial relative difference sets. For large <span class="SimpleMath">\(\lambda\)</span>, there is an invariant calculated by <code class="func">MultiplicityInvariantLargeLambda</code> (<a href="chap5_mj.html#X81EDE115784DE76B"><span class="RefLink">5.2-1</span></a>). This invariant can be used complementary to the coset signature and is explained in section <a href="chap5_mj.html#X81753DBD80CD7B2C"><span class="RefLink">5.2</span></a>.</p>
+
+<p>Most of the methods explained here are not commonly used. If you do not want to know how coset signatures work in detail, you can safely skip a large part of this and go straight to the explanation of <code class="func">SignatureDataForNormalSubgroups</code> (<a href="chap5_mj.html#X7DA8A6FE80AF4877"><span class="RefLink">5.1-8</span></a>) and <code class="func">ReducedStartsets</code> (<a href="chap5_mj.html#X7E82511B86FA2F0F"><span class="RefLink">5.1-12</span></a>).</p>
+
+<p>The functions <code class="func">RDSFactorGroupData</code> (<a href="chap5_mj.html#X791D80CD82A75C86"><span class="RefLink">5.1-9</span></a>), <code class="func">MatchingFGData</code> (<a href="chap5_mj.html#X8575C5B48075B4C7"><span class="RefLink">5.1-11</span></a>) will be interesting for you, if you look for difference sets with the same parameters in different groups. <code class="func">SignatureDataForNormalSubgroups</code> (<a href="chap5_mj.html#X7DA8A6FE80AF4877"><span class="RefLink">5.1-8</span></a>) and <code class="func">SigInvariant</code> (<a href="chap5_mj.html#X8439BA9C7F42094D"><span class="RefLink">5.1-7</span></a>)</p>
+
+<p>The last section (<a href="chap5_mj.html#X863CA58179B1CB60"><span class="RefLink">5.3</span></a>) of this chapter has some functions which allow the user to use coset signatures with even less effort. But be aware that these functions make choices for you that you probably do not want if you do very involved calculations. In particular, the coset signatures are not stored globally and hence cannot be reused. For a demonstration of these easy-to-use functions, see chapter <a href="chap3_mj.html#X7FF2C4BE83D0ED44"><span class="RefLink">3</span></a></p>
+
+<p><a id="X846EA99D84B44C31" name="X846EA99D84B44C31"></a></p>
+
+<h4>5.1 <span class="Heading">The Coset Signature</span></h4>
+
+<p>Let <span class="SimpleMath">\(R \subseteq G\)</span> be a (partial) relative difference set (for definition see <a href="chap4_mj.html#X7DFB63A97E67C0A1"><span class="RefLink">4.1</span></a>) with forbidden set <span class="SimpleMath">\(N\subseteq G\)</span>. Let <span class="SimpleMath">\(U\leq G\)</span> be a normal subgroup and <span class="SimpleMath">\(C=\{g_1,\dots, g_{|G:U|}\}\)</span> be a system of representatives of <span class="SimpleMath">\(G/U\)</span>.</p>
+
+<p>The intersection number of <span class="SimpleMath">\(R\)</span> with <span class="SimpleMath">\(Ug_i\)</span> is defined as <span class="SimpleMath">\(v_i=|R\cap Ug_i|\)</span>. For every normal subgroup <span class="SimpleMath">\(U\leq G\)</span> the multiset <span class="SimpleMath">\(\{|R\cap Ug_i| \colon g_i\in C\}\)</span> is called <q>coset signature of <span class="SimpleMath">\(R\)</span> (relative to <span class="SimpleMath">\(U\)</span>)</q>.</p>
+
+<p>Let <span class="SimpleMath">\(D\subseteq G\)</span> be a relative difference set and <span class="SimpleMath">\(\{v_1,\dots,v_{|G:U|}\}\)</span> its coset signature. Then the following equations hold (see <a href="chapBib_mj.html#biBBruck55">[Bru55]</a>,<a href="chapBib_mj.html#biBRoederDiss">[Röd06]</a>):</p>
+
+<p class="center">\[
+\matrix{
+\sum v_i=k\\
+\sum v_i^2=\lambda(|U|-|U\cap N|)+k\\
+\sum_j v_j v_{ij}=
+	 \lambda(|U|-|g_iU \cap N|)&amp;{ for }   g_i\not\in U}
+\]</p>
+
+<p>where <span class="SimpleMath">\(v_{ij}=|D\cap g_ig_jU|\)</span>. If the forbidden set <span class="SimpleMath">\(N\)</span> is a subgroup of <span class="SimpleMath">\(G\)</span> we have <span class="SimpleMath">\(|g_iU\cap N|\)</span> is either <span class="SimpleMath">\(0\)</span> or equal to <span class="SimpleMath">\(|U\cap N|\)</span>.</p>
+
+<p>Given a group <span class="SimpleMath">\(G\)</span>, the forbidden set <span class="SimpleMath">\(N\subseteq G\)</span> and some normal subgroup <span class="SimpleMath">\(U\leq G\)</span>, the right sides of this equations are known. So we may ask for tuples <span class="SimpleMath">\((v_1,\dots,v_{|G:U|})\)</span> solving this system of equations. Of course, we index the <span class="SimpleMath">\(v_i\)</span> with the elements of <span class="SimpleMath">\(G/U\)</span>, so the last equation poses conditions to the ordering of the tuple <span class="SimpleMath">\((v_1,\dots,v_{|G:U|})\)</span>.</p>
+
+<p>So we call any multiset <span class="SimpleMath">\(\{v_1,\dots,v_{|G:U|}\}\)</span> solving the above equations an <q>admissible signature</q> for <span class="SimpleMath">\(U\)</span>.</p>
+
+<p><a id="X7E8564667BAAA8C5" name="X7E8564667BAAA8C5"></a></p>
+
+<h5>5.1-1 CosetSignatureOfSet</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; CosetSignatureOfSet</code>( <var class="Arg">set</var>, <var class="Arg">cosets</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p><code class="code">CosetSignatureOfSet( <var class="Arg">set</var>,<var class="Arg">cosets</var>)</code> returns the <em>ordered list</em> of intersection numbers of <var class="Arg">set</var>. That is, the size of the intersection of <var class="Arg">set</var> with each Element of <var class="Arg">cosets</var>.</p>
+
+<p>Note that it is not tested, if <var class="Arg">cosets</var> is really a list of cosets. <code class="code">CosetSignatureOfSet( <var class="Arg">set</var>,<var class="Arg">cosets</var>)</code> works for any List <var class="Arg">set</var> and any list of lists <var class="Arg">cosets</var>. So be careful!</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=SymmetricGroup(5);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A:=AlternatingGroup(5);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">CosetSignatureOfSet([(1,2),(1,5),(1,2,3)],RightCosets(G,A));</span>
+[ 1, 2 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">CosetSignatureOfSet([(1,2),(1,5),(1,2,3)],[A]);              </span>
+[ 1 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">CosetSignatureOfSet([(1,2),(1,5),(1,2,3)],[[(1,2),(1,2,3)],[(3,2,1)]]);</span>
+[ 0, 2 ]
+</pre></div>
+
+<p><a id="X7B83002C785EB172" name="X7B83002C785EB172"></a></p>
+
+<h5>5.1-2 CosetSignatures</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; CosetSignatures</code>( <var class="Arg">Gsize</var>, <var class="Arg">Usize</var>, <var class="Arg">diffsetorder</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; CosetSignatures</code>( <var class="Arg">Gsize</var>, <var class="Arg">Nsize</var>, <var class="Arg">Usize</var>, <var class="Arg">Intersectsizes</var>, <var class="Arg">k</var>, <var class="Arg">lambda</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p><code class="code">CosetSignatures( <var class="Arg">Gsize</var>,<var class="Arg">Usize</var>,<var class="Arg">diffsetorder</var>)</code> returns all <span class="SimpleMath">\(&lt;Gsize&gt;/&lt;Usize&gt;\)</span> tuples such that the sum of the squares of each tuple equals <var class="Arg">Usize</var>+<var class="Arg">diffsetorder</var>. And the sum of each tuple equals <var class="Arg">diffsetorder</var>+1.</p>
+
+<p>These are necessary conditions for signatures of difference sets and normal subgroups of order <var class="Arg">Usize</var> in groups of order <var class="Arg">Gsize</var> (see <a href="chap5_mj.html#X846EA99D84B44C31"><span class="RefLink">5.1</span></a>).</p>
+
+<p><code class="code">CosetSignatures( <var class="Arg">Gsize</var>,<var class="Arg">Nsize</var>,<var class="Arg">Usize</var>,<var class="Arg">Intersectsizes</var>,<var class="Arg">k</var>,<var class="Arg">lambda</var>)</code> Calculates all multiset meeting some conditions for signatures of relative difference sets and normal subgroups of order <var class="Arg">Usize</var> in groups of order <var class="Arg">Gsize</var> (see <a href="chap5_mj.html#X846EA99D84B44C31"><span class="RefLink">5.1</span></a>). Here <var class="Arg">Nsize</var> is the size of the forbidden group, <var class="Arg">Intersectsizes</var> is a list of integers determining the size of the intersection of the forbidden set and the normal Subgroup of order <var class="Arg">Usize</var>. The parameters <var class="Arg">k</var> and <var class="Arg">lambda</var> are the usual ones for designs. <code class="code">CosetSignatures</code> returns a list containing one pair for each entry <var class="Arg">i</var> of <var class="Arg">Intersectsizes</var>. The first entry of this pair is <span class="SimpleMath">\([&lt;Gsize&gt;,&lt;Nsize&gt;,&lt;Usize&gt;,&lt;i&gt;,&lt;k&gt;,&lt;lambda&gt;]\)</span> and the second one is a list of admissible signatures with these parameters.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">CosetSignatures(256,16,64,[1,4,8,16],17,1);  </span>
+[ [ [ 256, 16, 64, 1, 17, 1 ], [  ] ], 
+  [ [ 256, 16, 64, 4, 17, 1 ], [ [ 3, 4, 4, 6 ] ] ], 
+  [ [ 256, 16, 64, 8, 17, 1 ], [ [ 4, 4, 4, 5 ] ] ], 
+  [ [ 256, 16, 64, 16, 17, 1 ], [  ] ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">#And for an ordinary difference set of order 16.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">CosetSignatures(273,1,39,[1],17,1);  </span>
+[ [ [ 273, 1, 39, 1, 17, 1 ], 
+      [ [ 0, 1, 2, 3, 3, 4, 4 ], [ 0, 2, 2, 2, 3, 3, 5 ], 
+          [ 1, 1, 1, 2, 4, 4, 4 ], [ 1, 1, 1, 3, 3, 3, 5 ], 
+          [ 1, 1, 2, 2, 2, 4, 5 ] ] ] ]
+</pre></div>
+
+<p><a id="X7D8D045E85CD0289" name="X7D8D045E85CD0289"></a></p>
+
+<h5>5.1-3 TestSignatureLargeIndex</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; TestSignatureLargeIndex</code>( <var class="Arg">sig</var>, <var class="Arg">group</var>, <var class="Arg">Normalsg</var>[, <var class="Arg">factorgrp</var>] )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p><em>this does only work for ordinary difference sets, not for relative difference sets in general</em></p>
+
+<p><code class="code">TestSignatureLargeIndex(<var class="Arg">sig</var>,<var class="Arg">group</var>,<var class="Arg">Normalsg</var>[,<var class="Arg">factorgrp</var>])</code> tests if <var class="Arg">sig</var> meets some necessary conditions of <a href="chap5_mj.html#X846EA99D84B44C31"><span class="RefLink">5.1</span></a> to be a signature for a difference set in <var class="Arg">group</var> for the normal subgroup <var class="Arg">Normalsg</var>. <var class="Arg">factorgrp</var> is the factorgroup <var class="Arg">group</var>/<var class="Arg">Normalsg</var>. The returned value is <var class="Arg">true</var> or <var class="Arg">false</var> resp.</p>
+
+<p><a id="X7BB5C2EF7CB3F68E" name="X7BB5C2EF7CB3F68E"></a></p>
+
+<h5>5.1-4 TestSignatureCyclicFactorGroup</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; TestSignatureCyclicFactorGroup</code>( <var class="Arg">sig</var>, <var class="Arg">Nsize</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p><em>This does only work for ordinary difference sets, not for relative difference sets in general</em></p>
+
+<p><code class="code">TestSignatureCyclicFactorGroup(<var class="Arg">sig</var>,<var class="Arg">Nsize</var>)</code> test if <var class="Arg">sig</var> meets meets some necessary conditions of <a href="chap5_mj.html#X846EA99D84B44C31"><span class="RefLink">5.1</span></a> to be a signature for a difference set in some group, which has a normal subgroup of size <var class="Arg">Nsize</var> such that the factor group is cyclic. The returned value is <var class="Arg">true</var> or <var class="Arg">false</var> resp.</p>
+
+<p><a id="X85997E008215BA4D" name="X85997E008215BA4D"></a></p>
+
+<h5>5.1-5 TestedSignatures</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; TestedSignatures</code>( <var class="Arg">sigs</var>, <var class="Arg">group</var>, <var class="Arg">Normalsg</var>[, <var class="Arg">maxtest</var>][, <var class="Arg">moretest</var>] )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p><em>this does only work for ordinary difference sets, not for relative difference sets in general</em></p>
+
+<p>Let <var class="Arg">sigs</var> be a list of possible signatures as returned by <code class="func">CosetSignatures</code> (<a href="chap5_mj.html#X7B83002C785EB172"><span class="RefLink">5.1-2</span></a>). Let <var class="Arg">Normalsg</var> be a subgroup of <var class="Arg">group</var>. For each signature in <var class="Arg">sigs</var>, the necessary conditions described in <a href="chap5_mj.html#X846EA99D84B44C31"><span class="RefLink">5.1</span></a> are tested to decide if the signature can be a signature of a difference set in <var class="Arg">group</var> for for the normal subgroup <var class="Arg">Normalsg</var>.</p>
+
+<p>As this involves computation for all permutations of the signature, this can be very costly. The argument <var class="Arg">maxtest</var> determines how many permutations are admissible. If <var class="Arg">maxtest</var>=0, all signatures are tested, regardless of how much work is necessary for this. If a signature has too many permutations, it is returned without test. Even though it is not wise, <code class="code"><var class="Arg">maxtest</var>=0</code> is the default option. If <code class="code">InfoLevel(InfoRDS)</code> is at least <span class="SimpleMath">\(2\)</span>, information about skipped signatures is echoed.</p>
+
+<p>If the boolean value <var class="Arg">moretest</var> is <var class="Arg">false</var> and all signatures in <var class="Arg">sigs</var> but the last one are found to be not admissible, the last one is returned without test. This saves the time to test the last signature, but if chances are that there is no difference set in <var class="Arg">group</var>, this may also give away a chance to find out early (every difference set has signatures, so no admissible signature means that no difference set can exist). Default is <var class="Arg">true</var>.</p>
+
+<p><code class="code">TestedSignatures</code> calls <code class="func">TestSignatureCyclicFactorGroup</code> (<a href="chap5_mj.html#X7BB5C2EF7CB3F68E"><span class="RefLink">5.1-4</span></a>) or <code class="func">TestSignatureLargeIndex</code> (<a href="chap5_mj.html#X7D8D045E85CD0289"><span class="RefLink">5.1-3</span></a>) and returns a sublist of <var class="Arg">sigs</var>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=SmallGroup(273,2);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">N:=First(NormalSubgroups(G),g-&gt;Order(g)=39);</span>
+Group([ f1, f3 ])
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sigs:=CosetSignatures(273,1,39,[1],17,1);  </span>
+[ [ [ 273, 1, 39, 1, 17, 1 ], 
+      [ [ 0, 1, 2, 3, 3, 4, 4 ], [ 0, 2, 2, 2, 3, 3, 5 ], 
+          [ 1, 1, 1, 2, 4, 4, 4 ], [ 1, 1, 1, 3, 3, 3, 5 ], 
+          [ 1, 1, 2, 2, 2, 4, 5 ] ] ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">TestedSignatures(sigs[1][2],G,N);                              </span>
+[ [ 1, 1, 1, 2, 4, 4, 4 ], [ 1, 1, 1, 3, 3, 3, 5 ] ]
+</pre></div>
+
+<p><a id="X7AC79D9287634B7B" name="X7AC79D9287634B7B"></a></p>
+
+<h5>5.1-6 TestedSignaturesRelative</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; TestedSignaturesRelative</code>( <var class="Arg">sigs</var>, <var class="Arg">fgdata</var>[, <var class="Arg">maxtest</var>][, <var class="Arg">moretest</var>] )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p><code class="code">TestedSignaturesRelative</code> takes a list <var class="Arg">sigs</var> of lists of integers and returns a those which may be signatures of relative difference sets with forbidden set.</p>
+
+<p><var class="Arg">fgdata</var> is a record as returned by <code class="code">RDSFactorGroupData(<var class="Arg">U</var>,<var class="Arg">N</var>,<var class="Arg">lambda</var>,<var class="Arg">Gdata</var>)</code> If <var class="Arg">maxtest</var> is set, a signature <span class="SimpleMath">\(s\)</span> is only tested if <code class="code">NrPermutationsList(s)</code> is less than <var class="Arg">maxtest</var> if <var class="Arg">maxtest</var> is set to 0, all signatures are tested this is the default. If <var class="Arg">moretest</var> is tue, a signature is tested even if it is the only one left. This means we do not assume that there must be an admissible signature at all. The default for <var class="Arg">moretest</var> is <var class="Arg">true</var>.</p>
+
+<p><a id="X8439BA9C7F42094D" name="X8439BA9C7F42094D"></a></p>
+
+<h5>5.1-7 SigInvariant</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; SigInvariant</code>( <var class="Arg">diffset</var>, <var class="Arg">data</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Given a partial relative difference set <var class="Arg">diffset</var> and a list of records with entries <var class="Arg">cosets</var> and <var class="Arg">sigs</var>. Here <var class="Arg">cosets</var> is a full list of cosets and <var class="Arg">sigs</var> is a list of signatures that may occur for relative difference sets.</p>
+
+<p>For each record <var class="Arg">rec</var> in <var class="Arg">data</var>, the intersection numbers of <var class="Arg">diffset</var> with the cosets of <var class="Arg">rec.cosets</var> are computed stored in a set <var class="Arg">sig</var>. If none of the signatures in <var class="Arg">rec.sigs</var> is pointwise greater or equal <var class="Arg">sig</var>, <code class="code">SigInvariant( <var class="Arg">diffset</var>,<var class="Arg">data</var>) returns `fail</code>. Otherwise <var class="Arg">sig</var> is added to a list of signatures that is returned.</p>
+
+<p>Note the returned invariant is that of <span class="SimpleMath">\(diffset\cup \{1\}\)</span>. The output from <code class="code">SignatureDataForNormalSubgroups</code> can be used as <var class="Arg">data</var>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=SmallGroup(273,2);                    </span>
+&lt;pc group of size 273 with 3 generators&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Gdata:=PermutationRepForDiffsetCalculations(G);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">N:=First(NormalSubgroups(G),g-&gt;Order(g)=39);</span>
+Group([ f1, f3 ])
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sigs:=CosetSignatures(273,1,39,[1],17,1);  </span>
+[ [ [ 273, 1, 39, 1, 17, 1 ], 
+      [ [ 0, 1, 2, 3, 3, 4, 4 ], [ 0, 2, 2, 2, 3, 3, 5 ], 
+          [ 1, 1, 1, 2, 4, 4, 4 ], [ 1, 1, 1, 3, 3, 3, 5 ], 
+          [ 1, 1, 2, 2, 2, 4, 5 ] ] ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">TestedSignatures(sigs[1][2],G,N);                              </span>
+[ [ 1, 1, 1, 2, 4, 4, 4 ], [ 1, 1, 1, 3, 3, 3, 5 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sigs:=TestedSignatures(sigs[1][2],G,N);</span>
+[ [ 1, 1, 1, 2, 4, 4, 4 ], [ 1, 1, 1, 3, 3, 3, 5 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">  ## calculate cosets in permutation notation:</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">rc:=List(RightCosets(G,N),i-&gt;GroupList2PermList(Set(i),Gdata));;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data:=[rec(cosets:=rc,sigs:=sigs)];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SigInvariant([3,4,5],data);</span>
+[ [ [ 0, 0, 0, 0, 0, 1, 3 ], 1 ] ]
+</pre></div>
+
+<p>For an example using <code class="func">SignatureDataForNormalSubgroups</code> (<a href="chap5_mj.html#X7DA8A6FE80AF4877"><span class="RefLink">5.1-8</span></a>) see the example after <code class="func">ReducedStartsets</code> (<a href="chap5_mj.html#X7E82511B86FA2F0F"><span class="RefLink">5.1-12</span></a>) below.</p>
+
+<p><a id="X7DA8A6FE80AF4877" name="X7DA8A6FE80AF4877"></a></p>
+
+<h5>5.1-8 SignatureDataForNormalSubgroups</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; SignatureDataForNormalSubgroups</code>( <var class="Arg">Normals</var>, <var class="Arg">globalSigData</var>, <var class="Arg">forbiddenSet</var>, <var class="Arg">Gdata</var>, <var class="Arg">parameters</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Let <var class="Arg">Gdata</var> be a record as returned by <code class="func">PermutationRepForDiffsetCalculations</code> (<a href="chap4_mj.html#X7B069F4181871B66"><span class="RefLink">4.3-1</span></a>). Let <var class="Arg">Normals</var> be a list of normal subgroups of <var class="Arg">Gdata.G</var>, and <var class="Arg">forbiddenSet</var> the forbidden set (as set of group elements or group).</p>
+
+<p><var class="Arg">parameters</var> must be a list of length 4 of the form &lt;[k,lambda,maxtest,moretest]&gt; with <var class="Arg">k</var> the length of the relative difference set to be constructed and <var class="Arg">lambda</var> the parameter as always. <var class="Arg">maxtest</var> and <var class="Arg">moretest</var> are passed to <code class="code">TestedSignaturesRelative</code> and must be set.</p>
+
+<p><code class="code">SignatureDataForNormalSubgroups</code> returns a list containing one record for each group <span class="SimpleMath">\(U\)</span> in <var class="Arg">Normals</var>. This record contains:</p>
+
+<ol>
+<li><p>the subgroup <var class="Arg">U</var> named &lt;.subgroup&gt;</p>
+
+</li>
+<li><p>the signatures &lt;.sigs&gt; for <var class="Arg">U</var></p>
+
+</li>
+<li><p>the cosets &lt;.cosets&gt; modulo <var class="Arg">U</var> as lists of integers</p>
+
+</li>
+</ol>
+<p>Moreover, the list <var class="Arg">globalSigData</var> is used to store global information which can be reused with other groups. The <span class="SimpleMath">\(i^{th}\)</span> entry of <var class="Arg">globalSigData</var> is a list of records that contains all known information about subgroups of order <span class="SimpleMath">\(i\)</span>. Each of these records has the following components:</p>
+
+
+<dl>
+<dt><strong class="Mark">1.</strong></dt>
+<dd><p>&lt;.cspara&gt; the parameters for <code class="func">CosetSignatures</code> (<a href="chap5_mj.html#X7B83002C785EB172"><span class="RefLink">5.1-2</span></a>)</p>
+
+</dd>
+<dt><strong class="Mark">2.</strong></dt>
+<dd><p>&lt;.sigs&gt; the output of <code class="func">CosetSignatures</code> (<a href="chap5_mj.html#X7B83002C785EB172"><span class="RefLink">5.1-2</span></a>) when the input is &lt;.cspara&gt;</p>
+
+</dd>
+<dt><strong class="Mark">3.</strong></dt>
+<dd><p>&lt;.fgsigs&gt; a list of records containing data about factor groups with parameters &lt;.cspara&gt;:</p>
+
+</dd>
+<dt><strong class="Mark">3.1.</strong></dt>
+<dd><p>&lt;.fg&gt; the factor group</p>
+
+</dd>
+<dt><strong class="Mark">3.2.</strong></dt>
+<dd><p>&lt;.fgaut&gt; the automorphism group of &lt;.fg&gt;</p>
+
+</dd>
+<dt><strong class="Mark">3.3.</strong></dt>
+<dd><p>&lt;.Nfg&gt; the image of the forbidden set <span class="SimpleMath">\(N\)</span> under the natural epimorphism to &lt;.fg&gt;</p>
+
+</dd>
+<dt><strong class="Mark">3.4.</strong></dt>
+<dd><p>&lt;.fgintersect&gt; the pairs <span class="SimpleMath">\([g,|g\cap N| ]\)</span> for all <span class="SimpleMath">\(g\)</span> in &lt;.fg&gt;. Here <span class="SimpleMath">\(N\)</span> is the forbidden set.</p>
+
+</dd>
+<dt><strong class="Mark">3.5.</strong></dt>
+<dd><p>&lt;.sigs&gt; the known admissible signatures (this is a subset of the set in number 2. of course)</p>
+
+</dd>
+</dl>
+<p>The list <var class="Arg">globalSigData</var> can be used if different groups are studied. If a group has a normal subgroup with parameters (in the sense of &lt;.cspara&gt;) listed in <var class="Arg">globalSigData</var>, the signatures from a previous calculation may be used. Of course, the factor groups have to be checked first. This check is done with <code class="func">MatchingFGData</code> (<a href="chap5_mj.html#X8575C5B48075B4C7"><span class="RefLink">5.1-11</span></a>) or <code class="func">MatchingFGDataNonGrp</code> (<a href="chap5_mj.html#X87D4D94385362348"><span class="RefLink">5.1-10</span></a>).</p>
+
+<p>So the second run of <code class="code">SignatureDataForNormalSubgroups</code> with the same parameters and different <var class="Arg">Gdata</var> and <var class="Arg">Normals</var> will normally be much faster, as the signatures are already stored in <var class="Arg">globalSigData</var>. Note that <var class="Arg">maxtest</var> and <var class="Arg">moretest</var> are not stored. So a second run with larger <var class="Arg">maxtest</var> will not result in a recalculation of signatures.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=CyclicGroup(57);</span>
+&lt;pc group of size 57 with 2 generators&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Gdata:=PermutationRepForDiffsetCalculations(G);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SignatureDataForNormalSubgroups(NormalSubgroups(Gdata.G),sigdata,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">[One(Gdata.G)],Gdata,[8,1,10^6,true]);   # for ordinary diffset of order 7.</span>
+[ rec( subgroup := Group([ f1*f2^6 ]), 
+      sigs := [ [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2 ] ], 
+      cosets := [ [ 1, 20, 40 ], [ 3, 23, 43 ], [ 6, 26, 46 ], [ 9, 29, 49 ], 
+      	     	  [ 12, 32, 52 ], [ 15, 35, 55 ], [ 18, 38, 57 ], 
+		  [ 4, 21, 41 ], [ 7, 24, 44 ], [ 10, 27, 47 ], 
+          	  [ 13, 30, 50 ], [ 16, 33, 53 ], [ 19, 36, 56 ], 
+		  [ 2, 22, 39 ], [ 5, 25, 42 ], [ 8, 28, 45 ], [ 11, 31, 48 ], 
+		  [ 14, 34, 51 ], [ 17, 37, 54 ] ] ), 
+  rec( subgroup := Group([ f2 ]), sigs := [ [ 1, 3, 4 ] ], 
+      cosets := [ [ 1, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 
+      	     	  45, 48, 51, 54 ], 
+          [ 2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35, 38, 41, 44, 47, 50,
+	    53, 56 ], 
+          [ 4, 7, 10, 13, 16, 19, 22, 25, 28, 31, 34, 37, 40, 43, 46, 49,
+	     52, 55, 57 ] ] ) ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Filtered([1..Size(sigdata)],i-&gt;IsBound(sigdata[i]));</span>
+[ 3, 19 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Size(sigdata[3]);</span>
+2
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sigdata[3][1].cspara;sigdata[3][2].cspara;</span>
+[ 57, 1, 3, 1, 7, 1 ]
+[ 57, 1, 3, 1, 8, 1 ]
+</pre></div>
+
+<p>The following three functions are used by <code class="func">SignatureDataForNormalSubgroups</code>. If you do not want to write your own function for signature management, you might not need them.</p>
+
+<p><a id="X791D80CD82A75C86" name="X791D80CD82A75C86"></a></p>
+
+<h5>5.1-9 RDSFactorGroupData</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; RDSFactorGroupData</code>( <var class="Arg">U</var>, <var class="Arg">N</var>, <var class="Arg">lambda</var>, <var class="Arg">Gdata</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>takes the subgroup <var class="Arg">U</var> of <var class="Arg">G</var>, the forbidden set <var class="Arg">N</var> as a subgroup or subset of <var class="Arg">G</var> and the record of data <var class="Arg">Gdata</var> as returned by <code class="code">PermutationRepForDiffsetCalculations(<var class="Arg">G</var>)</code> and returns a record containing</p>
+
+
+<dl>
+<dt><strong class="Mark">.fg</strong></dt>
+<dd><p>the factor group modulo <var class="Arg">U</var></p>
+
+</dd>
+<dt><strong class="Mark">.fglist</strong></dt>
+<dd><p>the factor group as a strictly ordered list</p>
+
+</dd>
+<dt><strong class="Mark">.cosets</strong></dt>
+<dd><p>the cosets modulo <var class="Arg">U</var> as lists of integers</p>
+
+</dd>
+<dt><strong class="Mark">.lambda</strong></dt>
+<dd><p>the parameter <var class="Arg">lambda</var> as passed to the function</p>
+
+</dd>
+<dt><strong class="Mark">.Usize</strong></dt>
+<dd><p>the size of <var class="Arg">U</var></p>
+
+</dd>
+<dt><strong class="Mark">.fgaut</strong></dt>
+<dd><p>the automorphism group of &lt;.fg&gt;</p>
+
+</dd>
+<dt><strong class="Mark">.Nfg</strong></dt>
+<dd><p>the image of <var class="Arg">N</var> in &lt;.fg&gt;</p>
+
+</dd>
+<dt><strong class="Mark">.fgintersect</strong></dt>
+<dd><p>a list of pairs such that the <span class="SimpleMath">\(i^{th}\)</span> entry is the pair consisting of &lt;.fg[i]&gt; and the size of the intersection of &lt;.fg&gt; with &lt;.Nfg&gt; as cosets modulo <var class="Arg">U</var>.</p>
+
+</dd>
+<dt><strong class="Mark">.intersectshort</strong></dt>
+<dd><p>ist just the second component of &lt;.fgintersect&gt;.</p>
+
+</dd>
+</dl>
+<p><a id="X87D4D94385362348" name="X87D4D94385362348"></a></p>
+
+<h5>5.1-10 MatchingFGDataNonGrp</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; MatchingFGDataNonGrp</code>( <var class="Arg">fgdatalist</var>, <var class="Arg">fgmatchdata</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Let <var class="Arg">fgdatalist</var> be a list of records and <var class="Arg">fgmatchdata</var> a record with components &lt;.fg&gt;, &lt;.Nfg&gt; and &lt;.fgintersect&gt; as returned by <code class="func">RDSFactorGroupData</code> (<a href="chap5_mj.html#X791D80CD82A75C86"><span class="RefLink">5.1-9</span></a>). Then <code class="code">MatchingFGDataNonGrp</code> returns the entry of <var class="Arg">fgdatalist</var> that defines the same admissible signatures as <var class="Arg">fgmatchdata</var>. If no such entry exists, <code class="keyw">fail</code> is returned.</p>
+
+<p>The forbidden set <span class="SimpleMath">\(N\)</span> is not assumed to be a group.</p>
+
+<p><a id="X8575C5B48075B4C7" name="X8575C5B48075B4C7"></a></p>
+
+<h5>5.1-11 MatchingFGData</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; MatchingFGData</code>( <var class="Arg">fgdatalist</var>, <var class="Arg">fgmatchdata</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Let <var class="Arg">fgdatalist</var> be a list of records and <var class="Arg">fgmatchdata</var> a record with components &lt;.fg&gt;, &lt;.Nfg&gt;, &lt;.fgintersect&gt; and &lt;.fgaut&gt; as returned by <code class="func">RDSFactorGroupData</code> (<a href="chap5_mj.html#X791D80CD82A75C86"><span class="RefLink">5.1-9</span></a>). Then <code class="code">MatchingFGDataNonGrp</code> returns the entry of <var class="Arg">fgdatalist</var> that defines the same admissible signatures as <var class="Arg">fgmatchdata</var>. If no such entry exists, <code class="keyw">fail</code> is returned.</p>
+
+<p>Here the forbidden set <span class="SimpleMath">\(N\)</span> has to be a group.</p>
+
+<p><a id="X7E82511B86FA2F0F" name="X7E82511B86FA2F0F"></a></p>
+
+<h5>5.1-12 ReducedStartsets</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ReducedStartsets</code>( <var class="Arg">startsets</var>, <var class="Arg">autlist</var>, <var class="Arg">csdata</var>, <var class="Arg">Gdata</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ReducedStartsets</code>( <var class="Arg">startsets</var>, <var class="Arg">autlist</var>, <var class="Arg">func</var>, <var class="Arg">Gdata</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Let <var class="Arg">startsets</var> be a set of partial relative difference sets, <var class="Arg">autlist</var> a list of permutation groups and <var class="Arg">Gdata</var> record returned by <code class="code">PermutationRepForDiffsetCalculations</code>. Then <code class="code">ReducedStartsets</code> partitions the list <var class="Arg">startsets</var> according to the values of the function <var class="Arg">func</var> and performs a test for equivalence on the elements of the partition. The list returned is a sublist of <var class="Arg">startsets</var> of pairwise non-equivalent partial relative difference sets if <var class="Arg">func</var> is an invariant for partial relative difference sets. All elements for which <var class="Arg">func</var> returns <code class="keyw">fail</code> are discarded.</p>
+
+<p>If a list <var class="Arg">csdata</var> of records as used for <code class="func">SigInvariant</code> (<a href="chap5_mj.html#X8439BA9C7F42094D"><span class="RefLink">5.1-7</span></a>) (i.e. containing &lt;.cosets&gt; and &lt;.signatures&gt;) is passed, then <code class="code">ReducedStartsets</code> uses <code class="func">SigInvariant</code> (<a href="chap5_mj.html#X8439BA9C7F42094D"><span class="RefLink">5.1-7</span></a>) for <var class="Arg">func</var>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=CyclicGroup(57);</span>
+&lt;pc group of size 57 with 2 generators&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Gdata:=PermutationRepForDiffsetCalculations(G);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">cosetsigs:=SignatureDataForNormalSubgroups(NormalSubgroups(Gdata.G),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">sigdata, [One(Gdata.G)],Gdata,[8,1,10^6,true]);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SigInvariant([3,4,5,9],cosetsigs);</span>
+[ [ [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1 ], 1 ], [ [ 1, 1, 3 ], 1 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ssets:=AllDiffsets([],2,[],Gdata);; </span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Size(ssets);</span>
+1458
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Size(ReducedStartsets(ssets,[Group(())],cosetsigs,Gdata));</span>
+#I  Size 1458
+#I  5/ 0 @ 0:00:00.126
+486
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Size(ReducedStartsets(ssets,[Gdata.Ai],cosetsigs,Gdata)); </span>
+#I  Size 1458
+#I  5/ 0 @ 0:00:00.123
+17
+</pre></div>
+
+<p><a id="X8387C9217ED3C3F9" name="X8387C9217ED3C3F9"></a></p>
+
+<h5>5.1-13 RDS_MaxAutsizeForOrbitCalculation</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; RDS_MaxAutsizeForOrbitCalculation</code></td><td class="tdright">(&nbsp;global variable&nbsp;)</td></tr></table></div>
+<p>In <code class="func">ReducedStartsets</code> (<a href="chap5_mj.html#X7E82511B86FA2F0F"><span class="RefLink">5.1-12</span></a>), a bound is needed to decide if <code class="code">Orbit</code> or <code class="code">RepresentativeAction</code> should be used. If the group is larger than <var class="Arg">RDS_MaxAutsizeForOrbitCalculation</var>, <code class="code">RepresentativeAction</code> is used. The default value for <code class="code">RDS_MaxAutsizeForOrbitCalculation</code> is <span class="SimpleMath">\(5*10^6\)</span>. You can change it by simply setting it to a different value.</p>
+
+<p><a id="X81753DBD80CD7B2C" name="X81753DBD80CD7B2C"></a></p>
+
+<h4>5.2 <span class="Heading">An invariant for large lambda</span></h4>
+
+<p><a id="X81EDE115784DE76B" name="X81EDE115784DE76B"></a></p>
+
+<h5>5.2-1 MultiplicityInvariantLargeLambda</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; MultiplicityInvariantLargeLambda</code>( <var class="Arg">set</var>, <var class="Arg">Gdata</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Let <var class="Arg">set</var> be a partial relative difference set with <span class="SimpleMath">\(\lambda&gt;1\)</span>. Set <code class="code"><var class="Arg">P</var>:=AllPresentables(<var class="Arg">set</var>,<var class="Arg">Gdata</var>)</code> then the set of multiplicities of <var class="Arg">P</var> is an invariant for partial relative difference sets.</p>
+
+<p><code class="code">MultiplicityInvariantLargeLambda</code> returns a list in a form as <code class="code">Collected</code> does.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=CyclicGroup(7);;Gdata:=PermutationRepForDiffsetCalculations(G);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AllPresentables([2,3],Gdata);</span>
+[ 2, 3, 7, 2, 7, 6 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">MultiplicityInvariantLargeLambda([2,3],Gdata);</span>
+[ [ 1, 2 ], [ 2, 2 ] ]
+</pre></div>
+
+<p>(Read this output as: two elements occur once and two occur twice).</p>
+
+<p>This invariant can be used for <code class="func">ReducedStartsets</code> (<a href="chap5_mj.html#X7E82511B86FA2F0F"><span class="RefLink">5.1-12</span></a>) complementary to the signature invariant by defining</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">partfunc:=function(list)</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">local sig;                                           </span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">if sig=fail</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">then return fail;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">fi;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">return [MultiplicityInvariantLargeLambda(list,Gdata),SigInvariant(list,sigdata)];</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">end;</span>
+function( list ) ... end
+</pre></div>
+
+<p><var class="Arg">partfunc</var> can then be passed to <code class="func">ReducedStartsets</code> (<a href="chap5_mj.html#X7E82511B86FA2F0F"><span class="RefLink">5.1-12</span></a>). Of course, <var class="Arg">sigdata</var> has to be the list of records defining the coset signatures.</p>
+
+<p><a id="X863CA58179B1CB60" name="X863CA58179B1CB60"></a></p>
+
+<h4>5.3 <span class="Heading">Blackbox functions</span></h4>
+
+<p>Here are a few functions used in chapter <a href="chap3_mj.html#X7FF2C4BE83D0ED44"><span class="RefLink">3</span></a>. These are meant as black boxes for quick tests. Some of them make choices for you which might not be suitable to the chase you consider, so for serious studies, consider using the more complicated-looking functions above (an example for this comprises chapter <a href="chap6_mj.html#X7CF5D7C480DE6CDC"><span class="RefLink">6</span></a>).</p>
+
+<p><a id="X7CA804567AC447CB" name="X7CA804567AC447CB"></a></p>
+
+<h5>5.3-1 SignatureData</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; SignatureData</code>( <var class="Arg">Gdata</var>, <var class="Arg">forbiddenSet</var>, <var class="Arg">k</var>, <var class="Arg">lambda</var>, <var class="Arg">maxtest</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Let <var class="Arg">Gdata</var> be a record as returned by <code class="func">PermutationRepForDiffsetCalculations</code> (<a href="chap4_mj.html#X7B069F4181871B66"><span class="RefLink">4.3-1</span></a>). Let <var class="Arg">forbiddenSet</var> the forbidden set (as set or group).</p>
+
+<p><var class="Arg">k</var> is the length of the relative difference set to be constructed and <var class="Arg">lambda</var> the usual parameter. <var class="Arg">maxtest</var> is the Then <code class="code">SignatureData</code> calls <code class="func">SignatureDataForNormalSubgroups</code> (<a href="chap5_mj.html#X7DA8A6FE80AF4877"><span class="RefLink">5.1-8</span></a>) for normal subgroups of order at least <code class="code">RootInt(Gdata.G)</code>. Here <var class="Arg">maxtest</var> is an integer which determines how many permutations of a possible signature are checked to be a sorted signature. Choose a value of at least <span class="SimpleMath">\(10^5\)</span>. Larger numbers here normally result in better results when generating difference sets (making reduction more effective).</p>
+
+<p><code class="code">SignatureData</code> chooses normal subgroups of <var class="Arg">Gdata.G</var> and uses <code class="func">SignatureDataForNormalSubgroups</code> (<a href="chap5_mj.html#X7DA8A6FE80AF4877"><span class="RefLink">5.1-8</span></a>) to calculate signature data. The global data generated by <code class="func">SignatureDataForNormalSubgroups</code> (<a href="chap5_mj.html#X7DA8A6FE80AF4877"><span class="RefLink">5.1-8</span></a>) is just discarded.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=CyclicGroup(57);;Gdata:=PermutationRepForDiffsetCalculations(G);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sigdat:=SignatureData(Gdata,[One(Gdata.G)],8,1,10^5);</span>
+[ rec( 
+      cosets := 
+        [ [ 1, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 
+              51, 54 ], 
+          [ 2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35, 38, 41, 44, 47, 50, 
+              53, 56 ], 
+          [ 4, 7, 10, 13, 16, 19, 22, 25, 28, 31, 34, 37, 40, 43, 46, 49, 52, 
+              55, 57 ] ], sigs := [ [ 1, 3, 4 ] ], subgroup := Group([ f2 ]) 
+     ) ]
+</pre></div>
+
+<p><a id="X7A1590D98366313A" name="X7A1590D98366313A"></a></p>
+
+<h5>5.3-2 NormalSgsHavingAtMostNSigs</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; NormalSgsHavingAtMostNSigs</code>( <var class="Arg">sigdata</var>, <var class="Arg">n</var>, <var class="Arg">lengthlist</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Let <var class="Arg">sigdata</var> be a list as returned by <code class="func">SignatureDataForNormalSubgroups</code> (<a href="chap5_mj.html#X7DA8A6FE80AF4877"><span class="RefLink">5.1-8</span></a>), an integer <var class="Arg">n</var> and a list of integers <var class="Arg">lengthlist</var>. <code class="code">NormalSgsHavingAtMostNSigs</code> filters <var class="Arg">sigdata</var> and returns a list of records with components .subgroup and .sigs is returned, such that for every entry .subgroup is a normal subgroup of index in <var class="Arg">lengthlist</var> having at most <var class="Arg">n</var> signatures.</p>
+
+<p><a id="X868C0AAD7F5957E5" name="X868C0AAD7F5957E5"></a></p>
+
+<h5>5.3-3 SuitableAutomorphismsForReduction</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; SuitableAutomorphismsForReduction</code>( <var class="Arg">Gdata</var>, <var class="Arg">normalsg</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Given a normal subgroup <var class="Arg">normalsg</var> of <var class="Arg">Gdata.G</var>, the function returns a list containing the group of automorphisms of <var class="Arg">Gdata.G</var> which stabilizes all cosets modulo <var class="Arg">normalsg</var>. This group is returned as a group of permutations on <var class="Arg">Gdata.Glist</var> (which is actually the right regular representation). The returned list can be used with <code class="func">StartsetsInCoset</code> (<a href="chap5_mj.html#X7A743EFE860EA1AF"><span class="RefLink">5.3-4</span></a>).</p>
+
+<p><a id="X7A743EFE860EA1AF" name="X7A743EFE860EA1AF"></a></p>
+
+<h5>5.3-4 StartsetsInCoset</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; StartsetsInCoset</code>( <var class="Arg">ssets</var>, <var class="Arg">coset</var>, <var class="Arg">forbiddenSet</var>, <var class="Arg">aim</var>, <var class="Arg">autlist</var>, <var class="Arg">sigdat</var>, <var class="Arg">Gdata</var>, <var class="Arg">lambda</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Assume, we want to generate difference sets <q>coset by coset</q> modulo some normal subgroup. Let <var class="Arg">ssets</var> be a (possibly empty) set of startsets, <var class="Arg">coset</var> the coset from which to take the elements to append to the startsets from <var class="Arg">ssets</var>. Furthermore, let <var class="Arg">aim</var> be the size of the generated partial difference sets (that is, the size of the elements from <var class="Arg">ssets</var> plus the number of elements to be added from <var class="Arg">coset</var>). Let <var class="Arg">autlist</var> be a list of groups of automorphisms (in permutation representation) to use with the reduction algorithm. Here the output from <code class="code">SuitableAutomorphismsForReduction</code> can be used. And <var class="Arg">Gdata</var> and sigdat are the records as returned by <code class="func">PermutationRepForDiffsetCalculations</code> (<a href="chap4_mj.html#X7B069F4181871B66"><span class="RefLink">4.3-1</span></a>) and <code class="func">SignatureDataForNormalSubgroups</code> (<a href="chap5_mj.html#X7DA8A6FE80AF4877"><span class="RefLink">5.1-8</span></a>) (or <code class="func">SignatureData</code> (<a href="chap5_mj.html#X7CA804567AC447CB"><span class="RefLink">5.3-1</span></a>), alternatively). The parameter <var class="Arg">lambda</var> is the usual one for difference sets (the number of ways of expressing elements outside the forbidden set as quotients).</p>
+
+<p>Then <code class="code">StartsetsInCoset</code> returns a list of partial difference sets (a list of lists of integers) of length <var class="Arg">aim</var>.</p>
+
+<p>The list of permutation groups <var class="Arg">autlist</var> is used for equivalence testing. Each equivalence test is performed calculating equivalence with respect to the first group, one element per equivalence class is retained and the equivalence test is repeated using the second group from <var class="Arg">autlist</var>... Using an ascending list of automorphism groups can speed up the process of equivalence testing.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=CyclicGroup(57);;Gdata:=PermutationRepForDiffsetCalculations(G);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sigdat:=SignatureData(Gdata,[One(Gdata.G)],8,1,10^5);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">N:=First(NormalSubgroups(G),n-&gt;Size(n)=19);</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">auts:=SuitableAutomorphismsForReduction(Gdata,N);</span>
+[ &lt;permutation group of size 18 with 3 generators&gt; ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">g:=One(G);;while g in N do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput"> g:=Random(G);</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">od;  </span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">coset:=GroupList2PermList(Set(RightCoset(N,g)),Gdata);</span>
+[ 2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35, 38, 41, 44, 47, 50, 53, 56 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Size(StartsetsInCoset([],coset,[],4,auts,sigdat,Gdata,1));</span>
+#I  Size 19
+#I  1/ 0 @ 0:00:00.003
+#I  Size 26
+#I  1/ 0 @ 0:00:00.001
+#I  --&gt;10 @ 0:00:00.004
+#I  Size 88
+#I  1/ 0 @ 0:00:00.003
+#I  --&gt;45 @ 0:00:00.018
+#I  Size 125
+#I  1/ 0 @ 0:00:00.006
+#I  --&gt;64 @ 0:00:00.031
+64
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Size(StartsetsInCoset([],coset,[],4,[Group(())],sigdat,Gdata,1));</span>
+#I  Size 19
+#I  1/ 0 @ 0:00:00.000
+#I  Size 136
+#I  1/ 0 @ 0:00:00.004
+#I  --&gt;136 @ 0:00:00.024
+#I  Size 648
+#I  1/ 0 @ 0:00:00.021
+#I  --&gt;648 @ 0:00:00.310
+#I  Size 1140
+#I  1/ 0 @ 0:00:00.036
+#I  --&gt;1140 @ 0:00:00.980
+1140
+</pre></div>
+
+
+<div class="chlinkprevnextbot">&nbsp;<a href="chap0_mj.html">[Top of Book]</a>&nbsp;  <a href="chap0_mj.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap4_mj.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap6_mj.html">[Next Chapter]</a>&nbsp;  </div>
+
+
+<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0_mj.html">Top</a>  <a href="chap1_mj.html">1</a>  <a href="chap2_mj.html">2</a>  <a href="chap3_mj.html">3</a>  <a href="chap4_mj.html">4</a>  <a href="chap5_mj.html">5</a>  <a href="chap6_mj.html">6</a>  <a href="chap7_mj.html">7</a>  <a href="chap8_mj.html">8</a>  <a href="chap9_mj.html">9</a>  <a href="chapBib_mj.html">Bib</a>  <a href="chapInd_mj.html">Ind</a>  </div>
+
+<hr />
+<p class="foot">generated by <a href="https://www.math.rwth-aachen.de/~Frank.Luebeck/GAPDoc">GAPDoc2HTML</a></p>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+         "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<script type="text/javascript"
+  src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+<title>GAP (RDS) - Chapter 3: A basic example</title>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="generator" content="GAPDoc2HTML" />
+<link rel="stylesheet" type="text/css" href="manual.css" />
+<script src="manual.js" type="text/javascript"></script>
+<script type="text/javascript">overwriteStyle();</script>
+</head>
+<body class="chap3"  onload="jscontent()">
+
+
+<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0_mj.html">Top</a>  <a href="chap1_mj.html">1</a>  <a href="chap2_mj.html">2</a>  <a href="chap3_mj.html">3</a>  <a href="chap4_mj.html">4</a>  <a href="chap5_mj.html">5</a>  <a href="chap6_mj.html">6</a>  <a href="chap7_mj.html">7</a>  <a href="chap8_mj.html">8</a>  <a href="chap9_mj.html">9</a>  <a href="chapBib_mj.html">Bib</a>  <a href="chapInd_mj.html">Ind</a>  </div>
+
+<div class="chlinkprevnexttop">&nbsp;<a href="chap0_mj.html">[Top of Book]</a>&nbsp;  <a href="chap0_mj.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap2_mj.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap4_mj.html">[Next Chapter]</a>&nbsp;  </div>
+
+<p id="mathjaxlink" class="pcenter"><a href="chap3.html">[MathJax off]</a></p>
+<p><a id="X7FF2C4BE83D0ED44" name="X7FF2C4BE83D0ED44"></a></p>
+<div class="ChapSects"><a href="chap3_mj.html#X7FF2C4BE83D0ED44">3 <span class="Heading">A basic example</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap3_mj.html#X8165C7C6874B00C7">3.1 <span class="Heading">First Step: Integers instead of group elements</span></a>
+</span>
+</div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap3_mj.html#X87CA7A107D98C9F4">3.2 <span class="Heading">Signatures: An important tool</span></a>
+</span>
+</div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap3_mj.html#X8110928F845DF6BD">3.3 <span class="Heading">Change of coset vs. brute force</span></a>
+</span>
+</div>
+</div>
+
+<h3>3 <span class="Heading">A basic example</span></h3>
+
+<p>This chapter shows a basic example of how to use <strong class="pkg">RDS</strong>. Some of the functions used here make choices which might not be optimal but should suffice for most <q>everyday</q> situations. If you plan to do more involved computations, you should also see the other chapters to learn about the concepts behind these high-level functions.</p>
+
+<p>Here we will construct relative difference sets of Dembowski-Piper type <q>b</q> and order <span class="SimpleMath">\(9\)</span> as an example. We will take the elementary abelian group as an example. The general idea is as follows: Find a <q>nice</q> normal subgroup <span class="SimpleMath">\(U\)</span> and generate relative difference sets coset by coset. The normal subgroup has to be chosen such that we know how many elements to choose from each coset modulo <span class="SimpleMath">\(U\)</span>.</p>
+
+<p>The calculations here are very easy, a more demanding example can be found in chapter <a href="chap6_mj.html#X7CF5D7C480DE6CDC"><span class="RefLink">6</span></a>.</p>
+
+<p><a id="X8165C7C6874B00C7" name="X8165C7C6874B00C7"></a></p>
+
+<h4>3.1 <span class="Heading">First Step: Integers instead of group elements</span></h4>
+
+<p>Difference sets are represented by lists of integers. Every difference set is assumed to contain <span class="SimpleMath">\(1\)</span>. This is assumed implicitly. So the lists representing difference sets <em>must not</em> contain 1 (a partial difference set of length <span class="SimpleMath">\(n\)</span> is hence represented by a list of length <span class="SimpleMath">\(n-1\)</span>). If a partial difference set contains <span class="SimpleMath">\(1\)</span>, many functions will produce errors.</p>
+
+<p>To find difference sets in a group, say <span class="SimpleMath">\(G\)</span>, begin with generating the group (and forbidden subgroup) and defining the parameters. Like this:</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage("rds");</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k:=9;;lambda:=1;;groupOrder:=81;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">forbiddenGroupOrder:=9;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=ElementaryAbelianGroup(groupOrder);</span>
+&lt;pc group of size 81 with 4 generators&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Gdata:=PermutationRepForDiffsetCalculations(G);; </span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">N:=Subgroup(G,GeneratorsOfGroup(G){[1,2]});</span>
+Group([ f1, f2 ])
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Size(N)=forbiddenGroupOrder;   #just a test...</span>
+true
+</pre></div>
+
+<p>Once we have calculated <var class="Arg">Gdata</var>, this will be used very often to represent the group <var class="Arg">G</var> as it contains much more information.</p>
+
+<p><a id="X87CA7A107D98C9F4" name="X87CA7A107D98C9F4"></a></p>
+
+<h4>3.2 <span class="Heading">Signatures: An important tool</span></h4>
+
+<p>The <q>signature</q> of a subset <span class="SimpleMath">\(S\subseteq G\)</span> of a group relative to a normal subgroup <span class="SimpleMath">\(U\)</span> is the multiset of numbers of elements <span class="SimpleMath">\(S\)</span> contains from each coset modulo <span class="SimpleMath">\(U\)</span>. Possible values of these numbers can be calculated a priori for relative difference sets.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sigdat:=SignatureData(Gdata,N,k,lambda,10^5);;</span>
+</pre></div>
+
+<p>The argument <span class="SimpleMath">\(10^5\)</span> depends on your degree of impatience. Larger numbers take more time in this step, but give better results for later reduction steps.</p>
+
+<p>Now we will look for a <q>nice</q> normal subgroup. A normal subgroup is <q>nice</q>, if it has only few signatures and the number of different entries in each signature is low. If you have different choices here do some experiments, to see what works. Let's see what we have:</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">NormalSgsHavingAtMostNSigs(sigdat,1,[1..7]); </span>
+[ rec( sigs := [ [ 3, 3, 3 ] ], subgroup := Group([ f1, f2, f3 ]) ), 
+  rec( sigs := [ [ 3, 3, 3 ] ], subgroup := Group([ f1, f2, f4 ]) ), 
+  rec( sigs := [ [ 3, 3, 3 ] ], subgroup := Group([ f1, f2, f3*f4 ]) ), 
+  rec( sigs := [ [ 3, 3, 3 ] ], subgroup := Group([ f1, f2, f3^2*f4 ]) ) ]
+</pre></div>
+
+<p>The second parameter of <code class="func">NormalSgsHavingAtMostNSigs</code> (<a href="chap5_mj.html#X7A1590D98366313A"><span class="RefLink">5.3-2</span></a>) is the maximal number of signatures the subgroup may have. The third parameter gives the desired lengths of the signatures (the index of the normal subgroup).</p>
+
+<p>So in this example we have no real choice. Let's take the first group for <span class="SimpleMath">\(U\)</span>. The signature means that we have to get <span class="SimpleMath">\(3\)</span> elements from each coset modulo <span class="SimpleMath">\(U\)</span>. So we generate startsets of length <span class="SimpleMath">\(2\)</span> in the trivial coset <span class="SimpleMath">\(U\)</span> (representing partial relative difference sets of length <span class="SimpleMath">\(3\)</span>). This could be done using <code class="func">AllDiffsets</code> (<a href="chap4_mj.html#X86AE76E97B57C066"><span class="RefLink">4.4-1</span></a>), of course. But here we will use another method. The function <code class="func">StartsetsInCoset</code> (<a href="chap5_mj.html#X7A743EFE860EA1AF"><span class="RefLink">5.3-4</span></a>) generates startsets in <span class="SimpleMath">\(U\)</span> by generating an initial set of startsets and then raising the length of each startset by <span class="SimpleMath">\(1\)</span>. Then a reduction using signatures and automorphism is performed. This is done until all startsets have the desired length or no startset remains (in which case there is no relative difference set). For the reduction, a suitable set of automorphisms must be chosen. This is done by the function <code class="func">SuitableAutomorphismsForReduction</code> (<a href="chap5_mj.html#X868C0AAD7F5957E5"><span class="RefLink">5.3-3</span></a>):</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">U:=last[1].subgroup;</span>
+Group([ f1, f2, f3 ])
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">auts:=SuitableAutomorphismsForReduction(Gdata,U);</span>
+[ &lt;permutation group of size 303264 with 8 generators&gt; ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">startsets:=StartsetsInCoset([],U,N,2,auts,sigdat,Gdata,lambda);</span>
+#I  Size 18
+#I  1/ 0 @ 0:00:00.071
+#I  Size 8
+#I  1/ 0 @ 0:00:00.038
+#I  --&gt;1 @ 0:00:00.042
+[ [ 4, 22 ] ]
+</pre></div>
+
+<p>For larger examples, this takes a wile. Taking <span class="SimpleMath">\(10^6\)</span> (or even more) for the generation of <var class="Arg">sigdat</var> can save some time here. A few remarks about the parameters of <code class="func">StartsetsInCoset</code> (<a href="chap5_mj.html#X7A743EFE860EA1AF"><span class="RefLink">5.3-4</span></a>). The first parameter <code class="code">[]</code> is the set of startsets which we start with (as we just started, this is empty). The second parameter is the coset we use to generate startsets and third parameter is the forbidden subgroup. The fourth parameter is the length of the startsets we want to generate (remember that <span class="SimpleMath">\(1\)</span> is assumed to be in every startset without being listed. So we want startsets of size <span class="SimpleMath">\(3\)</span> represented by lists of length <span class="SimpleMath">\(2\)</span>. Hence the <span class="SimpleMath">\(2\)</span> in this place). Instead of <var class="Arg">auts</var> a suitable list of groups of automorphisms of <span class="SimpleMath">\(G\)</span> in permutation representation may be inserted. These are used for the reduction of startsets. For large groups &lt;auts[1]&gt; it is a good idea to add some subgroups of &lt;auts[1]&gt; to the list (ascending in order) <var class="Arg">auts</var>, as the reduction is done using the first group in the list and then reducing the already reduced list again using the next group.</p>
+
+<p><a id="X8110928F845DF6BD" name="X8110928F845DF6BD"></a></p>
+
+<h4>3.3 <span class="Heading">Change of coset vs. brute force</span></h4>
+
+<p>Now we have startsets of length <span class="SimpleMath">\(2\)</span> in <span class="SimpleMath">\(U\)</span> and there are two possibilities:</p>
+
+<p>(1) Find <span class="SimpleMath">\(3\)</span> more elements from another coset like this:</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">cosets:=RightCosets(G,U);</span>
+[ RightCoset(Group( [ f1, f2, f3 ] ),&lt;identity&gt; of ...), 
+  RightCoset(Group( [ f1, f2, f3 ] ),f4), 
+  RightCoset(Group( [ f1, f2, f3 ] ),f4^2) ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">startsets:=StartsetsInCoset(startsets,cosets[2],N,5,auts,sigdat,Gdata,lambda);</span>
+#I  Size 27
+#I  1/ 0 @ 0:00:00.127
+#I  Size 11
+#I  1/ 0 @ 0:00:00.058
+#I  --&gt;1 @ 0:00:03.311
+#I  Size 2
+#I  2/ 2 @ 0:00:00.015
+#I  --&gt;2 @ 0:00:00.015
+[ [ 4, 22, 5, 28, 73 ], [ 4, 22, 5, 28, 77 ] ]
+</pre></div>
+
+<p>And <span class="SimpleMath">\(3\)</span> more from the last one (of course, we could also change to brute force, but it seems to work this way...).</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">startsets:=StartsetsInCoset(startsets,cosets[3],N,8,auts,sigdat,Gdata,lambda);</span>
+#I  Size 9
+#I  1/ 0 @ 0:00:00.056
+#I  Size 1
+#I  1/ 1 @ 0:00:00.006
+#I  --&gt;1 @ 0:00:00.009
+#I  Size 1
+#I  1/ 1 @ 0:00:00.006
+#I  --&gt;1 @ 0:00:00.006
+[ [ 4, 22, 5, 28, 73, 37, 66, 78 ] ]
+</pre></div>
+
+<p>So we found one difference set of order <span class="SimpleMath">\(9\)</span> in the elementary abelian group of order <span class="SimpleMath">\(81\)</span>. To get the difference set containing <span class="SimpleMath">\(1\)</span> explicitly and as a subset of <span class="SimpleMath">\(G\)</span>, say</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">PermList2GroupList(Concatenation(startsets[1],[1]),Gdata); </span>
+[ f3, f1*f3^2, f4, f2*f3*f4, f1*f2^2*f3^2*f4, f1^2*f4^2, f2*f3^2*f4^2, 
+  f1^2*f2^2*f3*f4^2, &lt;identity&gt; of ... ]
+</pre></div>
+
+<p>(2) Do a brute force search. Here we have to convert the forbidden group <span class="SimpleMath">\(N\)</span> into a list of integers <span class="SimpleMath">\(Np\)</span>. And we have to raise the length of the startsets by one before we can start. This is due to the ordering we chose (which is not necessarily compatible with the cosets modulo <span class="SimpleMath">\(U\)</span>).</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Np:=GroupList2PermList(Set(N),Gdata);</span>
+[ 1, 2, 3, 6, 7, 10, 16, 19, 32 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">startsets:=ExtendedStartsetsNoSort(startsets,[1..groupOrder],Np,8,Gdata,lambda);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Size(startsets);</span>
+54
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">foundsets:=[];;     </span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">for set in startsets</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput"> do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">  Append(foundsets,AllDiffsets(set,[1..groupOrder],k-1,Np,Gdata,lambda));</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">od;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Size(foundsets);</span>
+162
+</pre></div>
+
+<p>Now <var class="Arg">foundsets</var> contains <span class="SimpleMath">\(162\)</span> relative <span class="SimpleMath">\((9,9,9,1)\)</span>-difference sets (represented by lists of length <span class="SimpleMath">\(8\)</span>). These are all equivalent (as seen above). Equivalence can be tested like this:</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ReducedStartsets(foundsets,[Gdata.Aac],i-&gt;true,Gdata);</span>
+#I  Size 162
+#I  1/ 0 @ 0:00:00.001
+[ [ 4, 22, 36, 39, 49, 50, 60, 61 ] ]
+</pre></div>
+
+
+<div class="chlinkprevnextbot">&nbsp;<a href="chap0_mj.html">[Top of Book]</a>&nbsp;  <a href="chap0_mj.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap2_mj.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap4_mj.html">[Next Chapter]</a>&nbsp;  </div>
+
+
+<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0_mj.html">Top</a>  <a href="chap1_mj.html">1</a>  <a href="chap2_mj.html">2</a>  <a href="chap3_mj.html">3</a>  <a href="chap4_mj.html">4</a>  <a href="chap5_mj.html">5</a>  <a href="chap6_mj.html">6</a>  <a href="chap7_mj.html">7</a>  <a href="chap8_mj.html">8</a>  <a href="chap9_mj.html">9</a>  <a href="chapBib_mj.html">Bib</a>  <a href="chapInd_mj.html">Ind</a>  </div>
+
+<hr />
+<p class="foot">generated by <a href="https://www.math.rwth-aachen.de/~Frank.Luebeck/GAPDoc">GAPDoc2HTML</a></p>
+</body>
+</html>

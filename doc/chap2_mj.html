@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+         "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<script type="text/javascript"
+  src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+<title>GAP (RDS) - Chapter 2: AllDiffsets and OneDiffset</title>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="generator" content="GAPDoc2HTML" />
+<link rel="stylesheet" type="text/css" href="manual.css" />
+<script src="manual.js" type="text/javascript"></script>
+<script type="text/javascript">overwriteStyle();</script>
+</head>
+<body class="chap2"  onload="jscontent()">
+
+
+<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0_mj.html">Top</a>  <a href="chap1_mj.html">1</a>  <a href="chap2_mj.html">2</a>  <a href="chap3_mj.html">3</a>  <a href="chap4_mj.html">4</a>  <a href="chap5_mj.html">5</a>  <a href="chap6_mj.html">6</a>  <a href="chap7_mj.html">7</a>  <a href="chap8_mj.html">8</a>  <a href="chap9_mj.html">9</a>  <a href="chapBib_mj.html">Bib</a>  <a href="chapInd_mj.html">Ind</a>  </div>
+
+<div class="chlinkprevnexttop">&nbsp;<a href="chap0_mj.html">[Top of Book]</a>&nbsp;  <a href="chap0_mj.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap1_mj.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap3_mj.html">[Next Chapter]</a>&nbsp;  </div>
+
+<p id="mathjaxlink" class="pcenter"><a href="chap2.html">[MathJax off]</a></p>
+<p><a id="X86AC9D2387E589D9" name="X86AC9D2387E589D9"></a></p>
+<div class="ChapSects"><a href="chap2_mj.html#X86AC9D2387E589D9">2 <span class="Heading">AllDiffsets and OneDiffset</span></a>
+</div>
+
+<h3>2 <span class="Heading">AllDiffsets and OneDiffset</span></h3>
+
+<p>This chapter contains a number of examples as a very quick introduction to a few brute-force methods which can be used to find all (or just one) relative difference sets in a small group. Full documentation of these functions including all parameters can be found in section <a href="chap4_mj.html#X87816AA37A739149"><span class="RefLink">4.4</span></a>.</p>
+
+<p>Do not expect too much from these methods alone! If you want to find examples of relative difference sets in larger groups, you should familiarize yourself with the notion of coset signatures by also reading the next chapter.</p>
+
+<p>The functions <code class="func">AllDiffsets</code> (<a href="chap4_mj.html#X86AE76E97B57C066"><span class="RefLink">4.4-1</span></a>) and <code class="func">OneDiffset</code> (<a href="chap4_mj.html#X8783E6677A05B895"><span class="RefLink">4.4-3</span></a>) present the easiest way to calculate relative difference sets.</p>
+
+<p>For a quick start, try this:</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage("rds");;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=CyclicGroup(7);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AllDiffsets(G);</span>
+[ [ f1, f1^3 ], [ f1, f1^5 ], [ f1^2, f1^3 ], [ f1^2, f1^6 ], [ f1^4, f1^5 ], 
+  [ f1^4, f1^6 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">OneDiffset(G);    </span>
+[ f1, f1^3 ]
+</pre></div>
+
+<p>The first is the set of all ordinary difference sets of order <span class="SimpleMath">\(2\)</span> in the cyclic group of order <span class="SimpleMath">\(7\)</span>. Ok, they look too small (recall that the order of a difference set is the number <span class="SimpleMath">\(k\)</span> of elements it contains minus the multiplicity <span class="SimpleMath">\(\lambda\)</span>). Here is the reason:</p>
+
+<p>Without loss of generality, every difference set contains the identity element of the group it lives in. <strong class="pkg">RDS</strong> knows this and assumes it implicitly. So difference sets of length <span class="SimpleMath">\(n\)</span> are represented by lists of length <span class="SimpleMath">\(n-1\)</span>.</p>
+
+<p>We can calculate all ordinary difference sets in <span class="SimpleMath">\(G\)</span> which contain the last element using <code class="func">AllDiffsetsNoSort</code> (<a href="chap4_mj.html#X871757B27F79D271"><span class="RefLink">4.4-2</span></a>). Observe that <code class="func">AllDiffsets</code> (<a href="chap4_mj.html#X86AE76E97B57C066"><span class="RefLink">4.4-1</span></a>) calculates partial difference sets by adding elements to the given list which are lexicographically larger than the last one of this list:</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AllDiffsetsNoSort([Set(G)[7]],G);</span>
+[ [ f1^6, f1^2 ], [ f1^6, f1^4 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AllDiffsets([Set(G)[7]],G);      </span>
+[  ]
+</pre></div>
+
+<p>You can also generate relative difference sets. Here we must give a partial difference set to start with (the empty list is ok) and a forbidden set. Notice that a forbidden subgroup cannot be input as a <em>group</em>. It has to be converted to a set.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=ElementaryAbelianGroup(81);</span>
+&lt;pc group of size 81 with 4 generators&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">N:=Subgroup(G,GeneratorsOfGroup(G){[1,2]});</span>
+Group([ f1, f2 ])
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">OneDiffset([],Set(N),G);</span>
+[ f3, f4, f1*f3^2, f2*f3*f4, f1^2*f4^2, f2*f3^2*f4^2, f1*f2^2*f3^2*f4, 
+  f1^2*f2^2*f3*f4^2 ]
+</pre></div>
+
+<p>If the parameter <span class="SimpleMath">\(\lambda\)</span> is not given, it is set to <span class="SimpleMath">\(1\)</span>. Of course, we can also find difference sets with <span class="SimpleMath">\(\lambda&gt;1\)</span>. Here is a <span class="SimpleMath">\((12,2,12,6)\)</span> difference set in <span class="SimpleMath">\(SL(2,3)\)</span>:</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=SmallGroup(24,3);                      </span>
+&lt;pc group of size 24 with 4 generators&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">N:=First(NormalSubgroups(G),i-&gt;Size(i)=2);</span>
+Group([ f4 ])
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">OneDiffset([],Set(N),G,6); </span>
+[ f1, f2, f3, f1^2, f1*f2, f1*f3, f2*f3, f1*f2*f3, f1^2*f2*f4, f1^2*f3*f4, 
+  f1^2*f2*f3*f4 ]
+</pre></div>
+
+<p>To test if a set is a relative difference set, <code class="func">IsDiffset</code> (<a href="chap4_mj.html#X85977F847D39709F"><span class="RefLink">4.3-2</span></a>) can be used:</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">a:=(1,2,3,4,5,6,7);</span>
+(1,2,3,4,5,6,7)
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsDiffset([a,a^3],Group(a));  #an ordinary difference set</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsDiffset([a,a^2,a^4],Group(a));  #no ordinary difference set</span>
+false
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsDiffset([a,a^2,a^4],Group(a),2);   #diffset with &lt;lambda&gt;=2</span>
+true
+</pre></div>
+
+<p>In some cases, <code class="func">AllDiffsets</code> (<a href="chap4_mj.html#X86AE76E97B57C066"><span class="RefLink">4.4-1</span></a>) and <code class="func">OneDiffset</code> (<a href="chap4_mj.html#X8783E6677A05B895"><span class="RefLink">4.4-3</span></a>) will refuse to work. A solution for this is to calculate <code class="code">IsomorphismPermGroup</code> for your group and then work with the image under this isomorphism.</p>
+
+<p>See <a href="chap4_mj.html#X87816AA37A739149"><span class="RefLink">4.4</span></a> for details.</p>
+
+
+<div class="chlinkprevnextbot">&nbsp;<a href="chap0_mj.html">[Top of Book]</a>&nbsp;  <a href="chap0_mj.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap1_mj.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap3_mj.html">[Next Chapter]</a>&nbsp;  </div>
+
+
+<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0_mj.html">Top</a>  <a href="chap1_mj.html">1</a>  <a href="chap2_mj.html">2</a>  <a href="chap3_mj.html">3</a>  <a href="chap4_mj.html">4</a>  <a href="chap5_mj.html">5</a>  <a href="chap6_mj.html">6</a>  <a href="chap7_mj.html">7</a>  <a href="chap8_mj.html">8</a>  <a href="chap9_mj.html">9</a>  <a href="chapBib_mj.html">Bib</a>  <a href="chapInd_mj.html">Ind</a>  </div>
+
+<hr />
+<p class="foot">generated by <a href="https://www.math.rwth-aachen.de/~Frank.Luebeck/GAPDoc">GAPDoc2HTML</a></p>
+</body>
+</html>

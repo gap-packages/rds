@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+         "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<title>GAP (RDS) - Chapter 6: An Example Program</title>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="generator" content="GAPDoc2HTML" />
+<link rel="stylesheet" type="text/css" href="manual.css" />
+<script src="manual.js" type="text/javascript"></script>
+<script type="text/javascript">overwriteStyle();</script>
+</head>
+<body class="chap6"  onload="jscontent()">
+
+
+<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chap6.html">6</a>  <a href="chap7.html">7</a>  <a href="chap8.html">8</a>  <a href="chap9.html">9</a>  <a href="chapBib.html">Bib</a>  <a href="chapInd.html">Ind</a>  </div>
+
+<div class="chlinkprevnexttop">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap5.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap7.html">[Next Chapter]</a>&nbsp;  </div>
+
+<p id="mathjaxlink" class="pcenter"><a href="chap6_mj.html">[MathJax on]</a></p>
+<p><a id="X7CF5D7C480DE6CDC" name="X7CF5D7C480DE6CDC"></a></p>
+<div class="ChapSects"><a href="chap6.html#X7CF5D7C480DE6CDC">6 <span class="Heading">An Example Program</span></a>
+</div>
+
+<h3>6 <span class="Heading">An Example Program</span></h3>
+
+<p>Here is a similar example to that in chapter <a href="chap3.html#X7FF2C4BE83D0ED44"><span class="RefLink">3</span></a>. But now we do a little more handwork to see how things work. Now we will calculate the relative difference sets of <q>Dembowski-Piper type d</q> and order <span class="SimpleMath">16</span>. These difference sets represent projective planes which admit a quasiregular collineation group such that the fixed structure is an anti-flag. See <a href="chapBib.html#biBDembowskiPiper">[DP67]</a>, <a href="chapBib.html#biBDembowski">[Dem68]</a> or <a href="chapBib.html#biBRoederDiss">[Röd06]</a> for details.</p>
+
+<p>To have a little more output, you may want to increase <code class="func">InfoRDS</code> (<a href="chap1.html#X86DEEC44786190FB"><span class="RefLink">1.3-1</span></a>):</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetInfoLevel(InfoRDS,3);</span>
+</pre></div>
+
+<p>First, define some parameters and calculate the data needed:</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k:=16;;lambda:=1;;groupOrder:=255;; #Diffset parameters</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">forbiddenGroupOrder:=15;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">maxtest:=10^6;;                     #Bound for sig testing</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=CyclicGroup(groupOrder);</span>
+&lt;pc group of size 255 with 3 generators&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Gdata:=PermutationRepForDiffsetCalculations(G);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">MakeImmutable(Gdata);; </span>
+</pre></div>
+
+<p>Now the forbidden group is calculated in a very ineffective way. Then we calculate admissible signatures. As there are only few normal subgroups in <span class="SimpleMath">G</span>, we calculate them all. For other groups, one should choose more wisely.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">N:=First(NormalSubgroups(Gdata.G),i-&gt;Size(i)=forbiddenGroupOrder);</span>
+Group([ f1*f3^9, f2*f3^10 ])
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">globalSigData:=[];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">normals:=Filtered(NormalSubgroups(Gdata.G),n-&gt;Size(n) in [2..groupOrder-1]);; </span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sigdat:=SignatureDataForNormalSubgroups(normals,globalSigData,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                            N,Gdata,[k,lambda,maxtest,true]);;</span>
+</pre></div>
+
+<p>The last step gives better results, if a larger <var class="Arg">maxtest</var> is chosen. But it also takes more time. To find a suitable <var class="Arg">maxtest</var>, the output of <code class="func">SignatureDataForNormalSubgroups</code> (<a href="chap5.html#X7DA8A6FE80AF4877"><span class="RefLink">5.1-8</span></a>) can be used, if <code class="code">InfoLevel(InfoRDS)</code> is at least <span class="SimpleMath">2</span>. Note that for recalculating signatures, you will have to reset <var class="Arg">globalSigData</var> to <code class="code">[]</code>. Try experimenting with <var class="Arg">maxtest</var> to see the effect of signatures for the generation of startsets.</p>
+
+<p>Now examine the signatures found. Look if there is a normal subgroup which has only one admissible signature (of course, you can also use <code class="func">NormalSgsHavingAtMostNSigs</code> (<a href="chap5.html#X7A1590D98366313A"><span class="RefLink">5.3-2</span></a>) here):</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Set(Filtered(sigdat,s-&gt;Size(s.sigs)=1 and Size(s.sigs[1])&lt;=5),i-&gt;i.sigs);</span>
+[ [ [ 0, 4, 4, 4, 4 ] ], [ [ 4, 4, 8 ] ] ]
+</pre></div>
+
+<p>Great! we'll take the subgroup of index <span class="SimpleMath">3</span>. The cosets modulo this group will be used to generate startsets and we assume that the trivial coset contains <span class="SimpleMath">8</span> elements of the difference set. So we generate startsets in <span class="SimpleMath">U</span> and make a first reduction. For this, we need <span class="SimpleMath">U</span> and <span class="SimpleMath">N</span> as lists of integers (recall that difference sets are assumed to be lists of integers). We will call these lists <span class="SimpleMath">Up</span> and <span class="SimpleMath">Np</span>. Furthermore, we will have to choose a suitable group of automorphisms for reduction. As <span class="SimpleMath">G</span> is cyclic, we may take <span class="SimpleMath">Gdata.Aac</span> here. A good choice is the stabilizer of all cosets modulo <span class="SimpleMath">U</span>. Yet sometimes larger groups may be possible. For example if we want to generate start sets in <span class="SimpleMath">U</span> and then do a brute force search. In this case, we may take the stabilizer of <span class="SimpleMath">U</span> for reduction.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">U:=First(sigdat,s-&gt;s.sigs=[ [ 4, 4, 8 ] ]).subgroup; </span>
+Group([ f2, f3 ])
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">cosets:=RightCosets(G,U);</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">U1:=cosets[2];;U2:=cosets[3];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Up:=GroupList2PermList(Set(U),Gdata);;  </span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Np:=GroupList2PermList(Set(N),Gdata); </span>
+[ 1, 12, 25, 43, 78, 97, 115, 116, 134, 151, 169, 188, 207, 238, 249 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">comps:=Difference(Up,Np);; </span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ssets:=List(comps,i-&gt;[i]);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ssets:=ReducedStartsets(ssets,[Gdata.Aac],sigdat,Gdata.diffTable); </span>
+#I  Size 80
+#I  2/ 0 @ 0:00:00.061
+[ [ 3 ], [ 4 ] ]
+</pre></div>
+
+<p>Observe that <span class="SimpleMath">1</span> is assumed to be element of every difference set and is not recorded explicitly. So the partial difference sets represented by <span class="SimpleMath">ssets</span> at this point are [ [ 1, 3 ], [ 1, 4 ] ]. Now the startsets are extended to size <span class="SimpleMath">7</span> using elements of <span class="SimpleMath">Up</span>. The runtime varies depending on the output of <code class="func">SignatureDataForNormalSubgroups</code> (<a href="chap5.html#X7DA8A6FE80AF4877"><span class="RefLink">5.1-8</span></a>) and hence on <span class="SimpleMath">maxtest</span>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">repeat </span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    ssets:=ExtendedStartsets(ssets,comps,Np,7,Gdata); </span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    ssets:=ReducedStartsets(ssets,[Gdata.Aac],sigdat,Gdata.diffTable);; </span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">until ssets=[] or Size(ssets[1])=7; </span>
+#I  Size 133
+#I  3/ 0 @ 0:00:00.133
+#I  Size 847
+#I  4/ 0 @ 0:00:00.949
+#I  Size 6309
+#I  4/ 0 @ 0:00:07.692
+#I  Size 21527
+#I  5/ 0 @ 0:00:28.337
+#I  Size 15884
+#I  4/ 0 @ 0:00:21.837
+#I  Size 1216
+#I  4/ 0 @ 0:00:01.758
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Size(ssets);</span>
+192
+</pre></div>
+
+<p>At a higher level of <code class="func">InfoRDS</code> (<a href="chap1.html#X86DEEC44786190FB"><span class="RefLink">1.3-1</span></a>), the number of start sets which are discarded because of wrong signatures are also shown. Now the cosets are changed. Here we use the <code class="code">NoSort</code> version of <code class="func">ExtendedStartsets</code> (<a href="chap4.html#X862419D87AB39690"><span class="RefLink">4.3-9</span></a>). This leads to a lot of start sets in the first step. If the number of start sets in <span class="SimpleMath">U</span> is very large, this could be too much for a reduction. Then the only option is using the brute force method. But also for the brute force search, <code class="func">ExtendedStartsetsNoSort</code> (<a href="chap4.html#X862419D87AB39690"><span class="RefLink">4.3-9</span></a>) must be called first (remember that we chos an enumeration of <span class="SimpleMath">G</span> and assume the last element from each startset to be the largeset <q>interesting</q> one for further completions).</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">comps:=Difference(GroupList2PermList(Set(U1),Gdata),Np);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ssets:=ExtendedStartsetsNoSort(ssets,comps,Np,11,Gdata);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ssets:=ReducedStartsets(ssets,[Gdata.Aac],sigdat,Gdata.diffTable);; </span>
+#I  Size 8640
+#I  9/ 0 @ 0:00:14.159
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Size(ssets);  </span>
+6899
+</pre></div>
+
+<p>And as above, we continue:</p>
+
+
+<div class="example"><pre>
+repeat 
+    ssets:=ExtendedStartsets(ssets,comps,Np,11,Gdata); 
+    ssets:=ReducedStartsets(ssets,[Gdata.Aac],sigdat,Gdata.diffTable);; 
+until ssets=[] or Size(ssets[1])=11; 
+comps:=Difference(GroupList2PermList(Set(U2),Gdata),Np); 
+RaiseStartSetLevelNoSort(ssets,comps,Np,15,Gdata); 
+repeat 
+    ssets:=ExtendedStartsets(ssets,comps,Np,15,Gdata); 
+    ssets:=ReducedStartsets(ssets,[Gdata.Aac],sigdat,Gdata.diffTable);; 
+until ssets=[] or Size(ssets[1])=15; 
+</pre></div>
+
+
+<div class="chlinkprevnextbot">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap5.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap7.html">[Next Chapter]</a>&nbsp;  </div>
+
+
+<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chap6.html">6</a>  <a href="chap7.html">7</a>  <a href="chap8.html">8</a>  <a href="chap9.html">9</a>  <a href="chapBib.html">Bib</a>  <a href="chapInd.html">Ind</a>  </div>
+
+<hr />
+<p class="foot">generated by <a href="https://www.math.rwth-aachen.de/~Frank.Luebeck/GAPDoc">GAPDoc2HTML</a></p>
+</body>
+</html>

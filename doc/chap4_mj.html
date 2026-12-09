@@ -1,0 +1,456 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+         "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<script type="text/javascript"
+  src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+<title>GAP (RDS) - Chapter 4: General concepts</title>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="generator" content="GAPDoc2HTML" />
+<link rel="stylesheet" type="text/css" href="manual.css" />
+<script src="manual.js" type="text/javascript"></script>
+<script type="text/javascript">overwriteStyle();</script>
+</head>
+<body class="chap4"  onload="jscontent()">
+
+
+<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0_mj.html">Top</a>  <a href="chap1_mj.html">1</a>  <a href="chap2_mj.html">2</a>  <a href="chap3_mj.html">3</a>  <a href="chap4_mj.html">4</a>  <a href="chap5_mj.html">5</a>  <a href="chap6_mj.html">6</a>  <a href="chap7_mj.html">7</a>  <a href="chap8_mj.html">8</a>  <a href="chap9_mj.html">9</a>  <a href="chapBib_mj.html">Bib</a>  <a href="chapInd_mj.html">Ind</a>  </div>
+
+<div class="chlinkprevnexttop">&nbsp;<a href="chap0_mj.html">[Top of Book]</a>&nbsp;  <a href="chap0_mj.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap3_mj.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap5_mj.html">[Next Chapter]</a>&nbsp;  </div>
+
+<p id="mathjaxlink" class="pcenter"><a href="chap4.html">[MathJax off]</a></p>
+<p><a id="X7820DC2E78D51E64" name="X7820DC2E78D51E64"></a></p>
+<div class="ChapSects"><a href="chap4_mj.html#X7820DC2E78D51E64">4 <span class="Heading">General concepts</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap4_mj.html#X7DFB63A97E67C0A1">4.1 <span class="Heading">Introduction</span></a>
+</span>
+</div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap4_mj.html#X86CEDF6879193D31">4.2 <span class="Heading">How partial difference sets are represented</span></a>
+</span>
+</div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap4_mj.html#X780819A479BD1376">4.3 <span class="Heading">Basic functions for startset generation</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap4_mj.html#X7B069F4181871B66">4.3-1 PermutationRepForDiffsetCalculations</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap4_mj.html#X85977F847D39709F">4.3-2 IsDiffset</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap4_mj.html#X78A6A96985CB5BA3">4.3-3 IsPartialDiffset</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap4_mj.html#X7AAA8F1B7E97DD38">4.3-4 GroupList2PermList</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap4_mj.html#X8605D2BD83E1D906">4.3-5 PermList2GroupList</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap4_mj.html#X85BA8C4D79278D08">4.3-6 NewPresentables</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap4_mj.html#X7F2B8E177C3763AC">4.3-7 AllPresentables</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap4_mj.html#X79CA9C3C7BF64F3A">4.3-8 RemainingCompletions</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap4_mj.html#X862419D87AB39690">4.3-9 ExtendedStartsets</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap4_mj.html#X87816AA37A739149">4.4 <span class="Heading">Brute force methods</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap4_mj.html#X86AE76E97B57C066">4.4-1 AllDiffsets</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap4_mj.html#X871757B27F79D271">4.4-2 AllDiffsetsNoSort</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap4_mj.html#X8783E6677A05B895">4.4-3 OneDiffset</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap4_mj.html#X879785AA7F3E2917">4.4-4 OneDiffsetNoSort</a></span>
+</div></div>
+</div>
+
+<h3>4 <span class="Heading">General concepts</span></h3>
+
+<p>In this chapter, we first give a definition of relative difference sets and outline a part of the theory. Then we have a quick look at the way difference sets are represented in <strong class="pkg">RDS</strong>.</p>
+
+<p>After that, some basic methods for the generation of difference sets are explained.</p>
+
+<p>If you already read chapter <a href="chap3_mj.html#X7FF2C4BE83D0ED44"><span class="RefLink">3</span></a> and want to know what <code class="func">StartsetsInCoset</code> (<a href="chap5_mj.html#X7A743EFE860EA1AF"><span class="RefLink">5.3-4</span></a>) really does, you may want to read this chapter. The most important method here is <code class="func">PermutationRepForDiffsetCalculations</code> (<a href="chap4_mj.html#X7B069F4181871B66"><span class="RefLink">4.3-1</span></a>) as this is the function all searches start with. The main high-level function for difference set generation in this chapter is <code class="func">ExtendedStartsets</code> (<a href="chap4_mj.html#X862419D87AB39690"><span class="RefLink">4.3-9</span></a>).</p>
+
+<p><a id="X7DFB63A97E67C0A1" name="X7DFB63A97E67C0A1"></a></p>
+
+<h4>4.1 <span class="Heading">Introduction</span></h4>
+
+<p>Let <span class="SimpleMath">\(G\)</span> be a finite group and <span class="SimpleMath">\(N\subseteq G\)</span>. The set <span class="SimpleMath">\(R\subseteq G\)</span> with <span class="SimpleMath">\(|R|=k\)</span> is called a <q>relative difference set of order <span class="SimpleMath">\(k-\lambda\)</span> relative to the forbidden set <span class="SimpleMath">\(N\)</span></q> if the following properties hold:</p>
+
+
+<dl>
+<dt><strong class="Mark">(a)</strong></dt>
+<dd><p>The multiset <span class="SimpleMath">\(\{ a.b^{-1}\colon a,b\in R\}\)</span> contains every nontrivial (<span class="SimpleMath">\(\neq 1\)</span>) element of <span class="SimpleMath">\(G-N\)</span> exactly <span class="SimpleMath">\(\lambda\)</span> times.</p>
+
+</dd>
+<dt><strong class="Mark">(b)</strong></dt>
+<dd><p><span class="SimpleMath">\(\{ a.b^{-1}\colon a,b\in R\}\)</span> does not contain any non-trivial element of <span class="SimpleMath">\(N\)</span>.</p>
+
+</dd>
+</dl>
+<p>Relative difference sets with <span class="SimpleMath">\(N=1\)</span> are called (ordinary) difference sets. As a special case, difference sets with <span class="SimpleMath">\(N=1\)</span> and <span class="SimpleMath">\(\lambda=1\)</span> correspond to projective planes of order <span class="SimpleMath">\(k-1\)</span>. Here the blocks are the translates of <span class="SimpleMath">\(R\)</span> and the points are the elements of <span class="SimpleMath">\(G\)</span>.</p>
+
+<p>In group ring notation a relative difference set satisfies</p>
+
+<p class="center">\[
+RR^{-1}=k+\lambda(G-N).
+\]</p>
+
+<p>The set <span class="SimpleMath">\(D\subseteq G\)</span> is called <em>partial relative difference set</em> with forbidden set <span class="SimpleMath">\(N\)</span>, if</p>
+
+<p class="center">\[
+    DD^{-1}=\kappa+\sum_{g\in G-N}v_gg   
+\]</p>
+
+<p>holds for some <span class="SimpleMath">\(1\leq\kappa\leq k\)</span> and <span class="SimpleMath">\(0\leq v_g \leq \lambda\)</span> for all <span class="SimpleMath">\(g\in G-N\)</span>. If <span class="SimpleMath">\(D\)</span> is a relative difference set then, obviously, <span class="SimpleMath">\(D\)</span> is also a partial relative difference set.</p>
+
+<p>Two relative difference sets <span class="SimpleMath">\(D,D'\subseteq G\)</span> are called <em>strongly equivalent</em> if they have the same forbidden set <span class="SimpleMath">\(N\subseteq G\)</span> and if there is <span class="SimpleMath">\(g\in G\)</span> and an automorphism <span class="SimpleMath">\(\alpha\)</span> of <span class="SimpleMath">\(G\)</span> such that <span class="SimpleMath">\(D'g^{-1}=D^\alpha\)</span>. The same term is applied to partial relative difference sets.</p>
+
+<p>Let <span class="SimpleMath">\(D\subseteq G\)</span> be a difference set, then the incidence structure with points <span class="SimpleMath">\(G\)</span> and blocks <span class="SimpleMath">\(\{Dg|g\in G\}\)</span> is called the <em>development</em> of <span class="SimpleMath">\(D\)</span>. In short: <span class="SimpleMath">\(\mathrm{dev} D\)</span>. Obviously, <span class="SimpleMath">\(G\)</span> acts on <span class="SimpleMath">\(\mathrm{dev} D\)</span> by multiplication from the right.</p>
+
+<p>If <span class="SimpleMath">\(D\)</span> is a difference set, then <span class="SimpleMath">\(D^{-1}\)</span> is also a difference set. And <span class="SimpleMath">\(\mathrm{dev} D^{-1}\)</span> is the dual of <span class="SimpleMath">\(\mathrm{dev} D\)</span>. So a group admitting an operation on some structure defined by a difference set does also admit an operation on the dual structure. We may therefore change the notion of equivalence and take <span class="SimpleMath">\(\phi\)</span> to be an automorphism or an anti-automorphism. Forbidden sets are closed under inversion, so this gives a <q>weak</q> sort of strong equivalence.</p>
+
+<p><a id="X86CEDF6879193D31" name="X86CEDF6879193D31"></a></p>
+
+<h4>4.2 <span class="Heading">How partial difference sets are represented</span></h4>
+
+<p>Let <span class="SimpleMath">\(G\)</span> be a group. We define an enumeration <span class="SimpleMath">\(\{g_1,\dots,g_n\}=G\)</span> and represent <span class="SimpleMath">\(D\subseteq G\)</span> as a list of integers (where, of course, <span class="SimpleMath">\(i\)</span> represents <span class="SimpleMath">\(g_i\)</span> for all <span class="SimpleMath">\(1\leq i\leq n\)</span>). So the automorphism group of <span class="SimpleMath">\(G\)</span> is represented as a permutation group of degree <span class="SimpleMath">\(n\)</span>. One of the operations performed most often by methods in <strong class="pkg">RDS</strong> is the calculation of quotients in <span class="SimpleMath">\(G\)</span>. So we calculate a look-up table for this.</p>
+
+<p>This pre-calculation is done by the operation <code class="func">PermutationRepForDiffsetCalculations</code> (<a href="chap4_mj.html#X7B069F4181871B66"><span class="RefLink">4.3-1</span></a>). So before you start generating difference sets, call this function and work with the data structure returned by it.</p>
+
+<p>For an exhaustive search, the ordering of <span class="SimpleMath">\(G\)</span> is very important. To avoid generating duplicate partial difference sets, we would like to represent partial difference sets by <em>sets</em>, i.e. ordered lists. But in fact, <strong class="pkg">RDS</strong> does <em>not</em> assume that partial difference sets are sets. The operations <code class="func">ExtendedStartsets</code> (<a href="chap4_mj.html#X862419D87AB39690"><span class="RefLink">4.3-9</span></a>) and <code class="func">AllDiffsets</code> (<a href="chap4_mj.html#X86AE76E97B57C066"><span class="RefLink">4.4-1</span></a>) assume that the last element of a partial difference set is its maximum. But they don't test it. So if you start from scratch, these methods generate difference sets which are really sets. Whereas the <code class="code">NoSort</code> versions disregard the ordering of <span class="SimpleMath">\(G\)</span> and will produce duplicates.</p>
+
+<p>The reason for this seemingly strange behaviour is the following: Assume that we have a normal subgroup <span class="SimpleMath">\(U\leq G\)</span> and know that every difference set <span class="SimpleMath">\(D\subseteq G\)</span> contains exactly <span class="SimpleMath">\(n_i\)</span> elements from the <span class="SimpleMath">\(i\)</span>-th coset modulo <span class="SimpleMath">\(U\)</span>. Then it is natural to generate difference sets by first searching all partial difference sets of length <span class="SimpleMath">\(n_1\)</span> consisting entirely of elements of the first coset modulo <span class="SimpleMath">\(U\)</span> and then proceed with the other cosets.</p>
+
+<p>This method of difference set generation is normally not compatible with the ordering of <span class="SimpleMath">\(G\)</span>. This is why partial difference sets are not required to be <em>sets</em>. See chapter <a href="chap6_mj.html#X7CF5D7C480DE6CDC"><span class="RefLink">6</span></a> for an example.</p>
+
+<p><a id="X780819A479BD1376" name="X780819A479BD1376"></a></p>
+
+<h4>4.3 <span class="Heading">Basic functions for startset generation</span></h4>
+
+<p>Defining an enumeration of the a group <span class="SimpleMath">\(G\)</span>, every relative difference set may be represented by a list of integers. Indexing <span class="SimpleMath">\(G\)</span> in this way has the advantage of the automorphism group of <span class="SimpleMath">\(G\)</span> being a permutation group acting on the index set for <span class="SimpleMath">\(G\)</span>. As relative difference sets are normally calculated in small groups, it is possible to store a complete multiplication table of the group in terms of the enumeration.</p>
+
+<p>If not stated otherwise, partial difference sets are always considered to be lists of integers. Note that it is not required for a partial difference set to be a set.</p>
+
+<p><a id="X7B069F4181871B66" name="X7B069F4181871B66"></a></p>
+
+<h5>4.3-1 PermutationRepForDiffsetCalculations</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; PermutationRepForDiffsetCalculations</code>( <var class="Arg">group</var>[, <var class="Arg">autgrp</var>] )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>For a group <var class="Arg">group</var>, <code class="code">PermutationRepForDiffsetCalculations(<var class="Arg">group</var>)</code> returns a record containing:</p>
+
+<ol>
+<li><p>the group &lt;.G&gt;=<var class="Arg">group</var>.</p>
+
+</li>
+<li><p>the sorted list &lt;.Glist&gt;=<code class="code">Set(<var class="Arg">group</var>)</code>,</p>
+
+</li>
+<li><p>the automorphism group &lt;.A&gt; of <var class="Arg">group</var>,</p>
+
+</li>
+<li><p>the group &lt;.Aac&gt;, which is the permutation action of <var class="Arg">A</var> on the indices of &lt;.Glist&gt;,</p>
+
+</li>
+<li><p>&lt;.Ahom&gt;=<code class="code">ActionHomomorphism(&lt;.A&gt;,&lt;.Glist&gt;)</code>,</p>
+
+</li>
+<li><p>the group &lt;.Ai&gt; of anti-automorphisms of &lt;.group&gt; acting on the indices of <var class="Arg">Glist</var>,</p>
+
+</li>
+<li><p>the multiplication table &lt;.diffTable&gt; of &lt;.group&gt; in a special form.</p>
+
+</li>
+</ol>
+<p>&lt;.diffTable&gt; is a matrix of integers defined such that <code class="code">&lt;.difftable&gt;[i][j]</code> is the position of <code class="code"><var class="Arg">Glist</var>[i](<var class="Arg">Glist</var>[j])^-1)</code> in <var class="Arg">Glist</var> with <code class="code"><var class="Arg">Glist</var>[1]=One(<var class="Arg">group</var>)</code>.</p>
+
+<p><code class="code">PermutationRepForDiffsetCalculations</code> runs into an error if <code class="code">Set(<var class="Arg">group</var>)[1]</code> is not equal to <code class="code">One(<var class="Arg">group</var>)</code>.</p>
+
+<p>If <var class="Arg">autgrp</var> is given, <code class="code">PermutationRepForDiffsetCalculations</code> will not calculate the automorphism group of <var class="Arg">group</var> but will take <var class="Arg">autgrp</var> instead without any test.</p>
+
+<p>If <code class="code">Set(<var class="Arg">group</var>)[1]</code> is not equal to <code class="code">One(<var class="Arg">group</var>)</code>, then <code class="func">PermutationRepForDiffsetCalculations</code> returns an error message. In this case, calculating a permutation representation helps:</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=SL(2,3);</span>
+SL(2,3)
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Gdata:=PermutationRepForDiffsetCalculations(G);</span>
+Error, smallest element of group is not the identity. Try `IsomorphismPermGrou\
+p' called from
+&lt;function&gt;( &lt;arguments&gt; ) called from read-eval-loop
+Entering break read-eval-print loop ...
+you can 'quit;' to quit to outer loop, or
+you can 'return;' to continue
+<span class="GAPbrkprompt">brk&gt;</span> <span class="GAPinput">quit;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=Image(IsomorphismPermGroup(G));</span>
+Group([ (2,3,5)(6,7,8), (1,2,4,7)(3,6,8,5) ])
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Gdata:=PermutationRepForDiffsetCalculations(G);</span>
+</pre></div>
+
+<p><a id="X85977F847D39709F" name="X85977F847D39709F"></a></p>
+
+<h5>4.3-2 IsDiffset</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsDiffset</code>( <var class="Arg">diffset</var>[, <var class="Arg">forbidden</var>], <var class="Arg">Gdata</var>[, <var class="Arg">lambda</var>] )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsDiffset</code>( <var class="Arg">diffset</var>[, <var class="Arg">forbidden</var>], <var class="Arg">group</var>[, <var class="Arg">lambda</var>] )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>This function tests if <var class="Arg">diffset</var> is a relative difference set with forbidden set <var class="Arg">forbidden</var> and parameter <var class="Arg">lambda</var> in the group <var class="Arg">group</var>. If <var class="Arg">Gdata</var> is the record calculated by <code class="func">PermutationRepForDiffsetCalculations</code> (<a href="chap4_mj.html#X7B069F4181871B66"><span class="RefLink">4.3-1</span></a>), <var class="Arg">diffset</var> and <var class="Arg">forbidden</var> have to be lists of integers. If a group <var class="Arg">group</var> is given, <var class="Arg">diffset</var> and <var class="Arg">forbidden</var> must consist of elements of this group.</p>
+
+<p>If <var class="Arg">forbidden</var> is not given, it is assumed to be trivial. If <var class="Arg">lambda</var> is not given, it is set to <span class="SimpleMath">\(1\)</span>. Note that <span class="SimpleMath">\(1\)</span> (<code class="code">One(<var class="Arg">group</var>)</code>, respectively) <em>must not</em> be element of <var class="Arg">diffset</var>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">a:=(1,2,3,4,5,6,7);</span>
+(1,2,3,4,5,6,7)
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsDiffset([a,a^3],Group(a));</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsDiffset([a,a^3],Group(a),2);</span>
+false
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsDiffset([a,a^2,a^4],Group(a),2);</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Gdata:=PermutationRepForDiffsetCalculations(Group(a));;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsDiffset([2,4],Gdata);</span>
+true
+</pre></div>
+
+<p><a id="X78A6A96985CB5BA3" name="X78A6A96985CB5BA3"></a></p>
+
+<h5>4.3-3 IsPartialDiffset</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsPartialDiffset</code>( <var class="Arg">diffset</var>[, <var class="Arg">forbidden</var>], <var class="Arg">Gdata</var>[, <var class="Arg">lambda</var>] )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsPartialDiffset</code>( <var class="Arg">diffset</var>[, <var class="Arg">forbidden</var>], <var class="Arg">group</var>[, <var class="Arg">lambda</var>] )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>This function tests if <var class="Arg">diffset</var> is a partial relative difference set with forbidden set <var class="Arg">forbidden</var> and parameter <var class="Arg">lambda</var> in the group <var class="Arg">group</var>. If <var class="Arg">Gdata</var> is the record calculated by <code class="func">PermutationRepForDiffsetCalculations</code> (<a href="chap4_mj.html#X7B069F4181871B66"><span class="RefLink">4.3-1</span></a>), <var class="Arg">diffset</var> and <var class="Arg">forbidden</var> have to be lists of integers. If a group <var class="Arg">group</var> is given, <var class="Arg">diffset</var> and <var class="Arg">forbidden</var> must consist of elements of this group.</p>
+
+<p>If <var class="Arg">forbidden</var> is not given, it is assumed to be trivial. If <var class="Arg">lambda</var> is not given, it is set to <span class="SimpleMath">\(1\)</span>. Note that <span class="SimpleMath">\(1\)</span> (<code class="code">One(<var class="Arg">group</var>)</code>, respectively) <em>must not</em> be element of <var class="Arg">diffset</var>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">a:=(1,2,3,4,5,6,7);</span>
+(1,2,3,4,5,6,7)
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsPartialDiffset([a],Group(a));</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsPartialDiffset([a,a^4],Group(a));</span>
+false
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsPartialDiffset([a,a^4],Group(a),2);</span>
+true
+</pre></div>
+
+<p>A partial difference set may be converted from a list of group elements to a list of integers using</p>
+
+<p><a id="X7AAA8F1B7E97DD38" name="X7AAA8F1B7E97DD38"></a></p>
+
+<h5>4.3-4 GroupList2PermList</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; GroupList2PermList</code>( <var class="Arg">list</var>, <var class="Arg">Gdata</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>converts a list of group elements to integers according to the enumeration given in Gdata.Glist. Here <var class="Arg">Gdata</var> is a record containing .diffTable as returned by <code class="func">PermutationRepForDiffsetCalculations</code> (<a href="chap4_mj.html#X7B069F4181871B66"><span class="RefLink">4.3-1</span></a>).</p>
+
+<p>The inverse operation is performed by</p>
+
+<p><a id="X8605D2BD83E1D906" name="X8605D2BD83E1D906"></a></p>
+
+<h5>4.3-5 PermList2GroupList</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; PermList2GroupList</code>( <var class="Arg">list</var>, <var class="Arg">Gdata</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>converts a list of integers into group elements according to the enumeration given in Gdata.Glist. Here <var class="Arg">Gdata</var> is a record containing .diffTable as returned by <code class="func">PermutationRepForDiffsetCalculations</code> (<a href="chap4_mj.html#X7B069F4181871B66"><span class="RefLink">4.3-1</span></a>).</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"> G:=DihedralGroup(6);</span>
+&lt;pc group of size 6 with 2 generators&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">N:=NormalSubgroups(G)[2];</span>
+Group([ f2 ])
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">dat:=PermutationRepForDiffsetCalculations(G);</span>
+rec( A := &lt;group of size 6 with 2 generators&gt;, 
+  Aac := Group([ (3,5)(4,6), (2,4,6) ]), Ahom := &lt;action homomorphism&gt;, 
+  Ai := Group([ (3,5), (3,5)(4,6), (2,4,6) ]), 
+  G := &lt;pc group of size 6 with 2 generators&gt;, 
+  Glist := [ &lt;identity&gt; of ..., f1, f2, f1*f2, f2^2, f1*f2^2 ], 
+  diffTable := [ [ 1, 2, 5, 4, 3, 6 ], [ 2, 1, 6, 3, 4, 5 ], 
+      [ 3, 6, 1, 2, 5, 4 ], [ 4, 5, 2, 1, 6, 3 ], [ 5, 4, 3, 6, 1, 2 ], 
+      [ 6, 3, 4, 5, 2, 1 ] ] )
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Nperm:=GroupList2PermList(Set(N),dat);</span>
+[ 1, 3, 5 ]
+</pre></div>
+
+<p>In the following functions the record <var class="Arg">Gdata</var> has to contain a matrix &lt;.diffTable&gt; as returned by <code class="func">PermutationRepForDiffsetCalculations</code> (<a href="chap4_mj.html#X7B069F4181871B66"><span class="RefLink">4.3-1</span></a>).</p>
+
+<p><a id="X85BA8C4D79278D08" name="X85BA8C4D79278D08"></a></p>
+
+<h5>4.3-6 NewPresentables</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; NewPresentables</code>( <var class="Arg">list</var>, <var class="Arg">newel</var>, <var class="Arg">table</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; NewPresentables</code>( <var class="Arg">list</var>, <var class="Arg">newel</var>, <var class="Arg">Gdata</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; NewPresentables</code>( <var class="Arg">list</var>, <var class="Arg">newlist</var>, <var class="Arg">Gdata</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; NewPresentables</code>( <var class="Arg">list</var>, <var class="Arg">newlist</var>, <var class="Arg">table</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p><code class="code">NewPresentables( <var class="Arg">list</var>,<var class="Arg">newel</var>,<var class="Arg">Gdata</var> )</code> takes a record <var class="Arg">Gdata</var> as returned by <code class="code">PermutationRepForDiffsetCalculations(<var class="Arg">group</var>)</code>. For <code class="code">NewPresentables( <var class="Arg">list</var>,<var class="Arg">newel</var>,<var class="Arg">table</var> )</code>, <var class="Arg">table</var> has to be the multiplication table in the form of <code class="code">NewPresentables( <var class="Arg">list</var>,<var class="Arg">newel</var>,<var class="Arg">Gdata.diffTable</var>)</code></p>
+
+<p>The method returns the unordered list of quotients <span class="SimpleMath">\(d_1&lt;newel&gt;^{-1}\)</span> with <span class="SimpleMath">\(d_1\in &lt;list&gt;\cup\{1\}\)</span> (in permutation representation).</p>
+
+<p>When used with a list <var class="Arg">newlist</var>, a list of quotients <span class="SimpleMath">\(d_1d_2^{-1}\)</span> with <span class="SimpleMath">\(d_1\in &lt;list&gt;\cup\{1\}\)</span> and <span class="SimpleMath">\(d_2\in &lt;newlist&gt;\)</span> is returned.</p>
+
+<p><a id="X7F2B8E177C3763AC" name="X7F2B8E177C3763AC"></a></p>
+
+<h5>4.3-7 AllPresentables</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; AllPresentables</code>( <var class="Arg">list</var>, <var class="Arg">table</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; AllPresentables</code>( <var class="Arg">list</var>, <var class="Arg">Gdata</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Let <var class="Arg">list</var> be a list of integers representing elements of a group defined by <var class="Arg">Gdata</var> (or <var class="Arg">table</var>). <code class="code">AllPresentables( <var class="Arg">list</var>,<var class="Arg">table</var>)</code> returns an unordered list of quotients <span class="SimpleMath">\(ab^{-1}\)</span> for all group elements <span class="SimpleMath">\(a,b\)</span> represented by integers in <var class="Arg">list</var>. If <span class="SimpleMath">\(1\in &lt;list&gt;\)</span>, an error is issued. The multiplication table <var class="Arg">table</var> has to be of the form as returned by <code class="func">PermutationRepForDiffsetCalculations</code> (<a href="chap4_mj.html#X7B069F4181871B66"><span class="RefLink">4.3-1</span></a>). And <var class="Arg">Gdata</var> is a record as calculated by <code class="func">PermutationRepForDiffsetCalculations</code> (<a href="chap4_mj.html#X7B069F4181871B66"><span class="RefLink">4.3-1</span></a>).</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=CyclicGroup(7);;dat:=PermutationRepForDiffsetCalculations(G);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AllPresentables([2,3],dat);</span>
+[ 2, 3, 7, 2, 7, 6 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">NewPresentables([2,3],4,dat);</span>
+[ 4, 5, 6, 3, 7, 2 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AllPresentables([1,2,3],dat);</span>
+Error...
+</pre></div>
+
+<p><a id="X79CA9C3C7BF64F3A" name="X79CA9C3C7BF64F3A"></a></p>
+
+<h5>4.3-8 RemainingCompletions</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; RemainingCompletions</code>( <var class="Arg">diffset</var>, <var class="Arg">completions</var>[, <var class="Arg">forbidden</var>], <var class="Arg">Gdata</var>[, <var class="Arg">lambda</var>] )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; RemainingCompletionsNoSort</code>( <var class="Arg">diffset</var>, <var class="Arg">completions</var>[, <var class="Arg">forbidden</var>], <var class="Arg">table</var>[, <var class="Arg">lambda</var>] )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>For a partial difference set <var class="Arg">diffset</var>, <code class="code">RemainingCompletions(<var class="Arg">diffset</var>,<var class="Arg">completions</var>,<var class="Arg">Gdata</var>)</code> returns a subset of the <em>set</em> <var class="Arg">completions</var>, such that each of its elements may be added to <var class="Arg">diffset</var> without it loosing the property to be a partial difference set. Only elements greater than the last element of <var class="Arg">diffset</var> are returned.</p>
+
+<p>For partial <em>relative</em> difference sets, <var class="Arg">forbidden</var> is the forbidden set.</p>
+
+<p><code class="code">RemainingCompletionsNoSort</code> does also return elements from <var class="Arg">completions</var> which are smaller than <code class="code"><var class="Arg">diffset</var>[Size(<var class="Arg">diffset</var>)]</code>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=CyclicGroup(7);</span>
+&lt;pc group of size 7 with 1 generator&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">dat:=PermutationRepForDiffsetCalculations(G);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">RemainingCompletionsNoSort([4],[1..7],dat);</span>
+[ 2, 3 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">RemainingCompletionsNoSort([4],[1..7],dat,2);</span>
+[ 2, 3, 5, 6, 7 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">RemainingCompletions([4],[1..7],dat);        </span>
+[  ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">RemainingCompletions([4],[1..7],dat,2);</span>
+[ 5, 6, 7 ]
+</pre></div>
+
+<p><a id="X862419D87AB39690" name="X862419D87AB39690"></a></p>
+
+<h5>4.3-9 ExtendedStartsets</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ExtendedStartsets</code>( <var class="Arg">startsets</var>, <var class="Arg">completions</var>[, <var class="Arg">forbiddenset</var>][, <var class="Arg">aim</var>], <var class="Arg">Gdata</var>[, <var class="Arg">lambda</var>] )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ExtendedStartsetsNoSort</code>( <var class="Arg">startsets</var>, <var class="Arg">completions</var>[, <var class="Arg">forbiddenset</var>][, <var class="Arg">aim</var>], <var class="Arg">Gdata</var>[, <var class="Arg">lambda</var>] )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>For a set of partial (relative) difference sets <var class="Arg">startsets</var>, the set of all extensions by one element from <var class="Arg">completions</var> is returned. Here an <q>extension</q> of a partial difference set <span class="SimpleMath">\(S\)</span> is a list which has one element more than <span class="SimpleMath">\(S\)</span> and contains <span class="SimpleMath">\(S\)</span>.</p>
+
+<p>Here <var class="Arg">completions</var> is a set of elements which may be appended to the lists in <var class="Arg">startsets</var> to generate new partial difference sets. For relative difference sets, the forbidden set <var class="Arg">forbiddenset</var> must be given. And the integer <var class="Arg">aim</var> gives the desired total length, i.e. the number of elements of <var class="Arg">completions</var> that have to be added to each startset plus its length. Note that the elements of <var class="Arg">startset</var> are always extended by <em>one</em> element (if they can be extended). <var class="Arg">aim</var> does only tell how many elements from <var class="Arg">completions</var> you want to add. A partial difference set is only be extended, if there are enough admissible elements in <var class="Arg">completions</var>, so if for some <span class="SimpleMath">\(S\in&lt;startsets&gt;\)</span>, we have less than <span class="SimpleMath">\(&lt;aim&gt;-`Size'(S)\)</span> elements in <var class="Arg">completions</var> which can be added to <span class="SimpleMath">\(S\)</span>, no extension of <span class="SimpleMath">\(S\)</span> is returned.</p>
+
+<p>If <var class="Arg">lambda</var> is not passed as a parameter, it is assumed to be <span class="SimpleMath">\(1\)</span>.</p>
+
+<p>Note that <code class="code">ExtendedStartsets</code> does use <code class="func">RemainingCompletions</code> (<a href="chap4_mj.html#X79CA9C3C7BF64F3A"><span class="RefLink">4.3-8</span></a>) while <code class="code">ExtendedStartsetsNoSort</code> uses <code class="func">RemainingCompletionsNoSort</code> (<a href="chap4_mj.html#X79CA9C3C7BF64F3A"><span class="RefLink">4.3-8</span></a>). Note that the partial difference sets generated with <code class="code">ExtendedStartsetsNoSort</code> are <em>not</em> sets (i.e. not sorted). This may result in doing work twice. But it can also be useful, especially when generating difference sets <q>coset by coset</q>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=CyclicGroup(7);;dat:=PermutationRepForDiffsetCalculations(G);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">startsets:=[[2],[4],[6]];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ExtendedStartsets(startsets,[1..7],dat);</span>
+[ [ 2, 4 ], [ 2, 6 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ExtendedStartsets(startsets,[1..7],3,dat);</span>
+[ [ 2, 4 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ExtendedStartsets(startsets,[1..7],dat,2);</span>
+[ [ 2, 3 ], [ 2, 4 ], [ 2, 5 ], [ 2, 6 ], [ 2, 7 ], [ 4, 5 ], [ 4, 6 ], 
+  [ 4, 7 ], [ 6, 7 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ExtendedStartsetsNoSort(startsets,[1..7],dat);</span>
+[ [ 2, 4 ], [ 2, 6 ], [ 4, 2 ], [ 4, 3 ], [ 6, 2 ], [ 6, 5 ] ]
+</pre></div>
+
+<p><a id="X87816AA37A739149" name="X87816AA37A739149"></a></p>
+
+<h4>4.4 <span class="Heading">Brute force methods</span></h4>
+
+<p>The following methods can be used to find (partial) difference sets by brute force. More examples are contained in chapter <a href="chap2_mj.html#X86AC9D2387E589D9"><span class="RefLink">2</span></a></p>
+
+<p><a id="X86AE76E97B57C066" name="X86AE76E97B57C066"></a></p>
+
+<h5>4.4-1 AllDiffsets</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; AllDiffsets</code>( [<var class="Arg">partial</var>, ]<var class="Arg">group</var>[, <var class="Arg">lambda</var>] )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; AllDiffsets</code>( <var class="Arg">partial</var>[, <var class="Arg">aim</var>], <var class="Arg">forbidden</var>, <var class="Arg">group</var>[, <var class="Arg">lambda</var>] )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; AllDiffsets</code>( [<var class="Arg">partial</var>, ]<var class="Arg">Gdata</var>[, <var class="Arg">lambda</var>] )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; AllDiffsets</code>( <var class="Arg">partial</var>[, <var class="Arg">aim</var>], <var class="Arg">forbidden</var>, <var class="Arg">Gdata</var>[, <var class="Arg">lambda</var>] )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; AllDiffsets</code>( <var class="Arg">partial</var>, <var class="Arg">completions</var>, <var class="Arg">aim</var>, <var class="Arg">forbidden</var>, <var class="Arg">Gdata</var>, <var class="Arg">lambda</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Let <var class="Arg">partial</var> be a list of elements of the group <var class="Arg">group</var> which form a partial relative difference set with parameter <var class="Arg">lambda</var> and forbidden set <var class="Arg">forbidden</var> (which is also a set of group elements). That means that the every non-trivial element in the list of quotients in elements of <var class="Arg">partial</var> occurs at most <var class="Arg">lambda</var> times and no element of <var class="Arg">forbidden</var> is in this set. Then <code class="code">AllDiffsets</code> returns the list of all partial relative difference sets of length <var class="Arg">aim</var> with parameter <var class="Arg">lambda</var> and forbidden set <var class="Arg">forbidden</var> which contain <var class="Arg">partial</var>. Only those partial relative difference sets will be constructed, which start with <var class="Arg">partial</var> and continue with elements larger than the last element in <var class="Arg">partial</var>.</p>
+
+<p>To calculate <em>all</em> difference sets which contain <var class="Arg">partial</var> as a subset, you can use <code class="func">AllDiffsetsNoSort</code> (<a href="chap4_mj.html#X871757B27F79D271"><span class="RefLink">4.4-2</span></a>).</p>
+
+<p>Note that a difference set is also assumed to contain the identity element, but this does not occur in the returned lists. So a returned difference set contains <var class="Arg">aim</var> elements but actually represents a set of length <var class="Arg">aim</var>+1, as it still is a partial relative difference set when the identity element is added. If <var class="Arg">partial</var> is not given or the empty set, all difference set in the group <var class="Arg">group</var> are calculated. If <var class="Arg">lambda</var> is not given, it is set to 1. Without <var class="Arg">forbidden</var>, ordinary difference sets are calculated. If <var class="Arg">aim</var> is not given, it is set to the size of a full relative difference set with forbidden set <var class="Arg">forbidden</var> and parameter <var class="Arg">lambda</var>.</p>
+
+<p>Instead of using a group <var class="Arg">group</var>, you can also use the data record <var class="Arg">Gdata</var> returned by <code class="func">PermutationRepForDiffsetCalculations</code> (<a href="chap4_mj.html#X7B069F4181871B66"><span class="RefLink">4.3-1</span></a>). In this case, <var class="Arg">partial</var> and <var class="Arg">forbidden</var> must be lists of integers. In the last form, <var class="Arg">completions</var> must be a list of integers and <code class="code">AllDiffsets</code> does only extend <var class="Arg">partial</var> by elements from <var class="Arg">completions</var>.</p>
+
+<p><a id="X871757B27F79D271" name="X871757B27F79D271"></a></p>
+
+<h5>4.4-2 AllDiffsetsNoSort</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; AllDiffsetsNoSort</code>( <var class="Arg">partial</var>, <var class="Arg">group</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; AllDiffsetsNoSort</code>( <var class="Arg">partial</var>, <var class="Arg">Gdata</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; AllDiffsetsNoSort</code>( <var class="Arg">partial</var>[, <var class="Arg">completions</var>], <var class="Arg">aim</var>[, <var class="Arg">forbidden</var>], <var class="Arg">group</var>[, <var class="Arg">lambda</var>] )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; AllDiffsetsNoSort</code>( <var class="Arg">partial</var>[, <var class="Arg">completions</var>], <var class="Arg">aim</var>[, <var class="Arg">forbidden</var>], <var class="Arg">Gdata</var>[, <var class="Arg">lambda</var>] )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>This calculates all partial relative difference sets which contain the partial relative difference set <var class="Arg">partial</var>. The returned value is a set of lists. Each of the returned lists starts with the list <var class="Arg">partial</var>. If <var class="Arg">partial</var> is not a partial relative difference set, the empty list is returned.</p>
+
+<p>Note that despite the name, <code class="code">AllDiffsetsNoSort</code> does not calculate all difference sets as unordered lists. It just calculates all difference sets which contain <var class="Arg">partial</var> as a subset.</p>
+
+<p>As it does not only append larger elements to <var class="Arg">partial</var>, <code class="code">AllDiffsetsNoSort</code> works for all groups.</p>
+
+<p>If called with <var class="Arg">group</var> rather than <var class="Arg">Gdata</var>, <code class="func">AllDiffsets</code> (<a href="chap4_mj.html#X86AE76E97B57C066"><span class="RefLink">4.4-1</span></a>) and <code class="func">AllDiffsetsNoSort</code> call <code class="func">PermutationRepForDiffsetCalculations</code> (<a href="chap4_mj.html#X7B069F4181871B66"><span class="RefLink">4.3-1</span></a>). They then work with sets of integers as difference sets and convert the result back into group notation.</p>
+
+<p>As <code class="func">PermutationRepForDiffsetCalculations</code> (<a href="chap4_mj.html#X7B069F4181871B66"><span class="RefLink">4.3-1</span></a>) refuses to work if the smallest element of the group is not 1, this does not always work. So a permutation representation for <var class="Arg">group</var> is calculated in this case. However, this is only done for the <code class="code">NoSort</code> version and if <var class="Arg">partial</var> is empty. Here is an example:</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">m:=[</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">[0,1,0,0,0,0,0],</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">[0,0,1,0,0,0,0],</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">[0,0,0,1,0,0,0],</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">[0,0,0,0,1,0,0],</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">[0,0,0,0,0,1,0],</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">[0,0,0,0,0,0,1],</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">[1,0,0,0,0,0,0]];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=Group(m);</span>
+&lt;matrix group with 1 generator&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Order(G);</span>
+7
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Size(AllDiffsets(G));</span>
+6
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AllDiffsets([m],G);  </span>
+Error, smallest element of group is not the identity. 
+[...]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Size(AllDiffsetsNoSort([m],G));</span>
+2
+</pre></div>
+
+<p>The reason for this is the fact that <code class="func">AllDiffsets</code> (<a href="chap4_mj.html#X86AE76E97B57C066"><span class="RefLink">4.4-1</span></a>) generates difference sets from <var class="Arg">partial</var> by appending only elements which are larger than the last element of <var class="Arg">partial</var>. In a permutation representation, the ordering will be different from the original one, so <strong class="pkg">GAP</strong> refuses to calculate the permutation representation and issues an error.</p>
+
+<p><code class="func">AllDiffsetsNoSort</code> first appends one element regardless of ordering and then only larger ones.</p>
+
+<p><a id="X8783E6677A05B895" name="X8783E6677A05B895"></a></p>
+
+<h5>4.4-3 OneDiffset</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; OneDiffset</code>( [<var class="Arg">partial</var>, ]<var class="Arg">group</var>[, <var class="Arg">lambda</var>] )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; OneDiffset</code>( <var class="Arg">partial</var>[, <var class="Arg">aim</var>], <var class="Arg">forbidden</var>, <var class="Arg">group</var>[, <var class="Arg">lambda</var>] )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; OneDiffset</code>( [<var class="Arg">partial</var>, ]<var class="Arg">Gdata</var>[, <var class="Arg">lambda</var>] )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; OneDiffset</code>( <var class="Arg">partial</var>[, <var class="Arg">aim</var>], <var class="Arg">forbidden</var>, <var class="Arg">Gdata</var>[, <var class="Arg">lambda</var>] )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; OneDiffset</code>( <var class="Arg">partial</var>, <var class="Arg">completions</var>, <var class="Arg">aim</var>, <var class="Arg">forbidden</var>, <var class="Arg">Gdata</var>, <var class="Arg">lambda</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>This function works exactly like <code class="func">AllDiffsets</code> (<a href="chap4_mj.html#X86AE76E97B57C066"><span class="RefLink">4.4-1</span></a>), but stops once a (partial) relative difference set is found. This (partial) relative difference set is then returned. If no set with the requested property exists, the empty list is returned.</p>
+
+<p>If <code class="code">OneDiffset</code> is called using <var class="Arg">Gdata</var> and lists of integers as <var class="Arg">partial</var> and <var class="Arg">forbidden</var>, then the returned difference set is the lexicographically smallest one starting with <var class="Arg">partial</var>. If the <var class="Arg">group</var>-form is used and <var class="Arg">partial</var> is not empty, <code class="code">OneDiffset</code> does only work, if the smallest element of <var class="Arg">group</var> is the identity. This is not the case for matrix groups in general.</p>
+
+<p><a id="X879785AA7F3E2917" name="X879785AA7F3E2917"></a></p>
+
+<h5>4.4-4 OneDiffsetNoSort</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; OneDiffsetNoSort</code>( <var class="Arg">partial</var>, <var class="Arg">group</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; OneDiffsetNoSort</code>( <var class="Arg">partial</var>, <var class="Arg">Gdata</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; OneDiffsetNoSort</code>( <var class="Arg">partial</var>[, <var class="Arg">completions</var>], <var class="Arg">aim</var>[, <var class="Arg">forbidden</var>], <var class="Arg">group</var>[, <var class="Arg">lambda</var>] )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; OneDiffsetNoSort</code>( <var class="Arg">partial</var>[, <var class="Arg">completions</var>], <var class="Arg">aim</var>[, <var class="Arg">forbidden</var>], <var class="Arg">Gdata</var>[, <var class="Arg">lambda</var>] )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>This works exactly as <code class="func">AllDiffsetsNoSort</code> (<a href="chap4_mj.html#X871757B27F79D271"><span class="RefLink">4.4-2</span></a>) does, but stops once a set with the desired properties is found and returns it. If no difference set exists, the empty list is returned.</p>
+
+
+<div class="chlinkprevnextbot">&nbsp;<a href="chap0_mj.html">[Top of Book]</a>&nbsp;  <a href="chap0_mj.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap3_mj.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap5_mj.html">[Next Chapter]</a>&nbsp;  </div>
+
+
+<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0_mj.html">Top</a>  <a href="chap1_mj.html">1</a>  <a href="chap2_mj.html">2</a>  <a href="chap3_mj.html">3</a>  <a href="chap4_mj.html">4</a>  <a href="chap5_mj.html">5</a>  <a href="chap6_mj.html">6</a>  <a href="chap7_mj.html">7</a>  <a href="chap8_mj.html">8</a>  <a href="chap9_mj.html">9</a>  <a href="chapBib_mj.html">Bib</a>  <a href="chapInd_mj.html">Ind</a>  </div>
+
+<hr />
+<p class="foot">generated by <a href="https://www.math.rwth-aachen.de/~Frank.Luebeck/GAPDoc">GAPDoc2HTML</a></p>
+</body>
+</html>

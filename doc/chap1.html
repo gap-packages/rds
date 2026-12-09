@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+         "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<title>GAP (RDS) - Chapter 1: About this package</title>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="generator" content="GAPDoc2HTML" />
+<link rel="stylesheet" type="text/css" href="manual.css" />
+<script src="manual.js" type="text/javascript"></script>
+<script type="text/javascript">overwriteStyle();</script>
+</head>
+<body class="chap1"  onload="jscontent()">
+
+
+<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chap6.html">6</a>  <a href="chap7.html">7</a>  <a href="chap8.html">8</a>  <a href="chap9.html">9</a>  <a href="chapBib.html">Bib</a>  <a href="chapInd.html">Ind</a>  </div>
+
+<div class="chlinkprevnexttop">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap0.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap2.html">[Next Chapter]</a>&nbsp;  </div>
+
+<p id="mathjaxlink" class="pcenter"><a href="chap1_mj.html">[MathJax on]</a></p>
+<p><a id="X804AFD1D7AF000DB" name="X804AFD1D7AF000DB"></a></p>
+<div class="ChapSects"><a href="chap1.html#X804AFD1D7AF000DB">1 <span class="Heading">About this package</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap1.html#X82A988D47DFAFCFA">1.1 <span class="Heading">Acknowledgements</span></a>
+</span>
+</div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap1.html#X8360C04082558A12">1.2 <span class="Heading">Installation</span></a>
+</span>
+</div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap1.html#X7A81DA8A851560D2">1.3 <span class="Heading">Verbosity</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1.html#X86DEEC44786190FB">1.3-1 InfoRDS</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1.html#X87A4326B7CF425BA">1.3-2 DebugRDS</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap1.html#X86B4DF2C79716B96">1.4 <span class="Heading">Definitions and Objects</span></a>
+</span>
+</div>
+</div>
+
+<h3>1 <span class="Heading">About this package</span></h3>
+
+<p>The <strong class="pkg">RDS</strong> package is meant to help with complete searches for relative difference sets in non-abelian groups. Of course, it also works for abelian groups, but no special features are implemented for this case. In particular, there is no support for multipliers.</p>
+
+<p><strong class="pkg">RDS</strong> has no undocumented functions. While this is generally regarded as a feature, it leads to a quite long manual and a lot of documentation not needed for everyday work. To make reading easier, all but the basic chapters contain a small introductory paragraph pointing out which functions may be interesting for the user and which are merely helper functions called by other functions.</p>
+
+<p>The structure of this manual is as follows: First, there is a chapter about brute force methods which are easy to use but are not suitable for very difficult calculations.</p>
+
+<p>Then, chapter <a href="chap3.html#X7FF2C4BE83D0ED44"><span class="RefLink">3</span></a> shows the use of the more advanced methods in <strong class="pkg">RDS</strong> and explains the basic idea of a complete search for difference sets with this package. After reading this chapter, you should be able to use <strong class="pkg">RDS</strong> even for large examples.</p>
+
+<p>The following chapters <a href="chap4.html#X7820DC2E78D51E64"><span class="RefLink">4</span></a> and <a href="chap5.html#X841AFF967F9E26B9"><span class="RefLink">5</span></a> contain the documentation of the functions used in a search for difference sets. They explain the concepts and low level functions which provide a lot of control over the searching process. If you are searching for difference sets in several groups of the same order, you may find this helpful.</p>
+
+<p>The next chapter shows an example of calculating a relative difference set using low level functions.</p>
+
+<p>Chapter <a href="chap7.html#X78BC6C6E7911FA19"><span class="RefLink">7</span></a> introduces another invariant for difference sets. The functions for calculating this invariant do only work effectively in a few cases, so this part of <strong class="pkg">RDS</strong> is a little bit experimental. However, the invariant is very powerful, so this chapter is kept.</p>
+
+<p>In <a href="chap8.html#X7F3D57B7786F790A"><span class="RefLink">8</span></a>, the methods for generating a BlockDesign in the sense of <strong class="pkg">DESIGN</strong> <a href="chapBib.html#biBDESIGN">[Soi06a]</a> from a difference set are described. A few functions for analyzing projective planes are given as well.</p>
+
+<p>The final chapter describes a few functions which are not related to difference sets and may be useful in other situations.</p>
+
+<p><a id="X82A988D47DFAFCFA" name="X82A988D47DFAFCFA"></a></p>
+
+<h4>1.1 <span class="Heading">Acknowledgements</span></h4>
+
+<p>I would like to thank U. Dempwolff for supervising the thesis out of which <strong class="pkg">RDS</strong> grew, and L. Soicher for many suggestions which greatly improved the usability of this package.</p>
+
+<p><a id="X8360C04082558A12" name="X8360C04082558A12"></a></p>
+
+<h4>1.2 <span class="Heading">Installation</span></h4>
+
+<p><strong class="pkg">RDS</strong> depends on Leonard Soicher's <strong class="pkg">DESIGN</strong> <a href="chapBib.html#biBDESIGN">[Soi06a]</a> package which, in turn, depends on <strong class="pkg">GRAPE</strong> <a href="chapBib.html#biBGRAPE">[Soi06b]</a>. You need to install these packages before you can run <strong class="pkg">RDS</strong>.</p>
+
+
+<dl>
+<dt><strong class="Mark">1.</strong></dt>
+<dd><p>Download the package archive rds<span class="SimpleMath">ver</span> .<span class="SimpleMath">ext</span> where <span class="SimpleMath">ver</span> is some version number and <span class="SimpleMath">ext</span> is an extension like tar.bz2, tar.gz, or -win.zip.</p>
+
+</dd>
+<dt><strong class="Mark">2.</strong></dt>
+<dd><p>Copy the archive to the directory where the other packages live. This is either the directory <code class="code">pkg</code> in the GAP root path or a local directory in your home directory (on most unix-like systems, this will probably be <code class="code">~/gap/pkg/</code>).</p>
+
+</dd>
+<dt><strong class="Mark">3.</strong></dt>
+<dd><p>change directory to your package directory and unpack the archive by using the right one of the following commands:</p>
+
+</dd>
+<dd><p>tar -xjf rds<var class="Arg">ver</var>.tar.bz2</p>
+
+</dd>
+<dd><p>tar -xzf rds<var class="Arg">ver</var>.tar.gz</p>
+
+</dd>
+<dd><p>unzip rds<var class="Arg">ver</var>-win.zip (replace <span class="SimpleMath">ver</span> with the version number)</p>
+
+</dd>
+<dt><strong class="Mark">4.</strong></dt>
+<dd><p>start GAP. If you have unpacked the archive to <code class="code">gap/pkg</code> in your home directory, you might have to use <code class="code">gap -l "<var class="Arg">homedir</var>/gap;"</code> where <var class="Arg">homedir</var> is the path of your home directory (use <code class="code">pwd</code> to find out what it is, if you don't know it)</p>
+
+</dd>
+<dt><strong class="Mark">5.</strong></dt>
+<dd><p>Type <code class="code">LoadPackage("rds");</code> to load <strong class="pkg">RDS</strong></p>
+
+</dd>
+</dl>
+<p>For a test, see the examples in chapters <a href="chap2.html#X86AC9D2387E589D9"><span class="RefLink">2</span></a> and <a href="chap3.html#X7FF2C4BE83D0ED44"><span class="RefLink">3</span></a>.</p>
+
+<p><a id="X7A81DA8A851560D2" name="X7A81DA8A851560D2"></a></p>
+
+<h4>1.3 <span class="Heading">Verbosity</span></h4>
+
+<p>There are two info classes that control the amount of additional information <strong class="pkg">RDS</strong> prints:</p>
+
+<p><a id="X86DEEC44786190FB" name="X86DEEC44786190FB"></a></p>
+
+<h5>1.3-1 InfoRDS</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; InfoRDS</code></td><td class="tdright">(&nbsp;info class&nbsp;)</td></tr></table></div>
+<p>Some methods of the RDS package print additional information if <code class="code">InfoRDS</code> is set to a level of 1 or higher. At level 0, no information is output. The default value is 1.</p>
+
+<p><a id="X87A4326B7CF425BA" name="X87A4326B7CF425BA"></a></p>
+
+<h5>1.3-2 DebugRDS</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; DebugRDS</code></td><td class="tdright">(&nbsp;info class&nbsp;)</td></tr></table></div>
+<p>Some methods of the RDS package print additional information if <code class="code">DebugRDS</code> is set to a level of 1 or higher. At level 0, no information is output. The default level is 0. Expect a lot of output at level 2.</p>
+
+<p><a id="X86B4DF2C79716B96" name="X86B4DF2C79716B96"></a></p>
+
+<h4>1.4 <span class="Heading">Definitions and Objects</span></h4>
+
+<p>This section lists the definition of ordinary and relative difference sets as well as the concept of partial difference sets and their development. This will be repeated in <a href="chap4.html#X7DFB63A97E67C0A1"><span class="RefLink">4.1</span></a> where a notion of equivalence is introduced and the implementation in <strong class="pkg">RDS</strong> is discussed.</p>
+
+<p>Let <span class="SimpleMath">G</span> be a finite group and <span class="SimpleMath">N⊆ G</span>. The set <span class="SimpleMath">R⊆ G</span> with <span class="SimpleMath">|R|=k</span> is called a <q>relative difference set of order <span class="SimpleMath">k-λ</span> relative to the forbidden set <span class="SimpleMath">N</span></q> if the following properties hold:</p>
+
+
+<dl>
+<dt><strong class="Mark">(a)</strong></dt>
+<dd><p>The multiset <span class="SimpleMath">{ a.b^-1: a,b∈ R}</span> contains every nontrivial (<span class="SimpleMath">≠ 1</span>) element of <span class="SimpleMath">G-N</span> exactly <span class="SimpleMath">λ</span> times.</p>
+
+</dd>
+<dt><strong class="Mark">(b)</strong></dt>
+<dd><p><span class="SimpleMath">{ a.b^-1: a,b∈ R}</span> does not contain any non-trivial element of <span class="SimpleMath">N</span>.</p>
+
+</dd>
+</dl>
+<p>Let <span class="SimpleMath">D⊆ G</span> be a difference set, then the incidence structure with points <span class="SimpleMath">G</span> and blocks <span class="SimpleMath">{Dg|g∈ G}</span> is called the <em>development</em> of <span class="SimpleMath">D</span>. In short: <span class="SimpleMath">dev D</span>. Obviously, <span class="SimpleMath">G</span> acts on <span class="SimpleMath">dev D</span> by multiplication from the right.</p>
+
+<p>Relative difference sets with <span class="SimpleMath">N=1</span> are called (ordinary) difference sets. The development of a difference set with <span class="SimpleMath">N=1</span> and <span class="SimpleMath">λ=1</span> is a projective plane of order <span class="SimpleMath">k-1</span>.</p>
+
+<p>In group ring notation a relative difference set satisfies</p>
+
+<p class="pcenter">
+RR^{-1}=k+\lambda(G-N).
+</p>
+
+<p>The set <span class="SimpleMath">D⊆ G</span> is called <em>partial relative difference set</em> with forbidden set <span class="SimpleMath">N</span>, if</p>
+
+<p class="pcenter">
+    DD^{-1}=\kappa+\sum_{g\in G-N}v_gg   
+</p>
+
+<p>holds for some <span class="SimpleMath">1≤κ≤ k</span> and <span class="SimpleMath">0≤ v_g ≤ λ</span> for all <span class="SimpleMath">g∈ G-N</span>. If <span class="SimpleMath">D</span> is a relative difference set then, obviously, <span class="SimpleMath">D</span> is also a partial relative difference set.</p>
+
+<p><em>IMPORTANT NOTE</em></p>
+
+<p><strong class="pkg">RDS</strong> implicitly assumes that <em>every</em> partial difference set contains the identity element (see the notion of equivalence in <a href="chap4.html#X7DFB63A97E67C0A1"><span class="RefLink">4.1</span></a> for the mathematical reason). However, the identity <em>must not</em> be contained in the lists representing partial relative difference sets.</p>
+
+<p>So in <strong class="pkg">RDS</strong>, the difference set <code class="code">[ (), (1,2,3,4,5,6,7), (1,4,7,3,6,2,5) ]</code> is represented by the list <code class="code">[ (1,2,3,4,5,6,7), (1,4,7,3,6,2,5) ]</code>. And no set of three non-trivial permutations will be accepted as an ordinary difference set of <code class="code">Group((1,2,3,4,5,6,7))</code>.</p>
+
+<p>For this reason the lists returned by functions like <code class="func">AllDiffsets</code> (<a href="chap4.html#X86AE76E97B57C066"><span class="RefLink">4.4-1</span></a>) do only contain non-trivial elements and look too short.</p>
+
+
+<div class="chlinkprevnextbot">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap0.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap2.html">[Next Chapter]</a>&nbsp;  </div>
+
+
+<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chap6.html">6</a>  <a href="chap7.html">7</a>  <a href="chap8.html">8</a>  <a href="chap9.html">9</a>  <a href="chapBib.html">Bib</a>  <a href="chapInd.html">Ind</a>  </div>
+
+<hr />
+<p class="foot">generated by <a href="https://www.math.rwth-aachen.de/~Frank.Luebeck/GAPDoc">GAPDoc2HTML</a></p>
+</body>
+</html>

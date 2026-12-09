@@ -1,0 +1,480 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+         "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<title>GAP (RDS) - Chapter 8: Block Designs and Projective Planes</title>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="generator" content="GAPDoc2HTML" />
+<link rel="stylesheet" type="text/css" href="manual.css" />
+<script src="manual.js" type="text/javascript"></script>
+<script type="text/javascript">overwriteStyle();</script>
+</head>
+<body class="chap8"  onload="jscontent()">
+
+
+<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chap6.html">6</a>  <a href="chap7.html">7</a>  <a href="chap8.html">8</a>  <a href="chap9.html">9</a>  <a href="chapBib.html">Bib</a>  <a href="chapInd.html">Ind</a>  </div>
+
+<div class="chlinkprevnexttop">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap7.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap9.html">[Next Chapter]</a>&nbsp;  </div>
+
+<p id="mathjaxlink" class="pcenter"><a href="chap8_mj.html">[MathJax on]</a></p>
+<p><a id="X7F3D57B7786F790A" name="X7F3D57B7786F790A"></a></p>
+<div class="ChapSects"><a href="chap8.html#X7F3D57B7786F790A">8 <span class="Heading">Block Designs and Projective Planes</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap8.html#X7F3D57B7786F790A">8.1 <span class="Heading">Block Designs and Projective Planes</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8.html#X87EEC49B7E1457D8">8.1-1 ProjectivePlane</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8.html#X81ECC41D8603BB34">8.1-2 PointJoiningLinesProjectivePlane</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8.html#X8076863883C1CD87">8.1-3 DevelopmentOfRDS</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8.html#X85E32F2283F4A538">8.1-4 ProjectiveClosureOfPointSet</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap8.html#X806F1E9B7F7D700A">8.2 <span class="Heading">Isomorphisms and Collineations</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8.html#X876347927A1332AC">8.2-1 IsIsomorphismOfProjectivePlanes</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8.html#X857491947B77B3BC">8.2-2 IsCollineationOfProjectivePlane</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8.html#X8479876479293514">8.2-3 IsomorphismProjPlanesByGenerators</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap8.html#X80B95CA786B689B6">8.3 <span class="Heading">Central Collineations</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8.html#X863474257A106009">8.3-1 ElationByPair</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8.html#X817F9CE879785347">8.3-2 AllElationsCentAx</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8.html#X83EBABDA8064CB18">8.3-3 AllElationsAx</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8.html#X78F3EA667EE803AE">8.3-4 IsTranslationPlane</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8.html#X80005DF87FCBF192">8.3-5 HomologyByPair</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8.html#X7D02C05A82B988F1">8.3-6 GroupOfHomologies</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap8.html#X856366CF781C5CF0">8.4 <span class="Heading">Collineations on Baer Subplanes</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8.html#X855D2FC37EC82D63">8.4-1 InducedCollineation</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap8.html#X7E9D0E2C7FAC2CBC">8.5 <span class="Heading">Invariants for Projective Planes</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8.html#X7A12564579CA87E6">8.5-1 NrFanoPlanesAtPoints</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8.html#X7C94E5E37F63BF8A">8.5-2 IncidenceMatrix</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8.html#X830435BE839ED68B">8.5-3 RDS_PRank</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8.html#X7C1FEE068712E730">8.5-4 FingerprintProjPlane</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8.html#X7AD8D3838754D9A3">8.5-5 FingerprintAntiFlag</a></span>
+</div></div>
+</div>
+
+<h3>8 <span class="Heading">Block Designs and Projective Planes</span></h3>
+
+<p>This section contains functions to help studying projective planes. There is also a function converting relative difference sets to block designs. Those designs can be studied with the <strong class="pkg">DESIGN</strong> <a href="chapBib.html#biBDESIGN">[Soi06a]</a> package by L. Soicher.</p>
+
+<p>Projective planes are always assumed to consist of positive integers (as points) and sets of integers (as blocks). The incidence relation is assumed to be the element relation. The blocks of a projective plane must be <em>sets</em>.</p>
+
+<p><a id="X7F3D57B7786F790A" name="X7F3D57B7786F790A"></a></p>
+
+<h4>8.1 <span class="Heading">Block Designs and Projective Planes</span></h4>
+
+<p><a id="X87EEC49B7E1457D8" name="X87EEC49B7E1457D8"></a></p>
+
+<h5>8.1-1 ProjectivePlane</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ProjectivePlane</code>( <var class="Arg">blocks</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Given a list of lists <var class="Arg">blocks</var> which represents the blocks of a projective plane, a block design is generated. If the <var class="Arg">blocks</var> is not a set of sets of the integers <code class="code">[1..v]</code> for some <span class="SimpleMath">v</span>, the points are sorted and enumerated and the blocks are changed accordingly. But the original names are known to the returned BlockDesign.</p>
+
+<p>The block design generated this way will contain two extra entries, <var class="Arg">jblock</var> and <var class="Arg">isProjectivePlane</var>. The matrix &lt;.jblock&gt; contains the number of the block containing the points <span class="SimpleMath">i</span> and <span class="SimpleMath">j</span> at the <span class="SimpleMath">(i,j)</span>th position. And <var class="Arg">isProjectivePlane</var> will be <code class="keyw">true</code>. If <var class="Arg">blocks</var> do not form the lines of a projective plane, an error is issued.</p>
+
+<p><a id="X81ECC41D8603BB34" name="X81ECC41D8603BB34"></a></p>
+
+<h5>8.1-2 PointJoiningLinesProjectivePlane</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; PointJoiningLinesProjectivePlane</code>( <var class="Arg">plane</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Returns a matrix which has as <span class="SimpleMath">ij</span>th entry the point which is contained in the blocks with numbers <span class="SimpleMath">i</span> and <span class="SimpleMath">j</span>. This matrix is also stored in <var class="Arg">plane</var>. Some operations are faster if <var class="Arg">plane</var> contains this matrix. If <var class="Arg">plane</var> is not a projective plane, an error is issued.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">b:=[ [ 1, 3 ], [ 1, 6 ], [ 2, 4 ], [ 2, 7 ], </span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">      [ 3, 5 ], [ 4, 6 ], [ 5, 7 ] ];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">plane:=ProjectivePlane(b);</span>
+rec( blockNumbers := [ 2 ], blockSizes := [ 2 ], 
+  blocks := [ [ 1, 3 ], [ 1, 6 ], [ 2, 4 ], [ 2, 7 ], [ 3, 5 ], [ 4, 6 ], 
+      [ 5, 7 ] ], isBinary := true, isBlockDesign := true, 
+  isConnected := true, isProjectivePlane := true, isSimple := true, 
+  jblock := [ [ 0, 0, 1, 0, 0, 2, 0 ], [ 0, 0, 0, 3, 0, 0, 4 ], 
+      [ 1, 0, 0, 0, 5, 0, 0 ], [ 0, 3, 0, 0, 0, 6, 0 ], 
+      [ 0, 0, 5, 0, 0, 0, 7 ], [ 2, 0, 0, 6, 0, 0, 0 ], 
+      [ 0, 4, 0, 0, 7, 0, 0 ] ], 
+  tSubsetStructure := rec( lambdas := [ 1 ], t := 2 ), v := 7 )
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">PointJoiningLinesProjectivePlane(plane);</span>
+[ [ 0, 1, 0, 0, 3, 0, 0 ], [ 1, 0, 0, 0, 0, 6, 0 ], [ 0, 0, 0, 2, 0, 4, 0 ], 
+  [ 0, 0, 2, 0, 0, 0, 7 ], [ 3, 0, 0, 0, 0, 0, 5 ], [ 0, 6, 4, 0, 0, 0, 0 ], 
+  [ 0, 0, 0, 7, 5, 0, 0 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">RecNames(plane);</span>
+[ "blocks", "isSimple", "isBlockDesign", "v", "isBinary", "blockSizes", 
+  "blockNumbers", "tSubsetStructure", "isConnected", "isProjectivePlane", 
+  "jblock", "jpoint" ]
+</pre></div>
+
+<p><a id="X8076863883C1CD87" name="X8076863883C1CD87"></a></p>
+
+<h5>8.1-3 DevelopmentOfRDS</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; DevelopmentOfRDS</code>( <var class="Arg">diffset</var>, <var class="Arg">Gdata</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>This calculates the development of a (partial relative) difference set <var class="Arg">diffset</var> in the group given by <var class="Arg">Gdata</var>. That is, the associated block design.</p>
+
+<p><var class="Arg">diffset</var> can be given as a list of group elements or a list of integers (positions in the set of group elements). <var class="Arg">Gdata</var> can either be the record returned by <code class="func">PermutationRepForDiffsetCalculations</code> (<a href="chap4.html#X7B069F4181871B66"><span class="RefLink">4.3-1</span></a>) or a group or a set of group elements.</p>
+
+<p>In either case, the returned object is a <code class="code">BlockDesign</code> in the sense of L. Soichers DESIGN package.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=CyclicGroup(21);;  Gdata:=PermutationRepForDiffsetCalculations(G);; </span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AllDiffsets([2],[1..21],4,[],Gdata,1);                                  </span>
+[ [ 2, 5, 16, 17 ], [ 2, 6, 10, 18 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">d1:=DevelopmentOfRDS(Set(G){[2,5,16,17]},Set(G)); </span>
+rec( autSubgroup := &lt;permutation group with 21 generators&gt;, 
+  blockNumbers := [ 21 ], blockSizes := [ 5 ], 
+  blocks := [ [ 1, 2, 5, 16, 17 ], [ 1, 3, 14, 15, 21 ], [ 1, 4, 8, 10, 13 ], 
+      [ 1, 6, 7, 9, 20 ], [ 1, 11, 12, 18, 19 ], [ 2, 3, 9, 10, 12 ], 
+      [ 2, 4, 7, 15, 19 ], [ 2, 6, 8, 11, 21 ], [ 2, 13, 14, 18, 20 ], 
+      [ 3, 4, 6, 17, 18 ], [ 3, 5, 8, 19, 20 ], [ 3, 7, 11, 13, 16 ], 
+      [ 4, 5, 9, 11, 14 ], [ 4, 12, 16, 20, 21 ], [ 5, 6, 12, 13, 15 ], 
+      [ 5, 7, 10, 18, 21 ], [ 6, 10, 14, 16, 19 ], [ 7, 8, 12, 14, 17 ], 
+      [ 8, 9, 15, 16, 18 ], [ 9, 13, 17, 19, 21 ], [ 10, 11, 15, 17, 20 ] ], 
+  isBinary := true, isBlockDesign := true, isSimple := true, 
+  pointNames := [ &lt;identity&gt; of ..., f1, f2, f1^2, f1*f2, f2^2, f1^2*f2, 
+      f1*f2^2, f2^3, f1^2*f2^2, f1*f2^3, f2^4, f1^2*f2^3, f1*f2^4, f2^5, 
+      f1^2*f2^4, f1*f2^5, f2^6, f1^2*f2^5, f1*f2^6, f1^2*f2^6 ], v := 21 )
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">d2:=DevelopmentOfRDS([2,5,16,17],Gdata);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">d1=d2;</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">d1=DevelopmentOfRDS(Set(G){[2,5,16,17]},G);  </span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">d1=DevelopmentOfRDS([2,5,16,17],G);        </span>
+true
+</pre></div>
+
+<p>Note that equality for block designs means equality of records. So <code class="code">DevelopmentOfRDS</code> generates exactly the same record in each of the above examples. The output is in fact independent of the chosen data type of the input (as long as it is valid). In particular, the design always knows its <code class="code">pointNames</code>.</p>
+
+<p><a id="X85E32F2283F4A538" name="X85E32F2283F4A538"></a></p>
+
+<h5>8.1-4 ProjectiveClosureOfPointSet</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ProjectiveClosureOfPointSet</code>( <var class="Arg">points</var>[, <var class="Arg">maxsize</var>], <var class="Arg">plane</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Let <var class="Arg">plane</var> be a projective plane. Let <var class="Arg">points</var> be a set of non-collinear points (integers) of this plane. Then <code class="code">ProjectiveClosureOfPointSet</code> returns a record with the entries &lt;.closure&gt; and &lt;.embedding&gt;.</p>
+
+<p>Here &lt;.closure&gt; is the projective closure of <var class="Arg">points</var> (the smallest projectively closed subset of <var class="Arg">plane</var> containing the points <var class="Arg">points</var>). It is not checked, whether this is a projective plane. As the BlockDesign &lt;.closure&gt; has points <code class="code">[1..w]</code> and <var class="Arg">plane</var> has points <code class="code">[1..v]</code> with <span class="SimpleMath">w≤ v</span>, we need an embedding of &lt;.closure&gt; into <var class="Arg">plane</var>. This embedding is the permutation &lt;.embedding&gt;. It is a permutation on <code class="code">[1..v]</code> which takes the points of &lt;.closure&gt; to a set of points in <var class="Arg">plane</var> containing <var class="Arg">points</var> and preserving incidence. Note that nothing is known about the behaviour of &lt;.embedding&gt; on any point outside <code class="code">[1..w]</code> and <code class="code">[1..w]^&lt;.embedding&gt;</code>.</p>
+
+<p>If <span class="SimpleMath">&lt;maxsize&gt;</span> is given and <span class="SimpleMath">&lt;maxsize&gt; ≠ 0</span>, calculations are stopped if the closure is known to have at least <var class="Arg">maxsize</var> points and the plane <var class="Arg">plane</var> is returned as &lt;.closure&gt; with the trivial permutation as embedding.</p>
+
+<p>Let's find a Baer subplane in the desarguesian plane of order <span class="SimpleMath">4</span>:</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=CyclicGroup(21);; Gdata:=PermutationRepForDiffsetCalculations(G);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AllDiffsets([2],[1..21],4,[],Gdata,1);                                  </span>
+[ [ 2, 5, 16, 17 ], [ 2, 6, 10, 18 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">plane:=DevelopmentOfRDS([2,5,16,17],Gdata);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ProjectiveClosureOfPointSet([1,3,4],plane);  </span>
+rec( 
+  closure := rec( blocks := [ [ 1, 2 ], [ 1, 3 ], [ 2, 3 ] ], 
+      isBlockDesign := true, pointNames := [ &lt;identity&gt; of ..., f2, f1^2 ], 
+      v := 3 ), embedding := (2,3,4) )
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsProjectivePlane(last.closure);</span>
+false
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">baer:=ProjectiveClosureOfPointSet([1,3,4,5],plane);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">baer.closure.blocks;</span>
+[ [ 1, 2, 6 ], [ 1, 3, 5 ], [ 1, 4, 7 ], [ 2, 3, 7 ], [ 2, 4, 5 ], 
+  [ 3, 4, 6 ], [ 5, 6, 7 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsProjectivePlane(baer.closure);</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Set(baer.closure.blocks,b-&gt;OnSets(b,baer.embedding));</span>
+[ [ 1, 3, 14 ], [ 1, 4, 8 ], [ 1, 5, 17 ], [ 3, 4, 17 ], [ 3, 5, 8 ], 
+  [ 4, 5, 14 ], [ 8, 14, 17 ] ]
+</pre></div>
+
+<p><a id="X806F1E9B7F7D700A" name="X806F1E9B7F7D700A"></a></p>
+
+<h4>8.2 <span class="Heading">Isomorphisms and Collineations</span></h4>
+
+<p>Isomorphisms of projective planes are mappings which take points to points and blocks to blocks and respect incidence. A <em>collineation</em> of a projective plane <span class="SimpleMath">P</span> is an isomorphism from <span class="SimpleMath">P</span> to <span class="SimpleMath">P</span>.</p>
+
+<p>As projective planes are assumed to live on the integers, isomorphisms of projective planes are represented by permutations. To test if a permutation on points is actually an isomorphism of projective planes, the following methods can be used.</p>
+
+<p><a id="X876347927A1332AC" name="X876347927A1332AC"></a></p>
+
+<h5>8.2-1 IsIsomorphismOfProjectivePlanes</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsIsomorphismOfProjectivePlanes</code>( <var class="Arg">perm</var>, <var class="Arg">plane1</var>, <var class="Arg">plane2</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Let <var class="Arg">plane1</var>, <var class="Arg">plane2</var> be two projective planes. <code class="code">IsIsomorphismOfProjectivePlanes</code> test if the permutation <var class="Arg">perm</var> on points defines an isomorphism of the projective planes <var class="Arg">plane1</var> and <var class="Arg">plane2</var>.</p>
+
+<p><a id="X857491947B77B3BC" name="X857491947B77B3BC"></a></p>
+
+<h5>8.2-2 IsCollineationOfProjectivePlane</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsCollineationOfProjectivePlane</code>( <var class="Arg">perm</var>, <var class="Arg">plane</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Let <var class="Arg">plane</var> be a projective plane and <var class="Arg">perm</var> a permutation on the points of this plane. <code class="code">IsCollineationOfProjectivePlane(<var class="Arg">perm</var>,<var class="Arg">plane</var>)</code> returns <code class="keyw">true</code>, if <var class="Arg">perm</var> induces a collineation of <var class="Arg">plane</var>.</p>
+
+<p>This is just another form to call <code class="code">IsIsomorphismOfProjectivePlanes(<var class="Arg">perm</var>,<var class="Arg">plane</var>,<var class="Arg">plane</var>)</code></p>
+
+<p><a id="X8479876479293514" name="X8479876479293514"></a></p>
+
+<h5>8.2-3 IsomorphismProjPlanesByGenerators</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsomorphismProjPlanesByGenerators</code>( <var class="Arg">gens1</var>, <var class="Arg">plane1</var>, <var class="Arg">gens2</var>, <var class="Arg">plane2</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsomorphismProjPlanesByGeneratorsNC</code>( <var class="Arg">gens1</var>, <var class="Arg">plane1</var>, <var class="Arg">gens2</var>, <var class="Arg">plane2</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Let <var class="Arg">gens1</var> be a list of points generating the projective plane <var class="Arg">plane1</var> and <var class="Arg">gens2</var> a list of generating points for <var class="Arg">plane2</var>. Then a permutation is returned representing a mapping from the points of <var class="Arg">plane1</var> to those of <var class="Arg">plane2</var> and taking the list <var class="Arg">gens1</var> to the list <var class="Arg">gens2</var>. If there is no such mapping which defines an isomorphism of projective planes, <code class="keyw">fail</code> is returned.</p>
+
+<p><code class="code">IsomorphismProjPlanesByGeneratorsNC</code> does <em>not</em> check whether <var class="Arg">gens1</var> and <var class="Arg">gens2</var> really generate the planes <var class="Arg">plane1</var> and <var class="Arg">plane2</var>.</p>
+
+<p>Look at the above example again:</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P:=ProjectivePlane( [ [ 1, 2, 6 ], [ 1, 3, 5 ], [ 1, 4, 7 ], </span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">      [ 2, 3, 7 ], [ 2, 4, 5 ], [ 3, 4, 6 ], [ 5, 6, 7 ] ]);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">pi:=IsomorphismProjPlanesByGenerators([1,2,3,4],P,[2,4,6,7],P);</span>
+(1,2,4,7,3,6,5)
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsIsomorphismOfProjectivePlanes(pi,P,P);</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsCollineationOfProjectivePlane(pi,P);                 </span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsomorphismProjPlanesByGenerators([1,2,3,4],P,[1,2,3,5],P);</span>
+fail
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ProjectiveClosureOfPointSet([1,2,3,5],P).closure.v;</span>
+4
+</pre></div>
+
+<p><a id="X80B95CA786B689B6" name="X80B95CA786B689B6"></a></p>
+
+<h4>8.3 <span class="Heading">Central Collineations</span></h4>
+
+<p>Let <span class="SimpleMath">ϕ</span> be a collineation of a projective plane which fixes one point block-wise (the so-called <em>centre</em>) and one block point-wise (the so-called <em>axis</em>). If the centre is contained in the axis, <span class="SimpleMath">ϕ</span> is called <em>elation</em>. Otherwise, <span class="SimpleMath">ϕ</span> is called <em>homology</em>. The group of elations with given axis is called <em>translation group</em> of the plane (relative to the chosen axis). A projective plane with transitive translation group is called <em>translation plane</em>. Here transitivity is on the points outside the axis.</p>
+
+<p><a id="X863474257A106009" name="X863474257A106009"></a></p>
+
+<h5>8.3-1 ElationByPair</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ElationByPair</code>( <var class="Arg">centre</var>, <var class="Arg">axis</var>, <var class="Arg">pair</var>, <var class="Arg">plane</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Let <var class="Arg">centre</var> be a point and <var class="Arg">axis</var> a block of a projective plane <var class="Arg">plane</var> . <var class="Arg">pair</var> must be a pair of points outside <var class="Arg">axis</var> and lie on a block containing <var class="Arg">center</var>. Then there is a unique collineation fixing <var class="Arg">axis</var> pointwise and <var class="Arg">centre</var> blockwise (an elation) and taking &lt;point[1]&gt; to &lt;point[2]&gt;.</p>
+
+<p>If one of the conditions is not met, an error is issued. This method is faster, if <var class="Arg">plane.jpoint</var> is known (see <code class="func">PointJoiningLinesProjectivePlane</code> (<a href="chap8.html#X81ECC41D8603BB34"><span class="RefLink">8.1-2</span></a>))</p>
+
+<p><a id="X817F9CE879785347" name="X817F9CE879785347"></a></p>
+
+<h5>8.3-2 AllElationsCentAx</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; AllElationsCentAx</code>( <var class="Arg">centre</var>, <var class="Arg">axis</var>, <var class="Arg">plane</var>[, <var class="Arg">"generators"</var>] )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Let <var class="Arg">centre</var> be a point and <var class="Arg">axis</var> a block of the projective plane <var class="Arg">plane</var>. <code class="code">AllElationsCentAx</code> returns the group of all elations with centre <var class="Arg">centre</var> and axis <var class="Arg">axis</var> as a group of permutations on the points of <var class="Arg">plane</var>.</p>
+
+<p>If <q>generators</q> is set, only a list of generators of the translation group is returned. This method is faster, if <var class="Arg">plane.jpoint</var> is known (see <code class="func">PointJoiningLinesProjectivePlane</code> (<a href="chap8.html#X81ECC41D8603BB34"><span class="RefLink">8.1-2</span></a>))</p>
+
+<p><a id="X83EBABDA8064CB18" name="X83EBABDA8064CB18"></a></p>
+
+<h5>8.3-3 AllElationsAx</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; AllElationsAx</code>( <var class="Arg">axis</var>, <var class="Arg">plane</var>[, <var class="Arg">"generators"</var>] )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Let <var class="Arg">axis</var> be a block of a projective plane <var class="Arg">plane</var>. <code class="code">AllElationsAx</code> returns the group of all elations with axis <var class="Arg">axis</var>.</p>
+
+<p>If <q>generators</q> is set, only a set of generators for the group of elations is returned. This method is faster, if <var class="Arg">plane.jpoint</var> is known (see <code class="func">PointJoiningLinesProjectivePlane</code> (<a href="chap8.html#X81ECC41D8603BB34"><span class="RefLink">8.1-2</span></a>))</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P:=ProjectivePlane( [ [ 1, 2, 6 ], [ 1, 3, 5 ], [ 1, 4, 7 ], </span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">      [ 2, 3, 7 ], [ 2, 4, 5 ], [ 3, 4, 6 ], [ 5, 6, 7 ] ]);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">pi:=ElationByPair(1,[1,2,6],[3,5],P);</span>
+(3,5)(4,7)
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AllElationsCentAx(1,[1,2,6],P);</span>
+Group([ (3,5)(4,7) ])
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AllElationsAx([1,2,6],P); </span>
+Group([ (3,5)(4,7), (3,7)(4,5) ])
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AllElationsAx([1,2,6],P);</span>
+Group([ (3,5)(4,7), (3,7)(4,5) ])
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Size(last);</span>
+4
+</pre></div>
+
+<p><a id="X78F3EA667EE803AE" name="X78F3EA667EE803AE"></a></p>
+
+<h5>8.3-4 IsTranslationPlane</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsTranslationPlane</code>( [<var class="Arg">infline</var>, ]<var class="Arg">plane</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Returns <code class="keyw">true</code> if the plane <var class="Arg">plane</var> has a block <span class="SimpleMath">b</span> such that the group of elations with axis <span class="SimpleMath">b</span> is transitive outside <span class="SimpleMath">b</span>.</p>
+
+<p>If <var class="Arg">infline</var> is given, only the group of elations with axis <var class="Arg">infline</var> is considered. This is faster than calculating the full translation group if the projective plane <var class="Arg">plane</var> is not a translation plane. If <var class="Arg">plane</var> is a translation plane, the full translation group is calculated.</p>
+
+<p>This method is faster, if <var class="Arg">plane.jpoint</var> is known (see <code class="func">PointJoiningLinesProjectivePlane</code> (<a href="chap8.html#X81ECC41D8603BB34"><span class="RefLink">8.1-2</span></a>))</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AllElationsAx(P.blocks[1],P);</span>
+Group([ (3,5)(4,7), (3,7)(4,5) ])
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Size(last);</span>
+4
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsTranslationPlane(P);</span>
+true
+</pre></div>
+
+<p><a id="X80005DF87FCBF192" name="X80005DF87FCBF192"></a></p>
+
+<h5>8.3-5 HomologyByPair</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; HomologyByPair</code>( <var class="Arg">centre</var>, <var class="Arg">axis</var>, <var class="Arg">pair</var>, <var class="Arg">plane</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p><code class="code">HomologyByPair</code> returns the homology defined by the pair <var class="Arg">pair</var> fixing <var class="Arg">centre</var> blockwise and <var class="Arg">axis</var> pointwise. The returned permutation fixes <var class="Arg">axis</var> pointwise and <var class="Arg">centre</var> linewise and takes &lt;pair[1]&gt; to &lt;pair[2]&gt;.</p>
+
+<p><a id="X7D02C05A82B988F1" name="X7D02C05A82B988F1"></a></p>
+
+<h5>8.3-6 GroupOfHomologies</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; GroupOfHomologies</code>( <var class="Arg">centre</var>, <var class="Arg">axis</var>, <var class="Arg">plane</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>returns the group of homologies with centre <var class="Arg">centre</var> and axis <var class="Arg">axis</var> of the plane <var class="Arg">plane</var>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">HomologyByPair(3,[1,2,6],[4,5],P);</span>
+Error, The centre must be fixed blockwise called from
+ # ...
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">GroupOfHomologies(3,[1,2,6],P);   </span>
+Group(())
+</pre></div>
+
+<p><a id="X856366CF781C5CF0" name="X856366CF781C5CF0"></a></p>
+
+<h4>8.4 <span class="Heading">Collineations on Baer Subplanes</span></h4>
+
+<p>Let <span class="SimpleMath">P</span> be a projective plane of order <span class="SimpleMath">n^2</span>. A subplane <span class="SimpleMath">B</span> of order <span class="SimpleMath">n</span> of <span class="SimpleMath">P</span> is called <em>Baer subplane</em>. Baer subplanes are exactly the maximal subplanes of <span class="SimpleMath">P</span>.</p>
+
+<p><a id="X855D2FC37EC82D63" name="X855D2FC37EC82D63"></a></p>
+
+<h5>8.4-1 InducedCollineation</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; InducedCollineation</code>( <var class="Arg">baerplane</var>, <var class="Arg">baercoll</var>, <var class="Arg">point</var>, <var class="Arg">image</var>, <var class="Arg">planedata</var>, <var class="Arg">embedding</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>If a projective plane contains a Baer subplane, collineations of the subplane may be lifted to the full plane. If such an extension to the full plane exists, it is uniquely determined by the image of one point outside the Baer plane.</p>
+
+<p>Here <var class="Arg">baercoll</var> is a collineation (a permutation of the points) of the projective plane <var class="Arg">baerplane</var>. The permutation <var class="Arg">embedding</var> is a permutation on the points of the full pane which converts the enumeration of <var class="Arg">baerplane</var> to that of the full plane. This means that the image of the points of <var class="Arg">baerplane</var> under <var class="Arg">embedding</var> is a subset of the points of <var class="Arg">plane</var>. Namely the one representing the Baer plane in the enumeration used for the whole plane. <var class="Arg">point</var> and <var class="Arg">image</var> are points outside the Baer plane.</p>
+
+<p>The data for <var class="Arg">baerplane</var> and <var class="Arg">embedding</var> can be calculated using <code class="func">ProjectiveClosureOfPointSet</code> (<a href="chap8.html#X85E32F2283F4A538"><span class="RefLink">8.1-4</span></a>).</p>
+
+<p><code class="code">InducedCollineation</code> returns a collineation of the full plane (as a permutation on the points of <var class="Arg">plane</var>) which takes <var class="Arg">point</var> to <var class="Arg">image</var> and acts on the Baer plane as <var class="Arg">baercoll</var> does. If no such collineation exists, <code class="keyw">fail</code> is returned.</p>
+
+<p>This method needs <var class="Arg">plane.jpoint</var>. If it is unknown, it is calculated (see <code class="func">PointJoiningLinesProjectivePlane</code> (<a href="chap8.html#X81ECC41D8603BB34"><span class="RefLink">8.1-2</span></a>))</p>
+
+<p>Let's go back to an earlier example and find a planar collineation:</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=CyclicGroup(21);; Gdata:=PermutationRepForDiffsetCalculations(G);; </span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AllDiffsets([2],[1..21],4,[],Gdata,1); </span>
+[ [ 2, 5, 16, 17 ], [ 2, 6, 10, 18 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">plane:=DevelopmentOfRDS([2,5,16,17],Gdata);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">baer:=ProjectiveClosureOfPointSet([1,3,4,5],plane);; </span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">pi:=InducedCollineation(baer.closure,(),21,15,plane,baer.embedding);</span>
+(2,16)(6,18)(7,12)(9,11)(10,13)(15,21)(19,20)
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">21^pi;</span>
+15
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ForAll(OnSets([1..7],baer.embedding),i-&gt;i^pi=i);</span>
+true
+</pre></div>
+
+<p><a id="X7E9D0E2C7FAC2CBC" name="X7E9D0E2C7FAC2CBC"></a></p>
+
+<h4>8.5 <span class="Heading">Invariants for Projective Planes</span></h4>
+
+<p>The functions <code class="code">NrFanoPlanesAtPoints</code>, <code class="code">RDS_PRank</code>, <code class="code">FingerprintAntiFlag</code> and <code class="code">FingerprintProjPlane</code> calculate invariants for finite projective planes. For more details see <a href="chapBib.html#biBRoederDiss">[Röd06]</a> and <a href="chapBib.html#biBMoorhouseGraphs">[Moo95]</a>. The values of some of these invariants are available from the homepages of <a href="chapBib.html#biBMoorhouse">[Moo]</a> and <a href="chapBib.html#biBRoyle">[Roy]</a> for many planes.</p>
+
+<p><a id="X7A12564579CA87E6" name="X7A12564579CA87E6"></a></p>
+
+<h5>8.5-1 NrFanoPlanesAtPoints</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; NrFanoPlanesAtPoints</code>( <var class="Arg">points</var>, <var class="Arg">plane</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>For a projective plane <var class="Arg">plane</var>, <code class="code">NrFanoPlanesAtPoints(<var class="Arg">points</var>,<var class="Arg">plane</var>)</code> calculates the so-called Fano invariant. That is, for each point in <var class="Arg">points</var>, the number of subplanes of order 2 (so-called Fano planes) containing this point is calculated. The method returns a list of pairs of the form <span class="SimpleMath">[&lt;point&gt;,&lt;number&gt;]</span> where <var class="Arg">number</var> is the number of Fano sub-planes in <var class="Arg">point</var>.</p>
+
+<p>This method is faster, if <var class="Arg">plane.jpoint</var> is known (see <code class="func">PointJoiningLinesProjectivePlane</code> (<a href="chap8.html#X81ECC41D8603BB34"><span class="RefLink">8.1-2</span></a>)). Indeed, if <var class="Arg">plane.jpoint</var> is not known, this method is very slow.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=CyclicGroup(4^2+5);</span>
+&lt;pc group of size 21 with 2 generators&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">diffset:=OneDiffset(G);        </span>
+[ f1, f1*f2, f1^2*f2^4, f1*f2^5 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P:=DevelopmentOfRDS(diffset,G);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">NrFanoPlanesAtPoints([3],P);</span>
+[ [ 3, 240 ] ]
+</pre></div>
+
+<p><a id="X7C94E5E37F63BF8A" name="X7C94E5E37F63BF8A"></a></p>
+
+<h5>8.5-2 IncidenceMatrix</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IncidenceMatrix</code>( <var class="Arg">plane</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>returns a matrix <var class="Arg">I</var>, where the columns are numbered by the blocks and the rows are numbered by points. And &lt;I[i][j]=1&gt; if and only if &lt;points[i]&gt; is incident (contained in) &lt;blocks[j]&gt; (an 0 else).</p>
+
+<p><a id="X830435BE839ED68B" name="X830435BE839ED68B"></a></p>
+
+<h5>8.5-3 RDS_PRank</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; RDS_PRank</code>( <var class="Arg">plane</var>, <var class="Arg">p</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Let <span class="SimpleMath">I</span> be the incidence matrix of the projective plane <var class="Arg">plane</var> and <var class="Arg">p</var> a prime power. The rank of <span class="SimpleMath">I.I^t</span> as a matrix over <span class="SimpleMath">GF(p)</span> is called <var class="Arg">p</var>-rank of the projective plane. Here <span class="SimpleMath">I^t</span> denotes the transposed matrix.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=CyclicGroup(2^2+3);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Size(G);</span>
+7
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P:=DevelopmentOfRDS(OneDiffset(G),G);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IncidenceMatrix(P);</span>
+[ [ 1, 1, 1, 0, 0, 0, 0 ], [ 1, 0, 0, 1, 1, 0, 0 ], [ 0, 1, 0, 1, 0, 1, 0 ], 
+  [ 1, 0, 0, 0, 0, 1, 1 ], [ 0, 0, 1, 1, 0, 0, 1 ], [ 0, 0, 1, 0, 1, 1, 0 ], 
+  [ 0, 1, 0, 0, 1, 0, 1 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">RDS_PRank(P,3);</span>
+6
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">RDS_PRank(P,2);</span>
+4
+</pre></div>
+
+<p><a id="X7C1FEE068712E730" name="X7C1FEE068712E730"></a></p>
+
+<h5>8.5-4 FingerprintProjPlane</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; FingerprintProjPlane</code>( <var class="Arg">plane</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>For each anti-flag <span class="SimpleMath">(p,l)</span> of a projective plane <var class="Arg">plane</var> of order <span class="SimpleMath">n</span>, define an arbitrary but fixed enumeration of the lines through <span class="SimpleMath">p</span> and the points on <span class="SimpleMath">l</span>. Say <span class="SimpleMath">l_1,dots,l_n+1</span> and <span class="SimpleMath">p_1,dots,p_n+1</span> The incidence relation defines a canonical bijection between the <span class="SimpleMath">l_i</span> and the <span class="SimpleMath">p_i</span> and hence a permutation on the indices <span class="SimpleMath">1,dots,n+1</span>. Let <span class="SimpleMath">σ_(p,l)</span> be this permutation.</p>
+
+<p>Denote the points and lines of the plane by <span class="SimpleMath">q_1,dots q_n^2+n+1</span> and <span class="SimpleMath">e_1,dots,e_n^2+n+1</span>. Define the sign matrix as <span class="SimpleMath">A_ij=sgn(σ_(q_i,e_j))</span> if <span class="SimpleMath">(q_i,e_j)</span> is an anti-flag and <span class="SimpleMath">=0</span> if it is a flag. Then the fingerprint is defined as the multiset of the entries of <span class="SimpleMath">|AA^t|</span>.</p>
+
+<p><a id="X7AD8D3838754D9A3" name="X7AD8D3838754D9A3"></a></p>
+
+<h5>8.5-5 FingerprintAntiFlag</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; FingerprintAntiFlag</code>( <var class="Arg">point</var>, <var class="Arg">linenr</var>, <var class="Arg">plane</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Let <span class="SimpleMath">m_1,dots,m_n+1</span> be the lines containing <var class="Arg">point</var> and <span class="SimpleMath">E_1,dots,E_n+1</span> the points on the line given by <var class="Arg">linenr</var> such that <span class="SimpleMath">E_i</span> is incident with <span class="SimpleMath">m_i</span>. Now label the points of <span class="SimpleMath">m_i</span> as <span class="SimpleMath">&lt;point&gt;=P_i,1,dots,P_i,n+1=E_i</span> and the lines of <span class="SimpleMath">E_i</span> as <span class="SimpleMath">&lt;line&gt;=l_1,dots,l_i,n+1=m_i</span>. For <span class="SimpleMath">inot = j</span>, each <span class="SimpleMath">P_j,k</span> lies on exactly one line <span class="SimpleMath">l_i,kσ_i,j}</span> containing <span class="SimpleMath">E_i</span> for some permutation <span class="SimpleMath">σ_i,j</span></p>
+
+<p>Define a matrix <span class="SimpleMath">A</span>, where <span class="SimpleMath">A_i,j</span> is the sign of <span class="SimpleMath">σ_i,j</span> if <span class="SimpleMath">i≠ j</span> and <span class="SimpleMath">A_i,i=0</span> for all <span class="SimpleMath">i</span>. The partial fingerprint is the multiset of entries of <span class="SimpleMath">|AA^t|</span> where <span class="SimpleMath">A^t</span> denotes the transposed matrix of <span class="SimpleMath">A</span>.</p>
+
+<p>Look at the above example again:</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">NrFanoPlanesAtPoints([1,2,3],plane);</span>
+[ [ 1, 240 ], [ 2, 240 ], [ 3, 240 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Set(NrFanoPlanesAtPoints([1..plane.v],plane),i-&gt;i[2])=[240];</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">RDS_PRank(plane,2);</span>
+10
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">RDS_PRank(plane,3);</span>
+21
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">RDS_PRank(plane,5);</span>
+20
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">FingerprintProjPlane(plane);</span>
+[ [ 12, 420 ], [ 16, 21 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">FingerprintAntiFlag(1,6,plane);</span>
+[ [ 3, 20 ], [ 4, 5 ] ]
+</pre></div>
+
+
+<div class="chlinkprevnextbot">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap7.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap9.html">[Next Chapter]</a>&nbsp;  </div>
+
+
+<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chap6.html">6</a>  <a href="chap7.html">7</a>  <a href="chap8.html">8</a>  <a href="chap9.html">9</a>  <a href="chapBib.html">Bib</a>  <a href="chapInd.html">Ind</a>  </div>
+
+<hr />
+<p class="foot">generated by <a href="https://www.math.rwth-aachen.de/~Frank.Luebeck/GAPDoc">GAPDoc2HTML</a></p>
+</body>
+</html>

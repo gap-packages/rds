@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+         "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<title>GAP (RDS) - Chapter 7: Ordered Signatures</title>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="generator" content="GAPDoc2HTML" />
+<link rel="stylesheet" type="text/css" href="manual.css" />
+<script src="manual.js" type="text/javascript"></script>
+<script type="text/javascript">overwriteStyle();</script>
+</head>
+<body class="chap7"  onload="jscontent()">
+
+
+<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chap6.html">6</a>  <a href="chap7.html">7</a>  <a href="chap8.html">8</a>  <a href="chap9.html">9</a>  <a href="chapBib.html">Bib</a>  <a href="chapInd.html">Ind</a>  </div>
+
+<div class="chlinkprevnexttop">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap6.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap8.html">[Next Chapter]</a>&nbsp;  </div>
+
+<p id="mathjaxlink" class="pcenter"><a href="chap7_mj.html">[MathJax on]</a></p>
+<p><a id="X78BC6C6E7911FA19" name="X78BC6C6E7911FA19"></a></p>
+<div class="ChapSects"><a href="chap7.html#X78BC6C6E7911FA19">7 <span class="Heading">Ordered Signatures</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap7.html#X87339B3A786BC692">7.1 <span class="Heading">Ordered signatures by quotient images</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7.html#X7CFDE6EC80D44F01">7.1-1 NormalSgsForQuotientImages</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7.html#X87127A608298F312">7.1-2 DataForQuotientImage</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7.html#X8489F741785C35B1">7.1-3 OrderedSigsFromQuotientImages</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7.html#X7C6E16EA850C7F83">7.1-4 MatchingFGDataForOrderedSigs</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7.html#X81D0C5338364E9B3">7.1-5 OrderedSigInvariant</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap7.html#X81206DBF83A9B75B">7.2 <span class="Heading">Ordered signatures using representations</span></a>
+</span>
+</div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap7.html#X79EAA6A57DFBFBAE">7.3 <span class="Heading">Definition</span></a>
+</span>
+</div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap7.html#X798280EB7F61A092">7.4 <span class="Heading">Methods for calculating ordered signatures</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7.html#X82771CCD84B781E6">7.4-1 NormalSubgroupsForRep</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7.html#X787FC07481CBC2E8">7.4-2 OrderedSigs</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7.html#X832A2BFD79CCB6E5">7.4-3 OrderedSignatureOfSet</a></span>
+</div></div>
+</div>
+
+<h3>7 <span class="Heading">Ordered Signatures</span></h3>
+
+<p>In this chapter, we will discuss two methods to calculate ordered signatures. The first one can be used for relative difference sets with forbidden set, while the second one does only work for ordinary difference sets.</p>
+
+<p>The methods introduced here can only be used in some special cases.</p>
+
+<p><a id="X87339B3A786BC692" name="X87339B3A786BC692"></a></p>
+
+<h4>7.1 <span class="Heading">Ordered signatures by quotient images</span></h4>
+
+<p>Let <span class="SimpleMath">D⊆ G</span> be a relative difference set with parameters <span class="SimpleMath">(v/n,n,k,λ)</span> and forbidden set <span class="SimpleMath">N⊆ G</span>. Let <span class="SimpleMath">U≤ G</span> be a normal subgroup such that <span class="SimpleMath">U⊆ N</span>.</p>
+
+<p>Then the coset signature <span class="SimpleMath">(v_1,dots,v_|G:U|)</span> of <span class="SimpleMath">D</span> has only the entries <span class="SimpleMath">1</span> (<span class="SimpleMath">k</span>- times) and <span class="SimpleMath">0</span> (<span class="SimpleMath">|G:U|-k</span>- times). And as in chapter <a href="chap5.html#X841AFF967F9E26B9"><span class="RefLink">5</span></a> we have</p>
+
+<p class="pcenter">
+\sum_j v_j v_{ij}=
+	 \lambda(|U|-|g_iU \cap N|){ for }   g_i\not\in U
+</p>
+
+<p>where <span class="SimpleMath">v_ij=|D∩ g_ig_jU|</span>. If the forbidden set <span class="SimpleMath">N</span> is a subgroup of <span class="SimpleMath">G</span> we have <span class="SimpleMath">|g_iU∩ N|</span> is either <span class="SimpleMath">0</span> or equal to <span class="SimpleMath">|U∩ N|=|U|</span>.</p>
+
+<p>Let <span class="SimpleMath">ϕ: G-&gt; G/U</span> be the canonical epimorphism. Then <span class="SimpleMath">D^ϕ</span> is a relative difference set in <span class="SimpleMath">G/U</span> with forbidden set <span class="SimpleMath">N^ϕ</span> and parameters <span class="SimpleMath">(v/n,n/|U|,k,|U|λ)</span>.</p>
+
+<p>So the ordered signatures with respect to <span class="SimpleMath">U</span> are equivalent to the relative difference sets in <span class="SimpleMath">G/U</span>. Observe that we may not apply reduction in <span class="SimpleMath">G/U</span> using the full automorphismgroup of <span class="SimpleMath">G/U</span> but only the group induced by the stabiliser of <span class="SimpleMath">U</span> in the automorphism group of <span class="SimpleMath">G</span>. This is due to the fact that we use an <q>induced</q> notion of equivalence in <span class="SimpleMath">G/U</span> because we are interested in signatures and not primarily in difference sets in <span class="SimpleMath">G/U</span>.</p>
+
+<p><a id="X7CFDE6EC80D44F01" name="X7CFDE6EC80D44F01"></a></p>
+
+<h5>7.1-1 NormalSgsForQuotientImages</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; NormalSgsForQuotientImages</code>( <var class="Arg">forbidden</var>, <var class="Arg">Gdata</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>calculates all normal subgroups of <var class="Arg">Gdata.G</var> which lie in <var class="Arg">forbidden</var>. The returned value is a list of normal subgroups which define pairwise non-isomorphic factor groups.</p>
+
+<p><a id="X87127A608298F312" name="X87127A608298F312"></a></p>
+
+<h5>7.1-2 DataForQuotientImage</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; DataForQuotientImage</code>( <var class="Arg">normal</var>, <var class="Arg">forbidden</var>, <var class="Arg">k</var>, <var class="Arg">lambda</var>, <var class="Arg">Gdata</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Let <var class="Arg">Gdata</var> be the usual record for a group <span class="SimpleMath">G</span>. And let <var class="Arg">k</var> and <var class="Arg">lambda</var> be the parameters of the relative difference set we want to find. Let then <var class="Arg">forbidden</var> be the forbidden set (as a group or a list of group elements or integers) and <var class="Arg">normal</var> a normal subgroup of <span class="SimpleMath">G</span> which is contained in <var class="Arg">forbidden</var>.</p>
+
+<p>Then <code class="code">DataForQuotientImage</code> returns a record containing the record &lt;.Gdata&gt; of the factor group <span class="SimpleMath">G/U</span> where the automorphism group is the one induced by the stabiliser of <var class="Arg">normal</var> in the automorphism group of <span class="SimpleMath">G</span>. Furthermore the returned record contains the forbidden set &lt;.forbidden&gt; in <span class="SimpleMath">G/U</span> and the new parameter &lt;.lambda&gt; for the difference set in <span class="SimpleMath">G/U</span>.</p>
+
+<p>The data returned by <code class="func">DataForQuotientImage</code> can be used to calculate difference sets in <span class="SimpleMath">G/U</span> in the way outlined in chapter <a href="chap3.html#X7FF2C4BE83D0ED44"><span class="RefLink">3</span></a>. A quotient image of a relative difference set has a larger <span class="SimpleMath">λ</span> than the initial difference set. So <code class="func">MultiplicityInvariantLargeLambda</code> (<a href="chap5.html#X81EDE115784DE76B"><span class="RefLink">5.2-1</span></a>) can be used as in invariant here (see <a href="chap5.html#X81753DBD80CD7B2C"><span class="RefLink">5.2</span></a>)</p>
+
+<p>After all difference sets are known, they must be converted into ordered signatures. This is done by the following function:</p>
+
+<p><a id="X8489F741785C35B1" name="X8489F741785C35B1"></a></p>
+
+<h5>7.1-3 OrderedSigsFromQuotientImages</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; OrderedSigsFromQuotientImages</code>( <var class="Arg">fGroupData</var>, <var class="Arg">qimages</var>, <var class="Arg">forbidden</var>, <var class="Arg">normal</var>, <var class="Arg">Gdata</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Let <var class="Arg">Gdata</var> be the usual record for a group <span class="SimpleMath">G</span> and <var class="Arg">normal</var> a normal subgroup of <span class="SimpleMath">G</span> which lies in the forbidden set <var class="Arg">forbidden</var>. Let then <var class="Arg">fGroupData</var> be the record &lt;.Gdata&gt; describing <span class="SimpleMath">G/&lt;normal&gt;</span> as returned by <code class="func">DataForQuotientImage</code> (<a href="chap7.html#X87127A608298F312"><span class="RefLink">7.1-2</span></a>) and <var class="Arg">qimages</var> a set of difference sets in <span class="SimpleMath">G/&lt;normal&gt;</span>.</p>
+
+<p>Then <code class="code">OrderedSigsFromQuotientImages</code> returns a record containing a list of ordered signatures &lt;.orderedSigs&gt; and a list of cosets &lt;.cosets&gt; as well as the factor group &lt;.fg&gt; defined by <var class="Arg">fGroupData</var> and its full automorphism group <var class="Arg">fgaut</var> and the image of <var class="Arg">forbidden</var> in &lt;.fg&gt; is returned as &lt;.Nfg&gt;.</p>
+
+<p><a id="X7C6E16EA850C7F83" name="X7C6E16EA850C7F83"></a></p>
+
+<h5>7.1-4 MatchingFGDataForOrderedSigs</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; MatchingFGDataForOrderedSigs</code>( <var class="Arg">forbidden</var>, <var class="Arg">Gdata</var>, <var class="Arg">Normalsgs</var>, <var class="Arg">fgdata</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Let <var class="Arg">fgdata</var> be a list of records of the form returned by <code class="func">OrderedSigsFromQuotientImages</code> (<a href="chap7.html#X8489F741785C35B1"><span class="RefLink">7.1-3</span></a>) and <var class="Arg">Normalsgs</var> a list of normal subgroups of the group <var class="Arg">Gdata.G</var>. Furthermore let <var class="Arg">forbidden</var> be the forbidden set as a list of group elements or integers or a subgroup of <var class="Arg">Gdata.G</var>.</p>
+
+<p>Then <code class="code">MatchingFGDataForOrderedSigs</code> retruns all elements of <var class="Arg">fgdata</var> which match a normal subgroup of <var class="Arg">Normalsgs</var>. The returned value is a record containing the normal subgroup &lt;.normal&gt; from <var class="Arg">Normalsgs</var>, the record &lt;.sigdata&gt; from <var class="Arg">fgdata</var> and a homomorphism &lt;.hom&gt; which maps <var class="Arg">Gdata.G</var> onto &lt;.sigdata.Gdata.G&gt; and takes <var class="Arg">forbidden</var> to &lt;.sigdata.Nfg&gt;.</p>
+
+<p><a id="X81D0C5338364E9B3" name="X81D0C5338364E9B3"></a></p>
+
+<h5>7.1-5 OrderedSigInvariant</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; OrderedSigInvariant</code>( <var class="Arg">set</var>, <var class="Arg">data</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>does the same as <code class="func">SigInvariant</code> (<a href="chap5.html#X8439BA9C7F42094D"><span class="RefLink">5.1-7</span></a>), but for ordered signatures. Here <var class="Arg">data</var> has to be a list of records containing ordered signatures called &lt;.orderedSigs&gt; and cosets &lt;.cosets&gt; just as returned by <code class="func">OrderedSigsFromQuotientImages</code> (<a href="chap7.html#X8489F741785C35B1"><span class="RefLink">7.1-3</span></a>).</p>
+
+<p>Assume we have calculated ordered signatures and have stored them in a record &lt;.osigs&gt; and a list <var class="Arg">normalSubgroupsData</var> as returned by <code class="func">SignatureData</code> (<a href="chap5.html#X7CA804567AC447CB"><span class="RefLink">5.3-1</span></a>) containing the admissible signatures. A function for partitioning partial relative difference sets as required by <code class="func">ReducedStartsets</code> (<a href="chap5.html#X7E82511B86FA2F0F"><span class="RefLink">5.1-12</span></a>) can be defined as follows:</p>
+
+
+<div class="example"><pre>
+partitionfunc:=function(list)
+ local si, osi;
+  si:=SigInvariant(Union(list,[1]),normalSubgroupsData);
+  osi:=OrderedSigInvariant(Union(list,[1]),[osigs]);
+  if osi=fail or si=fail
+   then 
+    return fail;
+  else
+    return si;
+  fi;
+end;
+</pre></div>
+
+<p><a id="X81206DBF83A9B75B" name="X81206DBF83A9B75B"></a></p>
+
+<h4>7.2 <span class="Heading">Ordered signatures using representations</span></h4>
+
+<p>This section contains some methods for ordered signatures in ordinary difference sets. Unfortunately, these methods are not as comfortable as those for unordered signatures. The reason for this is simply that I didn't have any time to tie them together to high-level functions. If you need help here, don't hesitate to contact me.</p>
+
+<p><a id="X79EAA6A57DFBFBAE" name="X79EAA6A57DFBFBAE"></a></p>
+
+<h4>7.3 <span class="Heading">Definition</span></h4>
+
+<p>Let <span class="SimpleMath">R ⊆ G</span> be a (partial) ordinary difference set (for definition see <a href="chap4.html#X7DFB63A97E67C0A1"><span class="RefLink">4.1</span></a>). Let <span class="SimpleMath">U≤ G</span> be a normal subgroup and <span class="SimpleMath">C={g_1,dots, g_|G:U|}</span> be a system of representatives of <span class="SimpleMath">G/U</span>.</p>
+
+<p>As in <a href="chap5.html#X846EA99D84B44C31"><span class="RefLink">5.1</span></a> we may define the coset signature of <span class="SimpleMath">R</span> relative to <span class="SimpleMath">U</span>.</p>
+
+<p>Let <span class="SimpleMath">U=g_1,dots,g_|G:U|</span> be an enumeration of <span class="SimpleMath">G/U</span>. An <q>admissible ordered signature</q> for <span class="SimpleMath">U</span> is a tuple <span class="SimpleMath">(v_1,dots,v_|G:U|)</span> such that</p>
+
+<p class="pcenter">
+\matrix{
+\sum v_i=k\\
+\sum v_i^2=\lambda(|U|-1)+k\\
+\sum_j v_j v_{ij}=
+	 \lambda(|U|-1)&amp;{ for }   g_i\not\in U}
+</p>
+
+<p>holds where we index the <span class="SimpleMath">v_i</span> by elements of <span class="SimpleMath">G/U</span>, so <span class="SimpleMath">v_i=v_g_i</span> and write <span class="SimpleMath">v_ij=v_g_ig_j</span>. Observe that the third equation is a restriction on the ordering of the tuple <span class="SimpleMath">(v_1,dots,v_|G:U|)</span>. If <span class="SimpleMath">v</span> is an admissible ordered signature, then the multiset of <span class="SimpleMath">v</span> is an unordered signature.</p>
+
+<p>Getting ordered admissible signatures from unordered ones can be done by taking all permutations of the unordered signature and verifying the above equations. Obviously, this method isn't very satisfying (nevertheless, the methods for testing unordered signatures from section <a href="chap5.html#X846EA99D84B44C31"><span class="RefLink">5.1</span></a> do this to find out if there is an ordered signature at all. Except that they stop when they find an ordered signature).</p>
+
+<p>For ordinary difference sets in extensions of semidirect products of cyclic groups, ordered signatures may be calculated a lot easier (see <a href="chapBib.html#biBRoederDiss">[Röd06]</a> for details).</p>
+
+<p><a id="X798280EB7F61A092" name="X798280EB7F61A092"></a></p>
+
+<h4>7.4 <span class="Heading">Methods for calculating ordered signatures</span></h4>
+
+<p><a id="X82771CCD84B781E6" name="X82771CCD84B781E6"></a></p>
+
+<h5>7.4-1 NormalSubgroupsForRep</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; NormalSubgroupsForRep</code>( <var class="Arg">groupdata</var>, <var class="Arg">divisor</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Let <var class="Arg">groupdata</var> be the output of <code class="func">PermutationRepForDiffsetCalculations</code> (<a href="chap4.html#X7B069F4181871B66"><span class="RefLink">4.3-1</span></a>) and <var class="Arg">divisor</var> an integer. Then <code class="code">NormalSubgroupsForRep</code> calculates all normal subgroups of <var class="Arg">groupdata.G</var> such that the size of the factor group is divisible by <var class="Arg">divisor</var> and the factor group is a semidirect product of cyclic groups.</p>
+
+<p>The output is a record consisting of</p>
+
+
+<dl>
+<dt><strong class="Mark">1.</strong></dt>
+<dd><p>a normal subgroup &lt;.Nsg&gt; of <var class="Arg">G</var></p>
+
+</dd>
+<dt><strong class="Mark">2.</strong></dt>
+<dd><p>the factor group &lt;.fgrp&gt;:=<var class="Arg">G</var>/<var class="Arg">Nsg</var></p>
+
+</dd>
+<dt><strong class="Mark">3.</strong></dt>
+<dd><p>the epimorphism &lt;.epi&gt; from <var class="Arg">G</var> to &lt;.fgrp&gt;</p>
+
+</dd>
+<dt><strong class="Mark">4.</strong></dt>
+<dd><p>a root of unity &lt;.root&gt;</p>
+
+</dd>
+<dt><strong class="Mark">5.</strong></dt>
+<dd><p>a galois automorphism &lt;.alpha&gt;</p>
+
+</dd>
+<dt><strong class="Mark">6.+7.</strong></dt>
+<dd><p>generators of the factor group <var class="Arg">G</var>/&lt;.Nsg&gt; named &lt;.a&gt; and &lt;.b&gt; such that &lt;.a&gt; is normalized by &lt;.b&gt;.</p>
+
+</dd>
+<dt><strong class="Mark">8</strong></dt>
+<dd><p>a list &lt;.int2pairtable&gt; such that the <span class="SimpleMath">i^th</span> entry is the pair &lt;[m,n]&gt; with that &lt;Glist[i]^epi=a^(m-1)*b^(n-1)&gt;</p>
+
+</dd>
+</dl>
+<p>&lt;.alpha&gt; and &lt;.root&gt; may be used as input for <code class="func">OrderedSigs</code> (<a href="chap7.html#X787FC07481CBC2E8"><span class="RefLink">7.4-2</span></a>)</p>
+
+<p><a id="X787FC07481CBC2E8" name="X787FC07481CBC2E8"></a></p>
+
+<h5>7.4-2 OrderedSigs</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; OrderedSigs</code>( <var class="Arg">coeffSums</var>, <var class="Arg">absSum</var>, <var class="Arg">alpha</var>, <var class="Arg">root</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Let <span class="SimpleMath">G</span> be group which contains a normal subgroup of index <span class="SimpleMath">s</span> such that the coset signature for a difference set for this normal subgroup is <var class="Arg">coeffSums</var>. Let <span class="SimpleMath">N</span> be a normal subgroup of <span class="SimpleMath">G</span> such that <span class="SimpleMath">G/N</span> is a semidirect product of cyclic group of orders <span class="SimpleMath">s,q</span> and <span class="SimpleMath">i</span> divides the order of <span class="SimpleMath">G/N</span>.</p>
+
+<p>Then <code class="code">OrderedSigs(<var class="Arg">coeffSums</var>,<var class="Arg">absSum</var>,<var class="Arg">alpha</var>,<var class="Arg">root</var>)</code> calculates all ordered signatures for <span class="SimpleMath">N</span>. Here <var class="Arg">root</var> is a primitive <span class="SimpleMath">q</span>-th root of unity and <var class="Arg">alpha</var> is a Galois- automorphism of <span class="SimpleMath">CS(q)</span> with order dividing <span class="SimpleMath">s</span>. <var class="Arg">absSum</var> is the order of the difference set. (i.e. <span class="SimpleMath">order=k-λ</span>).</p>
+
+<p><code class="code">OrderedSigs</code> is based on calculations using an <span class="SimpleMath">s</span>-dimensional unitary representation of <span class="SimpleMath">G/N</span>. In this representation a subset of <span class="SimpleMath">G</span> induces a semi-circular matrix. The returned value is a list of lists <span class="SimpleMath">s</span>-tuples The entries of the <span class="SimpleMath">s</span>-tuples are coefficients of numbers in <span class="SimpleMath">ℤ[&lt;root&gt;]</span> such that the semi-circular matrix defined by these numbers together with <var class="Arg">alpha</var> meets necessary conditions for matrices induced by difference sets. To gain the algebraic numbers from the <span class="SimpleMath">s</span>-tuple <var class="Arg">tup</var>, use <code class="code">List(<var class="Arg">tup</var>,i-&gt;CoeffList2CyclotomicList(i,<var class="Arg">root</var>))</code></p>
+
+<p>Each <span class="SimpleMath">|&lt;coeffSums&gt;|</span>-tuple returned defines an ordered signature. The ordering of <span class="SimpleMath">G/N</span> is chosen to fit to the data returned by <code class="func">NormalSubgroupsForRep</code> (<a href="chap7.html#X82771CCD84B781E6"><span class="RefLink">7.4-1</span></a>):</p>
+
+<p><span class="SimpleMath">[a^0,a^1,dots,a^q-1],[a^0b,a^1b,dots,a^q-1b],dots,[a^0b^s-1,dots,a^q-1b^s-1]</span></p>
+
+<p>So for the calculation of ordered signatures, smaller ordered signatures <var class="Arg">coeffSums</var> have to be known. But this is not so bad, as small signatures are easy to calculate. The following example shows an application.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=SmallGroup(273,3);                              </span>
+&lt;pc group of size 273 with 3 generators&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Gdata:=PermutationRepForDiffsetCalculations(G);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">CosetSignatures(273,273/3,16);</span>
+[ [ 3, 7, 7 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">nsgs:=NormalSubgroupsForRep(Gdata,3);           </span>
+[ rec( Nsg := Group([ f2 ]), alpha := ANFAutomorphism( CF(13), 3 ), 
+      root := E(13), fgrp := Group([ f1, &lt;identity&gt; of ..., f2 ]), 
+      epi := [ f1, f2, f3 ] -&gt; [ f1, &lt;identity&gt; of ..., f2 ], a := f2, 
+      b := f1, 
+      int2pairtable := [ [ 1, 1 ], [ 1, 2 ], [ 1, 1 ], [ 2, 1 ], [ 1, 3 ], 
+...
+          [ 8, 3 ], [ 11, 3 ], [ 5, 2 ], [ 11, 3 ] ] ), 
+  rec( Nsg := Group([ f3 ]), alpha := ANFAutomorphism( CF(7), 2 ), 
+      root := E(7), fgrp := Group([ f1, f2, &lt;identity&gt; of ... ]), 
+      epi := [ f1, f2, f3 ] -&gt; [ f1, f2, &lt;identity&gt; of ... ], a := f2, 
+      b := f1, 
+      int2pairtable := [ [ 1, 1 ], [ 1, 2 ], [ 2, 1 ], [ 1, 1 ], [ 1, 3 ], 
+...
+          [ 6, 3 ], [ 4, 3 ], [ 4, 2 ], [ 6, 3 ] ] ) ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">osigs:=OrderedSigs([3,7,7],16,nsgs[2].alpha,nsgs[2].root);</span>
+[ [ [ 0, 0, 0, 1, 0, 1, 1 ], [ 0, 0, 1, 2, 2, 0, 2 ], [ 2, 2, 0, 2, 0, 0, 1 ] ], 
+  [ [ 0, 0, 0, 1, 0, 1, 1 ], [ 0, 1, 2, 2, 0, 2, 0 ], [ 2, 0, 0, 1, 2, 2, 0 ] ], 
+...
+   [ [ 1, 1, 0, 1, 0, 0, 0 ], [ 2, 2, 1, 0, 0, 2, 0 ], [ 2, 1, 0, 0, 2, 0, 2 ] ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Size(osigs);</span>
+98
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Set(osigs,g-&gt;SortedList(Concatenation(g)));</span>
+[ [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2 ] ]
+</pre></div>
+
+<p>Note that the signature <code class="code">[3, 7, 7]</code> can be assumed to be ordered (by passing to a suitable translate). So even if we are not interested in <em>ordered</em> signatures, we have found out that there is only one admissible unordered signature for this normal subgroup. To get this result using <code class="func">TestedSignatures</code> (<a href="chap5.html#X85997E008215BA4D"><span class="RefLink">5.1-5</span></a>) would have taken a <em>very</em> long time.</p>
+
+<p>Of course, ordered signatures can also be used directly.</p>
+
+<p><a id="X832A2BFD79CCB6E5" name="X832A2BFD79CCB6E5"></a></p>
+
+<h5>7.4-3 OrderedSignatureOfSet</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; OrderedSignatureOfSet</code>( <var class="Arg">set</var>, <var class="Arg">normal_data</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>takes a set <var class="Arg">set</var> of integers (meant to be a partial difference set) and a list of records as returned by <code class="func">NormalSubgroupsForRep</code> (<a href="chap7.html#X82771CCD84B781E6"><span class="RefLink">7.4-1</span></a>). The returned value is a list of lists which is the ordered signature of the partial difference set <var class="Arg">set</var> and can be compared to the output of <code class="func">OrderedSigs</code> (<a href="chap7.html#X787FC07481CBC2E8"><span class="RefLink">7.4-2</span></a>)</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">OrderedSignatureOfSet([2,3,4,5],nsgs[2]);  </span>
+[ [ 1, 1, 1, 0, 0, 0, 0 ], [ 1, 0, 0, 0, 0, 0, 0 ], [ 0, 0, 0, 0, 0, 0, 0 ] ]
+</pre></div>
+
+
+<div class="chlinkprevnextbot">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap6.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap8.html">[Next Chapter]</a>&nbsp;  </div>
+
+
+<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chap6.html">6</a>  <a href="chap7.html">7</a>  <a href="chap8.html">8</a>  <a href="chap9.html">9</a>  <a href="chapBib.html">Bib</a>  <a href="chapInd.html">Ind</a>  </div>
+
+<hr />
+<p class="foot">generated by <a href="https://www.math.rwth-aachen.de/~Frank.Luebeck/GAPDoc">GAPDoc2HTML</a></p>
+</body>
+</html>

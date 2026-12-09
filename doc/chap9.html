@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+         "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<title>GAP (RDS) - Chapter 9: Some functions for everyday use</title>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="generator" content="GAPDoc2HTML" />
+<link rel="stylesheet" type="text/css" href="manual.css" />
+<script src="manual.js" type="text/javascript"></script>
+<script type="text/javascript">overwriteStyle();</script>
+</head>
+<body class="chap9"  onload="jscontent()">
+
+
+<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chap6.html">6</a>  <a href="chap7.html">7</a>  <a href="chap8.html">8</a>  <a href="chap9.html">9</a>  <a href="chapBib.html">Bib</a>  <a href="chapInd.html">Ind</a>  </div>
+
+<div class="chlinkprevnexttop">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap8.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chapBib.html">[Next Chapter]</a>&nbsp;  </div>
+
+<p id="mathjaxlink" class="pcenter"><a href="chap9_mj.html">[MathJax on]</a></p>
+<p><a id="X7F2E09F27F086C4E" name="X7F2E09F27F086C4E"></a></p>
+<div class="ChapSects"><a href="chap9.html#X7F2E09F27F086C4E">9 <span class="Heading">Some functions for everyday use</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap9.html#X80503DDC8270EE69">9.1 <span class="Heading">Groups and actions</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9.html#X7C1B211F83E0F015">9.1-1 OnSubgroups</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9.html#X78870A2B7B60B4CA">9.1-2 RepsCClassesGivenOrder</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap9.html#X85A3F00985453F95">9.2 <span class="Heading">Iterators</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9.html#X87395A9181A35301">9.2-1 CartesianIterator</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9.html#X79A251BB7B6E5B63">9.2-2 ConcatenationOfIterators</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap9.html#X80F5796987E31F05">9.3 <span class="Heading">Lists and Matrices</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9.html#X8417C2A77F67D959">9.3-1 IsListOfIntegers</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9.html#X84EA910A84C72BD3">9.3-2 List2Tuples</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9.html#X85060F1C7862F375">9.3-3 MatTimesTransMat</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9.html#X8263D05B7C380D8D">9.3-4 PartitionByFunctionNF</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9.html#X83BDB5DE80BD3278">9.3-5 PartitionByFunction</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap9.html#X7DFC03C187DE4841">9.4 <span class="Heading">Cyclotomic numbers</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9.html#X8139D652828107D9">9.4-1 IsRootOfUnity</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9.html#X87641B73856839CB">9.4-2 CoeffList2CyclotomicList</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9.html#X7B04ADC578A7DB32">9.4-3 AbssquareInCyclotomics</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9.html#X808A7FAA8068C5D3">9.4-4 CycsGivenCoeffSum</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap9.html#X8106D4207FA40ABA">9.5 <span class="Heading">Filters and Categories</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9.html#X87BB31637A076953">9.5-1 IsComputableFilter</a></span>
+</div></div>
+</div>
+
+<h3>9 <span class="Heading">Some functions for everyday use</span></h3>
+
+<p>This chapter contains a number of functions that did not fit in anywhere else. Some of them might be useful for other people, too, so they were included here.</p>
+
+<p><a id="X80503DDC8270EE69" name="X80503DDC8270EE69"></a></p>
+
+<h4>9.1 <span class="Heading">Groups and actions</span></h4>
+
+<p><a id="X7C1B211F83E0F015" name="X7C1B211F83E0F015"></a></p>
+
+<h5>9.1-1 OnSubgroups</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; OnSubgroups</code>( <var class="Arg">subgroup</var>, <var class="Arg">aut</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>For a group <span class="SimpleMath">G</span> and an automorphism <var class="Arg">aut</var> of <span class="SimpleMath">G</span>, <code class="code">OnSubgroups(<var class="Arg">subgroup</var>,<var class="Arg">aut</var>)</code> is the image of <var class="Arg">subgroup</var> under <var class="Arg">aut</var></p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G:=Group((1,2,3),(2,3));</span>
+Group([ (1,2,3), (2,3) ])
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">alpha:=InnerAutomorphism(G,(1,2,3));</span>
+^(1,2,3)
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">OnSubgroups(Subgroup(G,[(2,3)]),alpha);</span>
+Group([ (1,3) ])
+</pre></div>
+
+<p><a id="X78870A2B7B60B4CA" name="X78870A2B7B60B4CA"></a></p>
+
+<h5>9.1-2 RepsCClassesGivenOrder</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; RepsCClassesGivenOrder</code>( <var class="Arg">group</var>, <var class="Arg">order</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p><code class="code">RepsCClassesGivenOrder( <var class="Arg">group</var>, <var class="Arg">order</var> )</code> returns all elements of order <var class="Arg">order</var> up to conjugacy. Note that the representatives are <em>not</em> always the smallest elements of each conjugacy class.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">RepsCClassesGivenOrder(SymmetricGroup(5),2);</span>
+[ (4,5), (2,3)(4,5) ]
+</pre></div>
+
+<p><a id="X85A3F00985453F95" name="X85A3F00985453F95"></a></p>
+
+<h4>9.2 <span class="Heading">Iterators</span></h4>
+
+<p><a id="X87395A9181A35301" name="X87395A9181A35301"></a></p>
+
+<h5>9.2-1 CartesianIterator</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; CartesianIterator</code>( <var class="Arg">tuplelist</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Returns an iterator for <code class="code">Cartesian(<var class="Arg">tuplelist</var>)</code></p>
+
+<p><a id="X79A251BB7B6E5B63" name="X79A251BB7B6E5B63"></a></p>
+
+<h5>9.2-2 ConcatenationOfIterators</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ConcatenationOfIterators</code>( <var class="Arg">iterlist</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p><code class="code">ConcatenationOfIterators(<var class="Arg">iterlist</var>)</code> returns an iterator which runs through all iterators in <var class="Arg">iterlist</var>. Note that the returned iterator loops over the iterators in <var class="Arg">iterlist</var> <em>sequentially</em> beginning with the first one.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">it:=Iterator([1,2,3]);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">it2:=CartesianIterator([[9,10],[11]]);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">cit:=ConcatenationOfIterators([it,it2]);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">repeat</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">Print(NextIterator(cit),",\c");</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">until IsDoneIterator(cit);</span>
+1,2,3,[ 9, 11 ],[ 10, 11 ],
+</pre></div>
+
+<p><a id="X80F5796987E31F05" name="X80F5796987E31F05"></a></p>
+
+<h4>9.3 <span class="Heading">Lists and Matrices</span></h4>
+
+<p><a id="X8417C2A77F67D959" name="X8417C2A77F67D959"></a></p>
+
+<h5>9.3-1 IsListOfIntegers</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsListOfIntegers</code>( <var class="Arg">list</var> )</td><td class="tdright">(&nbsp;property&nbsp;)</td></tr></table></div>
+<p><code class="code">IsListOfIntegers( <var class="Arg">list</var> )</code> returns <code class="code">IsSubset(Integers, <var class="Arg">list</var> )</code> if <var class="Arg">list</var> is a dense list and <code class="keyw">false</code> otherwise.</p>
+
+<p><a id="X84EA910A84C72BD3" name="X84EA910A84C72BD3"></a></p>
+
+<h5>9.3-2 List2Tuples</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; List2Tuples</code>( <var class="Arg">list</var>, <var class="Arg">int</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>If <code class="code">Size( <var class="Arg">list</var> )</code> is divisible by <var class="Arg">int</var>, <code class="code">List2Tuples( <var class="Arg">list</var>,<var class="Arg">int</var>)</code> returns a list <var class="Arg">list2</var> of size <var class="Arg">int</var> such that <code class="code">Concatenation( <var class="Arg">list2</var> )= <var class="Arg">list</var></code> and every element of <var class="Arg">list2</var> has the same size.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List(List2Tuples([1..6],2), l -&gt; [l[1], l[Length(l)]]);</span>
+[ [ 1, 3 ], [ 4, 6 ] ]
+</pre></div>
+
+<p><a id="X85060F1C7862F375" name="X85060F1C7862F375"></a></p>
+
+<h5>9.3-3 MatTimesTransMat</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; MatTimesTransMat</code>( <var class="Arg">mat</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>does the same as <code class="code"><var class="Arg">mat</var>*TransposedMat( <var class="Arg">mat</var> )</code> but uses slightly less space and time for large matrices.</p>
+
+<p><a id="X8263D05B7C380D8D" name="X8263D05B7C380D8D"></a></p>
+
+<h5>9.3-4 PartitionByFunctionNF</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; PartitionByFunctionNF</code>( <var class="Arg">list</var>, <var class="Arg">f</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p><code class="code">PartitionByFunctionNF( <var class="Arg">list</var>, <var class="Arg">f</var> )</code> partitions the list <var class="Arg">list</var> according to the values of the function <var class="Arg">f</var> defined on <var class="Arg">list</var>. If <var class="Arg">f</var> returns <code class="keyw">fail</code> for some element of <var class="Arg">list</var>, <code class="code">PartitionByFunctionNF( <var class="Arg">list</var>, <var class="Arg">f</var> )</code> enters a break loop. Leaving the break loop with 'return;' is safe because <code class="code">PartitionByFunctionNF</code> treats <code class="keyw">fail</code> as all other results of <var class="Arg">f</var>.</p>
+
+<p><a id="X83BDB5DE80BD3278" name="X83BDB5DE80BD3278"></a></p>
+
+<h5>9.3-5 PartitionByFunction</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; PartitionByFunction</code>( <var class="Arg">list</var>, <var class="Arg">f</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p><code class="code">PartitionByFunction( <var class="Arg">list</var>, <var class="Arg">f</var> )</code> partitions the list <var class="Arg">list</var> according to the values of the function <var class="Arg">f</var> defined on <var class="Arg">list</var>. All elements, for which <var class="Arg">f</var> returns <code class="keyw">fail</code> are omitted, so <code class="code">PartitionByFunction</code> does not necessarily return a partition. If <code class="code">InfoLevel(InfoRDS)</code> is at least 2, the number of elements for which <var class="Arg">f</var> returns <code class="keyw">fail</code> is shown (if <code class="keyw">fail</code> is returned at all).</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">PartitionByFunctionNF([-1..5],x-&gt;x^2);</span>
+[ [ 0 ], [ -1, 1 ], [ 2 ], [ 3 ], [ 4 ], [ 5 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">test:=function(x) </span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">if x&gt;0 then return Sqrt(x);</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput"> else return fail;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">fi;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">end;</span>
+function( x ) ... end
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">PartitionByFunction([-1..5],test);  </span>
+[ [ 1 ], [ 4 ], [ 5 ], [ 2 ], [ 3 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetInfoLevel(InfoRDS,2);</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">PartitionByFunction([-1..5],test);  </span>
+#I  -2-
+[ [ 1 ], [ 4 ], [ 5 ], [ 2 ], [ 3 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">PartitionByFunctionNF([-1..5],test);</span>
+Error, function returned &lt;fail&gt; called from
+...
+<span class="GAPbrkprompt">brk&gt;</span> <span class="GAPinput">return;</span>
+[ [ 1 ], [ 4 ], [ 5 ], [ 2 ], [ 3 ], [ -1, 0 ] ]
+</pre></div>
+
+<p><a id="X7DFC03C187DE4841" name="X7DFC03C187DE4841"></a></p>
+
+<h4>9.4 <span class="Heading">Cyclotomic numbers</span></h4>
+
+<p><a id="X8139D652828107D9" name="X8139D652828107D9"></a></p>
+
+<h5>9.4-1 IsRootOfUnity</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsRootOfUnity</code>( <var class="Arg">cyc</var> )</td><td class="tdright">(&nbsp;property&nbsp;)</td></tr></table></div>
+<p><code class="code">IsRootOfUnity</code> tests if a given cyclotomic is actually a root of unity.</p>
+
+<p><a id="X87641B73856839CB" name="X87641B73856839CB"></a></p>
+
+<h5>9.4-2 CoeffList2CyclotomicList</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; CoeffList2CyclotomicList</code>( <var class="Arg">list</var>, <var class="Arg">root</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p><code class="code">CoeffList2CyclotomicList( <var class="Arg">list</var>, <var class="Arg">root</var> )</code> takes a list of integers <var class="Arg">list</var> and a root of unity <var class="Arg">root</var> and returns a list <var class="Arg">list2</var>, where &lt;list2[i]=list[i]* root^(i-1)&gt;.</p>
+
+<p><a id="X7B04ADC578A7DB32" name="X7B04ADC578A7DB32"></a></p>
+
+<h5>9.4-3 AbssquareInCyclotomics</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; AbssquareInCyclotomics</code>( <var class="Arg">list</var>, <var class="Arg">root</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>For a list of integers and a root of unity, <code class="code">AbssquareInCyclotomics( <var class="Arg">list</var>, <var class="Arg">root</var> )</code> returns the modulus of <code class="code">Sum(CoeffList2CyclotomicList( <var class="Arg">list</var>, <var class="Arg">root</var> ))</code>.</p>
+
+<p><a id="X808A7FAA8068C5D3" name="X808A7FAA8068C5D3"></a></p>
+
+<h5>9.4-4 CycsGivenCoeffSum</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; CycsGivenCoeffSum</code>( <var class="Arg">sum</var>, <var class="Arg">root</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p><code class="code">CycsGivenCoeffSum( <var class="Arg">sum</var>, <var class="Arg">root</var> )</code> returns all elements of <span class="SimpleMath">ℤ[ root ]</span> such that the coefficient sum is <var class="Arg">sum</var> and all coefficients are non-negative. The returned list has the following form: The cyclotomic numbers are represented by coefficients. <code class="func">CoeffList2CyclotomicList</code> (<a href="chap9.html#X87641B73856839CB"><span class="RefLink">9.4-2</span></a>) can be used to get the algebraic number represented by <var class="Arg">list</var>. The list is partitioned into equivalence classes of elements having the same modulus. For each class the modulus is returned. This means that <code class="code">CycsGivenCoeffSum</code> returns a list of pairs where the first entry of each pair is the square of the modulus of an element of the second entry. And the second entry is a list of coefficient lists of cyclotomics in <span class="SimpleMath">ℤ[ &lt;root&gt; ]</span> having the coefficient sum <var class="Arg">sum</var>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">CycsGivenCoeffSum(3,E(3));</span>
+[ [ 0, [ [ 1, 1, 1 ] ] ], 
+  [ 3, [ [ 0, 1, 2 ], [ 0, 2, 1 ], [ 1, 0, 2 ], [ 1, 2, 0 ], [ 2, 0, 1 ], 
+          [ 2, 1, 0 ] ] ], [ 9, [ [ 0, 0, 3 ], [ 0, 3, 0 ], [ 3, 0, 0 ] ] ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">CycsGivenCoeffSum(2,E(2));</span>
+[ [ 0, [ [ 1, 1 ] ] ], [ 4, [ [ 0, 2 ], [ 2, 0 ] ] ] ]
+</pre></div>
+
+<p><a id="X8106D4207FA40ABA" name="X8106D4207FA40ABA"></a></p>
+
+<h4>9.5 <span class="Heading">Filters and Categories</span></h4>
+
+<p>The following was originally posted at the <strong class="pkg">GAP</strong> forum by Thomas Breuer <a href="chapBib.html#biBBreuersAnswer">[Bre05]</a>.</p>
+
+<p>Each filter in <strong class="pkg">GAP</strong> is either a simple filter or a meet of filters. For example, <code class="code">IsInt</code> and <code class="code">IsPosRat</code> are simple filters, and <code class="code">IsPosInt</code> is defined as their meet <code class="code">IsInt and IsPosRat</code>.</p>
+
+<p>Each <em>simple filter</em> is of one of the following kinds.</p>
+
+<p>1. property: Such a filter is an operation, the filter value can be computed. The (unary) methods of this operation must return <code class="keyw">true</code> or <code class="keyw">false</code>, and the return value is stored in the argument, except if the argument is of a basic data type such as cyclotomic (including rationals and integers), finite field element, permutation, or internally represented list --the latter with a few exceptions. Examples of properties are <code class="code">IsFinite</code>, <code class="code">IsAbelian</code>, <code class="code">IsSSortedList</code>.</p>
+
+<p>2. attribute tester: Such a filter is associated to an operation that has been created via <code class="code">DeclareAttribute</code>, in the sense that the value is <code class="keyw">true</code> if and only if a return value for (a unary method of) this operation is stored in the argument. Currently, attribute values are stored in objects in the filter <code class="code">IsAttributeStoringRep</code>. Examples of attribute testers are <code class="code">HasSize</code>, <code class="code">HasCentre</code>, <code class="code">HasDerivedSubgroup</code>.</p>
+
+<p>2.' property tester: Such a filter is similar to an attribute tester, but the associated operation is a property. So property testers can return <code class="keyw">true</code> also if the argument is not in the filter <code class="code">IsAttributeStoringRep</code>. Examples of property testers are <code class="code">HasIsFinite</code>, <code class="code">HasIsAbelian</code>, <code class="code">HasIsSSortedList</code>.</p>
+
+<p>3. category or representation: These filters are not associated to operations, their values cannot be computed but are set upon creation of an object and should not be changed later, such that for a filter of this kind, one can rely on the fact that if the value is <code class="keyw">true</code> then it was <code class="keyw">true</code> already when the object in question was created.</p>
+
+<p>The distinction between representation and category is intended to express dependency on or independence of the way how the object is stored internally. For example, <code class="code">IsPositionalObjectRep</code>, <code class="code">IsComponentObjectRep</code>, and <code class="code">IsInternalRep</code> are filters of the representation kind; the idea is that such filters are used in low level methods, and that higher level methods can be implemented without referring to these filters.</p>
+
+<p>Examples of categories are <code class="code">IsInt</code>, <code class="code">IsRat</code>, <code class="code">IsPerm</code>, <code class="code">IsFFE</code>, and filters expressing algebraic structures, such as <code class="code">IsMagma</code>, <code class="code">IsMagmaWithOne</code>, <code class="code">IsAdditiveMagma</code>. When one calls such a filter, one can be sure that no computation is triggered. For example, whenever a quotient of two integers is formed, the result is clearly in the filter <code class="code">IsRat</code>, but the system also stores the value of <code class="code">IsInt</code>, i.e., <strong class="pkg">GAP</strong> does not support <q>unevaluated rationals</q> for which the <code class="code">IsInt</code> value is computed on demand and then stored.</p>
+
+<p>4. other filters: Some filters do not belong to the above kinds, they are not associated to operations but they are intended to be set (or even reset) by the user or by functions also after the creation of objects. Examples are <code class="code">IsQuickPositionList</code>, <code class="code">CanEasilyTestMembership</code>, <code class="code">IsHandledByNiceBasis</code>.</p>
+
+<p>Each <em>meet of filters</em> can involve computable simple filters (properties, attribute and property testers) and not computable simple filters (categories, representations, other filters). When one calls a meet of two filters then the two filters from which the meet was formed are evaluated (if necessary). So a meet of filters is computable only if at least one computable simple filter is involved.</p>
+
+<p><a id="X87BB31637A076953" name="X87BB31637A076953"></a></p>
+
+<h5>9.5-1 IsComputableFilter</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsComputableFilter</code>( <var class="Arg">filter</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>'IsComputableFilter(<var class="Arg">filter</var>)' returns <var class="Arg">true</var> if a the filter <var class="Arg">filter</var> is computable. Filters for which 'IsComputableFilter' returns <var class="Arg">false</var> may be used in 'DeclareOperation'.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsComputableFilter( IsFinite );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsComputableFilter( HasSize );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsComputableFilter( HasIsFinite );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsComputableFilter( IsPositionalObjectRep );</span>
+false
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsComputableFilter( IsInt );</span>
+false
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsComputableFilter( IsQuickPositionList );</span>
+false
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsComputableFilter( IsInt and IsPosRat );</span>
+false
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsComputableFilter( IsMagma );</span>
+false
+</pre></div>
+
+<p> </p>
+
+
+<div class="chlinkprevnextbot">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap8.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chapBib.html">[Next Chapter]</a>&nbsp;  </div>
+
+
+<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chap6.html">6</a>  <a href="chap7.html">7</a>  <a href="chap8.html">8</a>  <a href="chap9.html">9</a>  <a href="chapBib.html">Bib</a>  <a href="chapInd.html">Ind</a>  </div>
+
+<hr />
+<p class="foot">generated by <a href="https://www.math.rwth-aachen.de/~Frank.Luebeck/GAPDoc">GAPDoc2HTML</a></p>
+</body>
+</html>
