@@ -104,7 +104,7 @@ Each <E>simple filter</E> is of one of the following kinds.
    the object in question was created.
 <P/>
 The distinction between representation and category is intended to
-   express dependency on or independence of the way how the object is
+   express dependency on or independence of the way the object is
    stored internally.
    For example, <C>IsPositionalObjectRep</C>, <C>IsComponentObjectRep</C>, and
    <C>IsInternalRep</C> are filters of the representation kind;
@@ -140,7 +140,7 @@ filter is involved.
 <P/>
 <#Include Label="IsComputableFilter">
 <P/>
-'IsComputableFilter(<A>filter</A>)' returns <A>true</A> if a the filter <A>filter</A>
+'IsComputableFilter(<A>filter</A>)' returns <A>true</A> if the filter <A>filter</A>
 is computable. Filters for which 'IsComputableFilter' returns <A>false</A>
 may be used in 'DeclareOperation'.
 <Example><![CDATA[

@@ -68,7 +68,7 @@ DeclareGlobalFunction("OnSubgroups");
 ##  For a group <M>G</M> and an automorphism <A>aut</A> of <M>G</M>,
 ##  <C>OnSubgroupsSet(<A>subgroupset</A>,<A>aut</A>)</C> is the image of the set
 ##  <A>subgroupset</A>  of subgroups under <A>aut</A>. The returned object is again a
-##  set (it ist not tested if  <A>subgroupset</A> is a set. Lists are also accepted)
+##  set (it is not tested if  <A>subgroupset</A> is a set. Lists are also accepted)
 ##  </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>

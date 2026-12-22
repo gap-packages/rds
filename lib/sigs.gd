@@ -77,7 +77,7 @@ RDS_MaxAutsizeForOrbitCalculation := 5*10^6;
 ##   &lt;.Nfg&gt; as cosets modulo <A>U</A>.
 ##   </Item>
 ##  <Mark>.intersectshort</Mark>
-##  <Item> ist just the second component of &lt;.fgintersect&gt;.</Item>
+##  <Item> is just the second component of &lt;.fgintersect&gt;.</Item>
 ##  </List>
 ##  </Description>
 ##  </ManSection>
@@ -144,7 +144,7 @@ DeclareOperation("MatchingFGData",[IsList,IsRecord]);
 ##  normal subgroups of order <A>Usize</A> in groups of order <A>Gsize</A> (see <Ref Sect="The Coset Signature"/>).
 ##  <P/>
 ##  <C>CosetSignatures( <A>Gsize</A>,<A>Nsize</A>,<A>Usize</A>,<A>Intersectsizes</A>,<A>k</A>,<A>lambda</A>)</C>
-##  Calculates all multiset meeting some  conditions for signatures of relative
+##  Calculates all multisets meeting some  conditions for signatures of relative
 ##  difference sets and normal subgroups of order <A>Usize</A> in groups of
 ##  order <A>Gsize</A> (see <Ref Sect="The Coset Signature"/>).
 ##  Here <A>Nsize</A> is the size of the forbidden group,
@@ -191,7 +191,7 @@ DeclareOperation("CosetSignatures",[IsInt,IsInt,IsInt,IsDenseList,IsInt,IsInt]);
 ##  For each signature in <A>sigs</A>, the necessary conditions described in
 ##  <Ref Sect="The Coset Signature"/> are tested to decide
 ##  if the signature can be a signature of a  difference set in <A>group</A> for
-##  for the normal subgroup <A>Normalsg</A>.
+##  the normal subgroup <A>Normalsg</A>.
 ##  <P/>
 ##  As this involves computation for all permutations of the signature, this
 ##  can be very costly. The argument <A>maxtest</A> determines how many
@@ -242,7 +242,7 @@ DeclareOperation("TestedSignatures",[IsList,IsGroup,IsGroup,IsInt,IsBool]);
 ##  <Oper Name="TestedSignaturesRelative" Arg="sigs,fgdata,[,maxtest][,moretest]"/>
 ##  <Description>
 ##  <C>TestedSignaturesRelative</C> takes a list <A>sigs</A> of lists of integers and
-##  returns a those which may be signatures of relative difference sets with
+##  returns those which may be signatures of relative difference sets with
 ##  forbidden set.
 ##  <P/>
 ##  <A>fgdata</A> is a record as returned by
@@ -251,7 +251,7 @@ DeclareOperation("TestedSignatures",[IsList,IsGroup,IsGroup,IsInt,IsBool]);
 ##  <C>NrPermutationsList(s)</C>
 ##  is less than <A>maxtest</A> if <A>maxtest</A> is set to 0, all signatures are tested
 ##  this is the default.
-##  If <A>moretest</A> is tue, a signature is tested even if it is the only one left.
+##  If <A>moretest</A> is true, a signature is tested even if it is the only one left.
 ##  This means we do not assume that there must be an admissible signature at all.
 ##  The default for <A>moretest</A> is <A>true</A>.
 ##  </Description>
@@ -297,8 +297,8 @@ DeclareOperation("TestSignatureLargeIndex",[IsList,IsGroup,IsGroup,IsGroup]);
 ##  <E>This does only work for ordinary difference sets, not for relative
 ##  difference sets in general</E>
 ##  <P/>
-##  <C>TestSignatureCyclicFactorGroup(<A>sig</A>,<A>Nsize</A>)</C> test if <A>sig</A> meets
-##  meets some necessary conditions of <Ref Sect="The Coset Signature"/> to be a signature
+##  <C>TestSignatureCyclicFactorGroup(<A>sig</A>,<A>Nsize</A>)</C> tests if <A>sig</A> meets
+##  some necessary conditions of <Ref Sect="The Coset Signature"/> to be a signature
 ##  for a difference set in some group, which has a normal subgroup of
 ##  size <A>Nsize</A> such that  the factor group is cyclic.
 ##  The returned value is <A>true</A> or <A>false</A> resp.
@@ -373,9 +373,9 @@ DeclareGlobalFunction("OrderedCosetSignatureOfSet");
 ##  signatures that may occur for relative difference sets.
 ##  <P/>
 ##  For each record <A>rec</A> in <A>data</A>, the intersection numbers of
-##  <A>diffset</A> with  the cosets of <A>rec.cosets</A> are computed stored in
+##  <A>diffset</A> with  the cosets of <A>rec.cosets</A> are computed and stored in
 ##  a set <A>sig</A>. If none of the signatures in <A>rec.sigs</A> is pointwise
-##  greater or equal <A>sig</A>, <C>SigInvariant( <A>diffset</A>,<A>data</A>) returns `fail</C>.
+##  greater than or equal to <A>sig</A>, <C>SigInvariant( <A>diffset</A>,<A>data</A>) returns `fail</C>.
 ##  Otherwise <A>sig</A> is added to a list of signatures that is returned.
 ##  <P/>
 ##  Note the returned invariant is that of <M>diffset\cup \{1\}</M>.
@@ -417,7 +417,7 @@ DeclareOperation("SigInvariant",[IsDenseList,IsDenseList]);
 ##  <Oper Name="ReducedStartsets" Label="for startsets,autlist,func,Gdata" Arg="startsets,autlist,func,Gdata"/>
 ##  <Description>
 ##  Let  <A>startsets</A> be a set of partial relative difference sets, <A>autlist</A> a
-##  list of permutation groups and <A>Gdata</A> record returned by
+##  list of permutation groups and <A>Gdata</A> a record returned by
 ##  <C>PermutationRepForDiffsetCalculations</C>.
 ##  Then <C>ReducedStartsets</C> partitions the list <A>startsets</A> according to the
 ##  values of the function <A>func</A> and performs a test for equivalence on the
@@ -695,7 +695,7 @@ DeclareOperation("OrderedSigInvariant",[IsDenseList,IsDenseList]);
 ##  of the group <A>Gdata.G</A>. Furthermore let <A>forbidden</A> be the forbidden set
 ##  as a list of group elements or integers or a subgroup of <A>Gdata.G</A>.
 ##  <P/>
-##  Then <C>MatchingFGDataForOrderedSigs</C> retruns all elements of <A>fgdata</A> which
+##  Then <C>MatchingFGDataForOrderedSigs</C> returns all elements of <A>fgdata</A> which
 ##  match a normal subgroup of <A>Normalsgs</A>. The returned value is a record
 ##  containing the normal subgroup &lt;.normal&gt; from <A>Normalsgs</A>, the record
 ##  &lt;.sigdata&gt; from <A>fgdata</A> and a homomorphism &lt;.hom&gt; which maps <A>Gdata.G</A>

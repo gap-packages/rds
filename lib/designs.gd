@@ -139,7 +139,7 @@ DeclareOperation("PointJoiningLinesProjectivePlane",[IsRecord]);
 ##  <Oper Name="ProjectivePlane" Arg="blocks"/>
 ##  <Description>
 ##  Given a list of lists <A>blocks</A> which represents the blocks of a
-##  projective plane, a block design is generated. If the <A>blocks</A> is not
+##  projective plane, a block design is generated. If <A>blocks</A> is not
 ##  a set of sets of the integers <C>[1..v]</C> for some <M>v</M>, the points are
 ##  sorted and enumerated and the blocks are changed accordingly.
 ##  But the original names are known to the returned BlockDesign.

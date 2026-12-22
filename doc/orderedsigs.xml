@@ -45,7 +45,7 @@ primarily in difference sets in <M>G/U</M>.
 The data returned by <Ref Func="DataForQuotientImage"/> can be used to calculate
 difference sets in <M>G/U</M> in the way outlined in chapter <Ref Chap="A basic example"/>. A quotient image of a relative difference set has a larger
 <M>\lambda</M> than the initial difference set. So
-<Ref Func="MultiplicityInvariantLargeLambda"/> can be used as in invariant here
+<Ref Func="MultiplicityInvariantLargeLambda"/> can be used as an invariant here
 (see <Ref Sect="An invariant for large lambda"/>)
 <P/>
 After all difference sets are known, they must be converted

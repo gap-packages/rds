@@ -1,6 +1,6 @@
 <Chapter Label="Block Designs and Projective Planes">
 <Heading>Block Designs and Projective Planes</Heading>
-This section contains functions to help studying projective planes.
+This section contains functions to help study projective planes.
 There is also a function converting relative difference sets to block
 designs. Those designs can be studied with the <Package>DESIGN</Package> <Cite Key="DESIGN"/>
 package by L. Soicher.
@@ -83,10 +83,10 @@ gap> ProjectiveClosureOfPointSet([1,2,3,5],P).closure.v;
 Let <M>\phi</M> be a collineation of a projective plane which fixes one
 point block-wise (the so-called <E>centre</E>) and one block point-wise
 (the so-called <E>axis</E>). If the centre is contained in the axis, <M>\phi</M>
-is called <E>elation</E>. Otherwise, <M>\phi</M> is called <E>homology</E>. The group
-of elations with given axis is called <E>translation group</E> of the plane
+is called an <E>elation</E>. Otherwise, <M>\phi</M> is called a <E>homology</E>. The group
+of elations with given axis is called the <E>translation group</E> of the plane
 (relative to the chosen axis). A projective plane with transitive
-translation group is called <E>translation plane</E>. Here transitivity is
+translation group is called a <E>translation plane</E>. Here transitivity is
 on the points outside the axis.
 <P/>
 <#Include Label="ElationByPair">
@@ -101,7 +101,7 @@ on the points outside the axis.
 <Section Label="Collineations on Baer Subplanes">
 <Heading>Collineations on Baer Subplanes</Heading>
 Let <M>P</M> be a projective plane of order <M>n^2</M>. A subplane <M>B</M> of order
-<M>n</M> of <M>P</M> is called <E>Baer subplane</E>. Baer subplanes are exactly the
+<M>n</M> of <M>P</M> is called a <E>Baer subplane</E>. Baer subplanes are exactly the
 maximal subplanes of <M>P</M>.
 <P/>
 <#Include Label="InducedCollineation">
