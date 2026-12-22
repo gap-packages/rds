@@ -40,7 +40,7 @@
 ##  Let <A>partial</A> be a list of elements of the group <A>group</A> which form a
 ##  partial relative difference set with parameter <A>lambda</A> and forbidden
 ##  set <A>forbidden</A> (which is also a set of group elements). That means that
-##  the every non-trivial element in the list of quotients in elements of
+##  every non-trivial element in the list of quotients in elements of
 ##  <A>partial</A> occurs at most <A>lambda</A> times and no element of <A>forbidden</A>
 ##  is in this set.
 ##  Then <C>AllDiffsets</C> returns the list of all partial relative difference
@@ -57,7 +57,7 @@
 ##  lists. So a returned difference set contains <A>aim</A> elements but actually
 ##  represents a set of length <A>aim</A>+1, as it still is a partial relative
 ##  difference set when the identity element is added.
-##  If <A>partial</A> is not given or the empty set, all difference set in the
+##  If <A>partial</A> is not given or the empty set, all difference sets in the
 ##  group <A>group</A> are calculated. If <A>lambda</A> is not given, it is set to 1.
 ##  Without <A>forbidden</A>, ordinary difference sets are calculated.
 ##  If <A>aim</A> is not given, it is set to the size of a full relative

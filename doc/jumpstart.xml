@@ -80,7 +80,7 @@ This could be done using <Ref Func="AllDiffsets"/>, of course. But here we will
 use another method. The function <Ref Func="StartsetsInCoset"/> generates
 startsets in <M>U</M> by generating an initial set of startsets and then
 raising the length of each startset by <M>1</M>.  Then a reduction using
-signatures and automorphism is performed.  This is done until all
+signatures and automorphisms is performed.  This is done until all
 startsets have the desired length or no startset remains (in which
 case there is no relative difference set). For the reduction, a
 suitable set of automorphisms must be chosen. This is done by the
@@ -98,12 +98,12 @@ gap> startsets:=StartsetsInCoset([],U,N,2,auts,sigdat,Gdata,lambda);
 #I  -->1 @ 0:00:00.042
 [ [ 4, 22 ] ]
 ]]></Log>
-For larger examples, this takes a wile. Taking <M>10^6</M> (or even more)
+For larger examples, this takes a while. Taking <M>10^6</M> (or even more)
 for the generation of <A>sigdat</A> can save some time here. A few remarks
 about the parameters of <Ref Func="StartsetsInCoset"/>. The first parameter <C>[]</C>
 is the set of startsets which we start with (as we just started, this
 is empty). The second parameter is the coset we use to generate
-startsets and third parameter is the forbidden subgroup. The fourth
+startsets and the third parameter is the forbidden subgroup. The fourth
 parameter is the length of the startsets we want to generate (remember
 that <M>1</M> is assumed to be in every startset without being listed. So
 we want startsets of size <M>3</M> represented by lists of length <M>2</M>.

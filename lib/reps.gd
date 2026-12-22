@@ -222,10 +222,10 @@ DeclareOperation("NormalSubgroupsForRep",[IsRecord,IsInt]);
 ##  <ManSection>
 ##  <Oper Name="OrderedSigs" Arg="coeffSums,absSum,alpha,root"/>
 ##  <Description>
-##  Let <M>G</M> be group which contains a normal subgroup of index <M>s</M> such that
+##  Let <M>G</M> be a group which contains a normal subgroup of index <M>s</M> such that
 ##  the coset signature for a difference set for this normal subgroup is
 ##  <A>coeffSums</A>. Let <M>N</M> be a normal subgroup of <M>G</M> such that <M>G/N</M> is a
-##  semidirect product of cyclic group of orders <M>s,q</M>  and
+##  semidirect product of cyclic groups of orders <M>s,q</M>  and
 ##  <M>i</M> divides the order of <M>G/N</M>.
 ##  <P/>
 ##  Then <C>OrderedSigs(<A>coeffSums</A>,<A>absSum</A>,<A>alpha</A>,<A>root</A>)</C> calculates

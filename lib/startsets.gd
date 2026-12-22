@@ -185,7 +185,7 @@ DeclareOperation("AllPresentables",[IsDenseList,IsRecord]);
 ##  For a partial difference set <A>diffset</A>,
 ##  <C>RemainingCompletions(<A>diffset</A>,<A>completions</A>,<A>Gdata</A>)</C> returns a
 ##  subset of the <E>set</E> <A>completions</A>, such that each of its elements may be
-##  added to <A>diffset</A> without it loosing the property to be a partial
+##  added to <A>diffset</A> without it losing the property to be a partial
 ##  difference set.
 ##  Only elements greater than the last element of <A>diffset</A> are returned.
 ##  <P/>
@@ -251,7 +251,7 @@ DeclareOperation("RemainingCompletions",[IsDenseList,IsDenseList,IsDenseList,IsR
 ##   plus its length. Note that the elements of <A>startset</A> are always extended
 ##   by <E>one</E> element (if they can be extended). <A>aim</A> does only tell how
 ##   many elements from <A>completions</A> you want to add. A partial difference
-##   set is only be extended, if there are enough admissible elements in
+##   set is only extended, if there are enough admissible elements in
 ##   <A>completions</A>, so if for some <M>S\in&lt;startsets&gt;</M>, we have less than
 ##   <M>&lt;aim&gt;-`Size'(S)</M> elements in <A>completions</A> which can be added to <M>S</M>,
 ##   no extension of <M>S</M> is returned.

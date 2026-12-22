@@ -77,7 +77,7 @@ gap> ssets:=ReducedStartsets(ssets,[Gdata.Aac],sigdat,Gdata.diffTable);
 #I  2/ 0 @ 0:00:00.061
 [ [ 3 ], [ 4 ] ]
 ]]></Log>
-Observe that <M>1</M> is assumed to be element of every difference set and
+Observe that <M>1</M> is assumed to be an element of every difference set and
 is not recorded explicitly. So the partial difference sets represented
 by <M>ssets</M> at this point are [ [ 1, 3 ], [ 1, 4 ] ]. Now the
 startsets are extended to size <M>7</M> using elements of <M>Up</M>. The runtime
@@ -104,15 +104,15 @@ gap> Size(ssets);
 192
 ]]></Log>
 At a higher level of <Ref Func="InfoRDS"/>, the number of start sets which are
-discarded because of wrong signatures are also shown.
+discarded because of wrong signatures is also shown.
 Now the cosets are changed. Here we use the <C>NoSort</C> version of
 <Ref Func="ExtendedStartsets"/>.  This leads to a lot of start sets in the first
 step. If the number of start sets in <M>U</M> is very large, this could be
 too much for a reduction. Then the only option is using the brute
 force method. But also for the brute force search,
-<Ref Func="ExtendedStartsetsNoSort"/> must be called first (remember that we chos
+<Ref Func="ExtendedStartsetsNoSort"/> must be called first (remember that we chose
 an enumeration of <M>G</M> and assume the last element from each startset
-to be the largeset <Q>interesting</Q> one for further completions).
+to be the largest <Q>interesting</Q> one for further completions).
 <Log><![CDATA[
 gap> comps:=Difference(GroupList2PermList(Set(U1),Gdata),Np);;
 gap> ssets:=ExtendedStartsetsNoSort(ssets,comps,Np,11,Gdata);;

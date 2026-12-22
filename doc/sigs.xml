@@ -53,10 +53,10 @@ subgroup of <M>G</M> we have <M>|g_iU\cap N|</M> is either <M>0</M> or equal to
 <M>|U\cap N|</M>.
 <P/>
 Given a group <M>G</M>, the forbidden set <M>N\subseteq G</M> and some normal
-subgroup <M>U\leq G</M>, the right sides of this equations are known. So we
+subgroup <M>U\leq G</M>, the right sides of these equations are known. So we
 may ask for tuples <M>(v_1,\dots,v_{|G:U|})</M> solving this system of
 equations. Of course, we index the <M>v_i</M> with the elements of <M>G/U</M>,
-so the last equation poses conditions to the ordering of the tuple
+so the last equation poses conditions on the ordering of the tuple
 <M>(v_1,\dots,v_{|G:U|})</M>.
 <P/>
 So we call any multiset <M>\{v_1,\dots,v_{|G:U|}\}</M> solving the above
@@ -118,7 +118,7 @@ function( list ) ... end
 <Heading>Blackbox functions</Heading>
 Here are a few functions used in chapter <Ref Chap="A basic example"/>. These
 are meant as black boxes for quick tests. Some of them make choices
-for you which might not be suitable to the chase you consider, so for
+for you which might not be suitable to the case you consider, so for
 serious studies, consider using the more complicated-looking functions
 above (an example for this comprises chapter <Ref Chap="An Example Program"/>).
 <P/>

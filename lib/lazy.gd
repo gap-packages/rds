@@ -39,7 +39,7 @@
 ##  <P/>
 ##  If <A>forbidden</A> is not given, it is assumed to be trivial. If <A>lambda</A>
 ##  is not given, it is set to <M>1</M>. Note that <M>1</M> (<C>One(<A>group</A>)</C>, respectively)
-##  <E>must not</E> be element of <A>diffset</A>.
+##  <E>must not</E> be an element of <A>diffset</A>.
 ##  <Example><![CDATA[
 ##  gap> a:=(1,2,3,4,5,6,7);
 ##  (1,2,3,4,5,6,7)
@@ -195,7 +195,7 @@ DeclareGlobalFunction("StartsetsInCoset");
 ##  <Func Name="SignatureData" Arg="Gdata,forbiddenSet,k,lambda,maxtest"/>
 ##  <Description>
 ##  Let <A>Gdata</A> be a record as returned by <Ref Func="PermutationRepForDiffsetCalculations"/>.
-##  Let <A>forbiddenSet</A> the forbidden set (as set or group).
+##  Let <A>forbiddenSet</A> be the forbidden set (as set or group).
 ##  <P/>
 ##  <A>k</A> is the length of the relative difference set to be constructed and
 ##  <A>lambda</A> the usual parameter. <A>maxtest</A> is the
@@ -239,8 +239,8 @@ DeclareGlobalFunction("SignatureData");
 ##  Let <A>sigdata</A> be a list as returned by <Ref Func="SignatureDataForNormalSubgroups"/>, an
 ##  integer <A>n</A> and a list of integers <A>lengthlist</A>.
 ##  <C>NormalSgsHavingAtMostNSigs</C> filters <A>sigdata</A> and returns
-##  a list of records with components .subgroup and .sigs
-##  is returned, such that for every entry
+##  a list of records with components .subgroup and .sigs,
+##  such that for every entry
 ##  .subgroup is a normal subgroup of index in <A>lengthlist</A> having at most <A>n</A>
 ##  signatures.
 ##  </Description>

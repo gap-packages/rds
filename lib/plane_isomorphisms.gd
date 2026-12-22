@@ -78,7 +78,7 @@ DeclareOperation("ProjectiveClosureOfPointSet",[IsDenseList,IsRecord]);
 ##  <Oper Name="IsIsomorphismOfProjectivePlanes" Arg="perm,plane1,plane2"/>
 ##  <Description>
 ##  Let <A>plane1</A>, <A>plane2</A> be two projective planes.
-##  <C>IsIsomorphismOfProjectivePlanes</C> test if the permutation
+##  <C>IsIsomorphismOfProjectivePlanes</C> tests if the permutation
 ##  <A>perm</A> on points defines an isomorphism of the projective planes
 ##   <A>plane1</A> and <A>plane2</A>.
 ##  </Description>
@@ -366,7 +366,7 @@ DeclareOperation("NrFanoPlanesAtPoints",[IsDenseList,IsRecord]);
 ##  <Description>
 ##  returns a matrix <A>I</A>, where the columns are numbered by the blocks and
 ##  the rows are numbered by points. And &lt;I[i][j]=1&gt; if and only if
-##  &lt;points[i]&gt; is incident (contained in) &lt;blocks[j]&gt; (an 0 else).
+##  &lt;points[i]&gt; is incident (contained in) &lt;blocks[j]&gt; (and 0 else).
 ##  </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
