@@ -50,7 +50,7 @@
     <name><first>G. Eric</first><last>Moorhouse</last></name>
   </author>  
   <title>Data for Projective Planes</title>
-  <howpublished><URL>http://www.uwyo.edu/moorhouse/</URL></howpublished>
+  <howpublished><URL>https://ericmoorhouse.org/</URL></howpublished>
 </misc></entry>
 <entry id="MoorhouseGraphs"><article>
   <author>
@@ -77,14 +77,14 @@
     <name><first>Gordon</first><last>Royle</last></name>
   </author>  
   <title>Combinatorial Catalogues</title>
-  <howpublished><URL>http://www.csse.uwa.edu.au/~gordon/data.html</URL></howpublished>
+  <howpublished><URL>https://web.archive.org/web/20080517075752/http://www.csse.uwa.edu.au/~gordon/data.html</URL></howpublished>
 </misc></entry>
 <entry id="DESIGN"><misc>
   <author>
     <name><first>Leonard H.</first><last>Soicher</last></name>
   </author>  
   <title>The DESIGN package for GAP</title>
-  <howpublished><URL>http://designtheory.org/software/gap_design</URL></howpublished>
+  <howpublished><URL>https://gap-packages.github.io/design/</URL></howpublished>
   <year>2006</year>
   <note>Version 1.3</note>
 </misc></entry>
